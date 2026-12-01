@@ -47,11 +47,88 @@
       <div class="tip-box">
         <strong>Sin regaños:</strong> ningún alimento está prohibido. El semáforo solo te ayuda a ver con qué frecuencia conviene cada uno, y cada respuesta viene con su tip amable.
       </div>
-      <div class="game-wrap game-play">
-        <p>El juego se abre en su propia página, listo para jugar.</p>
-        <a class="btn btn-primary" href="https://muse.ai/s/el-semaforo-de-los-alimentos-hu6rpxoxlw6rxf/LoYmXcByCkvU019pV6fMKKgBo2T0aUJoiOvA1vCMqag" target="_blank" rel="noopener">Jugar al semáforo</a>
+
+      <div class="game-area" id="juego-semaforo">
+        <!-- Configuración -->
+        <div id="vista-config">
+          <div class="game-toolbar"><span class="lbl">Modo:</span>
+            <button class="pill" data-modo="ninos">Niños</button>
+            <button class="pill active" data-modo="adultos">Adultos</button>
+          </div>
+          <div class="game-toolbar"><span class="lbl">Nivel:</span>
+            <button class="pill active" data-nivel="facil">Fácil (12)</button>
+            <button class="pill" data-nivel="medio">Medio (14)</button>
+            <button class="pill" data-nivel="dificil">Difícil (15)</button>
+          </div>
+          <div class="game-toolbar"><span class="lbl">Reto:</span>
+            <button class="pill active" data-reto="solo">Solo</button>
+            <button class="pill" data-reto="mismo">Mismo celular (2 jugadores)</button>
+            <button class="pill" data-reto="distancia">A distancia (con código)</button>
+          </div>
+          <div id="caja-codigo" class="hidden">
+            <div class="field"><label for="codigo-entrada">Código de tu retador (ej. SEMA-F-2K9Q)</label>
+            <input class="input-text" id="codigo-entrada" placeholder="SEMA-" autocomplete="off"></div>
+            <p style="font-size:.9rem;color:var(--muted)">Si te retaron a distancia, escribe el código para jugar con los mismos alimentos y en el mismo orden.</p>
+          </div>
+          <div class="share-row">
+            <button class="btn btn-primary" id="btn-empezar">Empezar a jugar</button>
+          </div>
+          <h3>Top 10 en este dispositivo</h3>
+          <ol class="top10" id="top10-lista"><li>Todavía no hay puntajes guardados. ¡Sé la primera persona en el Top 10!</li></ol>
+        </div>
+
+        <!-- Juego -->
+        <div id="vista-juego" class="hidden">
+          <p class="progress-text" id="sema-progreso"></p>
+          <div class="progress"><i id="sema-barra" style="width:0%"></i></div>
+          <p class="progress-text">Tiempo: <strong id="sema-tiempo">00:00</strong> · Aciertos: <strong id="sema-aciertos">0</strong></p>
+          <div class="sema-stage">
+            <img class="sema-photo" id="sema-foto" src="" alt="">
+            <p class="sema-name" id="sema-nombre"></p>
+            <p id="sema-tramposo" style="color:var(--pink);font-weight:700"></p>
+            <div class="sema-btns">
+              <button class="sema-btn sema-btn--verde" data-color="verde">Verde · Seguido</button>
+              <button class="sema-btn sema-btn--amarillo" data-color="amarillo">Amarillo · A veces</button>
+              <button class="sema-btn sema-btn--rojo" data-color="rojo">Rojo · De vez en cuando</button>
+            </div>
+            <div id="sema-feedback"></div>
+          </div>
+        </div>
+
+        <!-- Resultados -->
+        <div id="vista-resultados" class="hidden">
+          <h2 style="text-align:center" id="res-titulo">¡Muy bien!</h2>
+          <div class="stars" id="res-estrellas"></div>
+          <p style="text-align:center" id="res-puntos"></p>
+          <p style="text-align:center" id="res-tiempo"></p>
+          <div id="res-versus"></div>
+          <div class="tip-box" id="res-glucosa">
+            <strong>Reto de glucosa:</strong> 1 vaso de leche (1 equivalente), ¿cuántos gramos de carbohidratos tiene?
+            <div class="share-row" style="margin-top:10px">
+              <button class="pill" data-glucosa="0">0 g</button>
+              <button class="pill" data-glucosa="12">12 g</button>
+              <button class="pill" data-glucosa="30">30 g</button>
+            </div>
+            <p id="res-glucosa-fb" style="margin:8px 0 0"></p>
+          </div>
+          <h3>Tu repaso</h3>
+          <div id="res-repaso"></div>
+          <h3>Guardar en el Top 10</h3>
+          <div class="field"><label for="res-nombre">Tu nombre o apodo</label>
+          <input class="input-text" id="res-nombre" placeholder="Ej. Caro" maxlength="20"></div>
+          <div class="share-row">
+            <button class="btn btn-primary" id="btn-guardar-top">Guardar mi puntaje</button>
+            <button class="btn btn-secondary no-print" id="btn-imprimir">Imprimir / PDF</button>
+          </div>
+          <div class="share-row">
+            <button class="btn btn-primary" id="btn-otra-vez">Jugar otra vez</button>
+            <a class="btn btn-secondary" href="plato.html">Armar mi plato</a>
+          </div>
+          <h3>Top 10 en este dispositivo</h3>
+          <ol class="top10" id="top10-lista-2"></ol>
+        </div>
       </div>
-      <p class="game-note">Se abre en una pestaña nueva. Si no carga, revisa tu conexión e inténtalo de nuevo.</p>
+
       <p><a href="../index.html">← Volver al inicio</a></p>
     </div>
   </main>
@@ -67,5 +144,203 @@
   </footer>
 
   <script src="../js/main.js"></script>
+  <script src="../js/semaforo-datos.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var TOP_KEY = "semaforo-top10-v1";
+    var modo = "adultos", nivel = "facil", reto = "solo";
+    var orden = [], idx = 0, aciertos = 0, respuestas = [];
+    var jugador = 1, puntosJ1 = null, tiempoJ1 = null;
+    var timerId = null, segundos = 0, seedActual = 0, codigoActual = "";
+    var respondido = false, glucosaHecha = false;
+
+    var $ = function (id) { return document.getElementById(id); };
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+    function shuffle(arr, seed) { var r = mulberry32(seed), a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    function nivelChar(n) { return n === "facil" ? "F" : n === "medio" ? "M" : "D"; }
+    function nivelDeChar(c) { return c === "F" ? "facil" : c === "M" ? "medio" : "dificil"; }
+    function nombreNivel(n) { return n === "facil" ? "Fácil" : n === "medio" ? "Medio" : "Difícil"; }
+    function nombreColor(c) { return c === "verde" ? "Verde (seguido)" : c === "amarillo" ? "Amarillo (a veces)" : "Rojo (de vez en cuando)"; }
+    function fmtTiempo(s) { var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r; }
+
+    // Configuración
+    document.querySelectorAll("[data-modo]").forEach(function (b) { b.addEventListener("click", function () { modo = b.getAttribute("data-modo"); document.querySelectorAll("[data-modo]").forEach(function (x) { x.classList.toggle("active", x === b); }); }); });
+    document.querySelectorAll("[data-nivel]").forEach(function (b) { b.addEventListener("click", function () { nivel = b.getAttribute("data-nivel"); document.querySelectorAll("[data-nivel]").forEach(function (x) { x.classList.toggle("active", x === b); }); }); });
+    document.querySelectorAll("[data-reto]").forEach(function (b) { b.addEventListener("click", function () { reto = b.getAttribute("data-reto"); document.querySelectorAll("[data-reto]").forEach(function (x) { x.classList.toggle("active", x === b); }); $("caja-codigo").classList.toggle("hidden", reto !== "distancia"); }); });
+
+    function cargarTop() { try { return JSON.parse(localStorage.getItem(TOP_KEY) || "[]"); } catch (e) { return []; } }
+    function guardarTop(list) { try { localStorage.setItem(TOP_KEY, JSON.stringify(list)); } catch (e) {} }
+    function pintarTop() {
+      var list = cargarTop();
+      var html = list.length ? "" : "<li>Todavía no hay puntajes guardados. ¡Sé la primera persona en el Top 10!</li>";
+      list.forEach(function (it, i) {
+        html += "<li><span>" + (i + 1) + ". " + esc(it.nombre) + " · " + esc(it.nivel) + "</span><span>" + it.puntos + " aciertos · " + esc(it.tiempo) + "</span></li>";
+      });
+      $("top10-lista").innerHTML = html;
+      var l2 = $("top10-lista-2"); if (l2) l2.innerHTML = html;
+    }
+    pintarTop();
+
+    function empezar() {
+      var alimentos = SEMAFORO_ALIMENTOS.filter(function (f) { return f.nivel === nivel; });
+      var codigoIngresado = ($("codigo-entrada").value || "").trim();
+      if (reto === "distancia" && codigoIngresado) {
+        var parsed = /^SEMA-([FMD])-([0-9A-Z]{4})$/.exec(codigoIngresado.toUpperCase());
+        if (!parsed) { alert("Ese código no se reconoce. Revisa que sea como SEMA-F-2K9Q."); return; }
+        nivel = nivelDeChar(parsed[1]);
+        seedActual = parseInt(parsed[2], 36);
+        codigoActual = codigoIngresado.toUpperCase();
+      } else {
+        seedActual = Math.floor(Math.random() * 36 * 36 * 36 * 36);
+        codigoActual = reto === "distancia" ? ("SEMA-" + nivelChar(nivel) + "-" + seedActual.toString(36).toUpperCase().padStart(4, "0")) : "";
+      }
+      alimentos = SEMAFORO_ALIMENTOS.filter(function (f) { return f.nivel === nivel; });
+      orden = shuffle(alimentos, seedActual);
+      idx = 0; aciertos = 0; respuestas = []; segundos = 0; jugador = 1; puntosJ1 = null; tiempoJ1 = null; glucosaHecha = false;
+      $("res-glucosa-fb").textContent = "";
+      document.querySelectorAll("[data-glucosa]").forEach(function (b) { b.classList.remove("active"); b.disabled = false; });
+      $("vista-config").classList.add("hidden");
+      $("vista-resultados").classList.add("hidden");
+      $("vista-juego").classList.remove("hidden");
+      if (codigoActual) {
+        var aviso = document.createElement("div");
+        aviso.className = "code-box";
+        aviso.textContent = "Tu código de reto: " + codigoActual + " — pásaselo a tu retador para que juegue con los mismos alimentos.";
+        $("vista-juego").insertBefore(aviso, $("vista-juego").firstChild);
+      }
+      clearInterval(timerId);
+      timerId = setInterval(function () { segundos++; $("sema-tiempo").textContent = fmtTiempo(segundos); }, 1000);
+      renderComida();
+    }
+
+    function renderComida() {
+      respondido = false;
+      var f = orden[idx];
+      $("sema-progreso").textContent = (reto === "mismo" ? "Jugador " + jugador + " · " : "") + "Alimento " + (idx + 1) + " de " + orden.length + " · Nivel " + nombreNivel(nivel);
+      $("sema-barra").style.width = Math.round(idx / orden.length * 100) + "%";
+      $("sema-aciertos").textContent = aciertos;
+      $("sema-tiempo").textContent = fmtTiempo(segundos);
+      var img = $("sema-foto");
+      img.src = f.foto; img.alt = f.n;
+      img.onerror = function () { img.style.display = "none"; };
+      img.style.display = "block";
+      $("sema-nombre").textContent = f.n;
+      $("sema-tramposo").textContent = "";
+      $("sema-feedback").innerHTML = "";
+      document.querySelectorAll(".sema-btn").forEach(function (b) { b.disabled = false; });
+    }
+
+    document.querySelectorAll(".sema-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (respondido) return;
+        respondido = true;
+        var f = orden[idx];
+        var elegido = b.getAttribute("data-color");
+        var ok = elegido === f.color;
+        if (ok) aciertos++;
+        respuestas.push({ f: f, elegido: elegido, ok: ok });
+        document.querySelectorAll(".sema-btn").forEach(function (x) { x.disabled = true; });
+        var fb = $("sema-feedback");
+        var titulo = ok ? (modo === "ninos" ? "¡Muy bien!" : "¡Correcto!") : (modo === "ninos" ? "Casi, casi." : "No pasa nada, así se aprende.");
+        var cuerpo = ok ? f.tip : ("Este alimento es <strong>" + nombreColor(f.color) + "</strong>. " + f.tip);
+        var dato = (modo === "adultos" && f.dato) ? '<p class="dato">' + esc(f.dato) + '</p>' : "";
+        var sig = idx + 1 < orden.length ? "Siguiente alimento" : "Ver mis resultados";
+        fb.innerHTML = '<div class="sema-feedback ' + (ok ? "ok" : "no") + '"><p><strong>' + titulo + '</strong></p><p>' + cuerpo + '</p>' + dato +
+          '<div class="share-row"><button class="btn btn-primary" id="btn-siguiente">' + sig + '</button></div></div>';
+        $("sema-aciertos").textContent = aciertos;
+        $("btn-siguiente").addEventListener("click", function () {
+          idx++;
+          if (idx >= orden.length) terminar(); else renderComida();
+        });
+      });
+    });
+
+    function estrellas(n, total) {
+      var pct = total ? n / total : 0;
+      var num = pct >= 0.9 ? 5 : pct >= 0.75 ? 4 : pct >= 0.6 ? 3 : pct >= 0.4 ? 2 : 1;
+      var s = "";
+      for (var i = 1; i <= 5; i++) s += '<span class="' + (i <= num ? "" : "off") + '">★</span>';
+      return { html: s, num: num };
+    }
+
+    function terminar() {
+      clearInterval(timerId);
+      $("vista-juego").classList.add("hidden");
+      $("vista-resultados").classList.remove("hidden");
+      var total = orden.length;
+      var est = estrellas(aciertos, total);
+      $("res-estrellas").innerHTML = est.html;
+      $("res-puntos").textContent = aciertos + " de " + total + " aciertos · Nivel " + nombreNivel(nivel);
+      $("res-tiempo").textContent = "Tiempo: " + fmtTiempo(segundos) + " (segundos reales)";
+      $("res-titulo").textContent = aciertos === total ? "¡Perfecto! ¡Todas bien!" : aciertos >= total * 0.75 ? "¡Muy bien!" : aciertos >= total * 0.5 ? "¡Buen intento!" : "¡Buen comienzo! A seguir practicando.";
+      var repaso = respuestas.map(function (r) {
+        return '<div class="review-item"><span class="mark ' + (r.ok ? "ok" : "no") + '">' + (r.ok ? "✓" : "✕") + '</span>' +
+          '<img src="' + esc(r.f.foto) + '" alt="" loading="lazy">' +
+          '<div class="r-body"><strong>' + esc(r.f.n) + '</strong>' +
+          '<span><span class="dot dot--' + r.f.color + '"></span>' + nombreColor(r.f.color) + (r.f.tramposo ? ' · <strong style="color:var(--pink)">¡Tramposo!</strong>' : '') + '</span><br>' +
+          '<span>' + esc(r.f.tip) + '</span></div></div>';
+      }).join("");
+      $("res-repaso").innerHTML = repaso;
+      var versus = $("res-versus");
+      if (reto === "mismo" && jugador === 1) {
+        puntosJ1 = aciertos; tiempoJ1 = segundos;
+        versus.innerHTML = '<div class="tip-box"><strong>Turno del Jugador 2:</strong> el Jugador 1 hizo ' + puntosJ1 + ' aciertos en ' + fmtTiempo(tiempoJ1) + '. Ahora juega el Jugador 2 con los mismos alimentos.</div>' +
+          '<div class="share-row"><button class="btn btn-primary" id="btn-j2">Jugar como Jugador 2</button></div>';
+        $("btn-j2").addEventListener("click", function () {
+          jugador = 2; idx = 0; aciertos = 0; respuestas = []; segundos = 0;
+          $("vista-resultados").classList.add("hidden");
+          $("vista-juego").classList.remove("hidden");
+          clearInterval(timerId);
+          timerId = setInterval(function () { segundos++; $("sema-tiempo").textContent = fmtTiempo(segundos); }, 1000);
+          renderComida();
+        });
+      } else if (reto === "mismo" && jugador === 2) {
+        var ganador = aciertos > puntosJ1 ? "Jugador 2" : aciertos < puntosJ1 ? "Jugador 1" : "¡Empate!";
+        versus.innerHTML = '<div class="tip-box"><strong>Resultado del reto:</strong> Jugador 1: ' + puntosJ1 + ' aciertos en ' + fmtTiempo(tiempoJ1) + ' · Jugador 2: ' + aciertos + ' aciertos en ' + fmtTiempo(segundos) + '. <strong>' + ganador + '</strong></div>';
+      } else if (reto === "distancia" && codigoActual) {
+        versus.innerHTML = '<div class="tip-box"><strong>Reto a distancia:</strong> tu código fue ' + esc(codigoActual) + '. Pásale tu puntaje (' + aciertos + ' aciertos en ' + fmtTiempo(segundos) + ') a tu retador por WhatsApp para comparar.</div>';
+      } else { versus.innerHTML = ""; }
+      pintarTop();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-glucosa]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (glucosaHecha) return;
+        glucosaHecha = true;
+        var ok = b.getAttribute("data-glucosa") === "12";
+        b.classList.add("active");
+        document.querySelectorAll("[data-glucosa]").forEach(function (x) { x.disabled = true; });
+        $("res-glucosa-fb").textContent = ok
+          ? "¡Exacto! 1 vaso de leche (1 equivalente) = 12 g de carbohidratos. ¡Te ganaste una estrella extra!"
+          : "Casi: 1 vaso de leche (1 equivalente) = 12 g de carbohidratos. El de 30 g es la leche con azúcar.";
+        if (ok) $("res-estrellas").innerHTML += ' <span title="Estrella extra del reto de glucosa">★</span>';
+      });
+    });
+
+    $("btn-guardar-top").addEventListener("click", function () {
+      var nombre = ($("res-nombre").value || "").trim() || "Jugador";
+      var list = cargarTop();
+      list.push({ nombre: nombre, puntos: aciertos, tiempo: fmtTiempo(segundos), nivel: nombreNivel(nivel), fecha: new Date().toISOString().slice(0, 10) });
+      list.sort(function (a, b) { return b.puntos - a.puntos || a.tiempo.localeCompare(b.tiempo); });
+      list = list.slice(0, 10);
+      guardarTop(list);
+      pintarTop();
+      $("btn-guardar-top").disabled = true;
+      $("btn-guardar-top").textContent = "Guardado en el Top 10";
+    });
+    $("btn-imprimir").addEventListener("click", function () { window.print(); });
+    $("btn-otra-vez").addEventListener("click", function () {
+      $("vista-resultados").classList.add("hidden");
+      $("vista-config").classList.remove("hidden");
+      $("btn-guardar-top").disabled = false;
+      $("btn-guardar-top").textContent = "Guardar mi puntaje";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    $("btn-empezar").addEventListener("click", empezar);
+  })();
+  </script>
 </body>
 </html>

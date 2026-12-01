@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>El día de la nutria — Juegos de salud y nutrición</title>
-  <meta name="description" content="El día de la nutria: acompaña a la nutria en sus 8 hábitos del día, de despertar a dormir, y mira qué tan productivo y contento estuvo su día.">
+  <meta name="description" content="El día de la nutria: acompaña a la nutria en sus 11 momentos del día, de despertar a dormir, y mira qué tan contento estuvo su día.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
@@ -42,16 +42,26 @@
     <div class="container">
       <div class="page-head">
         <h1>El día de la nutria</h1>
-        <p>Acompaña a la nutria en sus 8 hábitos del día: despertar, desayunar, tomar agua, moverse, comer, caminar, cenar y dormir. Cada hábito trae su tip de nutrióloga.</p>
+        <p>Acompaña a la nutria en sus 11 momentos del día: despertar, tomar agua, desayunar, moverse, comer, caminar, cenar y dormir. Cada pasito suma.</p>
       </div>
       <div class="tip-box">
         <strong>Sin culpa:</strong> si un hábito se te pasa, lo marcas como “para mañana” y la nutria lo intenta al día siguiente. La constancia es lo que suma, no la perfección.
       </div>
-      <div class="game-wrap game-play">
-        <p>El juego se abre en su propia página, listo para jugar.</p>
-        <a class="btn btn-primary" href="https://muse.ai/s/el-dia-de-la-nutria-xnf6rpxoxmq33p/qECVbCwEDj__9iYY6NM6GzcQSO47ngC_tnBqgg08Usc" target="_blank" rel="noopener">Jugar con la nutria</a>
+
+      <div class="game-area" id="juego-nutria">
+        <div class="nutria-track" aria-hidden="true">
+          <span class="nutria-flag" title="Meta"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18" stroke="#3F5E46" stroke-width="2" stroke-linecap="round"/><path d="M5 4h12l-3 4 3 4H5z" fill="#B83684"/></svg></span>
+          <div class="ground"></div>
+          <img class="nutria-otter" id="nutria-otter" src="" alt="La nutria caminando">
+        </div>
+        <p class="progress-text" id="nutria-progreso">Momento 1 de 11</p>
+        <div class="progress" aria-hidden="true"><i id="nutria-barra" style="width:0%"></i></div>
+
+        <div class="moment-card" id="momento-actual"></div>
+
+        <div class="moment-card hidden" id="nutria-resumen"></div>
       </div>
-      <p class="game-note">Se abre en una pestaña nueva. Si no carga, revisa tu conexión e inténtalo de nuevo.</p>
+
       <p><a href="../index.html">← Volver al inicio</a></p>
     </div>
   </main>
@@ -67,5 +77,126 @@
   </footer>
 
   <script src="../js/main.js"></script>
+  <script src="../js/nutria-datos.js"></script>
+  <script>
+  (function () {
+    "use strict";
+    var momentos = NUTRIA_MOMENTOS;
+    var desayunos = NUTRIA_DESAYUNOS;
+    var total = momentos.length;
+    var idx = 0, hechos = [], manana = [], desayunoElegido = -1, pasos = 0;
+
+    var otter = document.getElementById("nutria-otter");
+    otter.src = NUTRIA_OTTER_FOTO;
+    otter.onerror = function () { otter.style.display = "none"; };
+
+    var progreso = document.getElementById("nutria-progreso");
+    var barra = document.getElementById("nutria-barra");
+    var actual = document.getElementById("momento-actual");
+    var resumen = document.getElementById("nutria-resumen");
+
+    function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+    function pintarProgreso() {
+      var pct = Math.round((idx / total) * 100);
+      progreso.textContent = idx >= total ? "Día completo" : "Momento " + (idx + 1) + " de " + total;
+      barra.style.width = pct + "%";
+      otter.style.left = "calc(" + (idx / total * 88) + "% + 6px)";
+    }
+
+    function botones(hechoTxt) {
+      return '<div class="share-row">' +
+        '<button class="btn btn-primary" data-accion="hecho">' + esc(hechoTxt) + '</button>' +
+        '<button class="btn btn-secondary" data-accion="manana">Para mañana</button>' +
+        '</div>';
+    }
+
+    function renderMomento() {
+      pintarProgreso();
+      if (idx >= total) { mostrarResumen(); return; }
+      var m = momentos[idx];
+      var html = '<p class="moment-num">Momento ' + (idx + 1) + ' de ' + total + '</p>' +
+        '<h3>' + esc(m.t) + '</h3><p>' + esc(m.x) + '</p>';
+      if (m.t === "Desayunar") {
+        html += '<div class="breakfast-grid">';
+        desayunos.forEach(function (d, i) {
+          html += '<button class="breakfast-card' + (desayunoElegido === i ? ' sel' : '') + '" data-desayuno="' + i + '">' +
+            '<img src="' + esc(d.foto) + '" alt="' + esc(d.n) + '" loading="lazy">' +
+            '<span class="b-name">' + esc(d.n) + '</span>' +
+            '<span class="b-desc">' + esc(d.d) + '</span></button>';
+        });
+        html += '</div><div class="share-row"><button class="btn btn-primary" data-accion="desayuno" ' + (desayunoElegido < 0 ? 'disabled' : '') + '>Desayuné esto</button>' +
+          '<button class="btn btn-secondary" data-accion="manana">Para mañana</button></div>';
+      } else if (m.t === "Caminar 100 pasos") {
+        html += '<div class="walk-box"><p class="walk-count"><span id="pasos-num">' + pasos + '</span> / 100 pasos</p>' +
+          '<div class="progress"><i style="width:' + pasos + '%"></i></div>' +
+          '<div class="share-row"><button class="btn btn-primary" data-accion="pasito">Dar un pasito (+10)</button>' +
+          '<button class="btn btn-secondary" data-accion="manana">Para mañana</button></div>' +
+          (pasos >= 100 ? '<div class="share-row"><button class="btn btn-primary" data-accion="hecho">¡Caminé mis 100 pasos!</button></div>' : '') +
+          '</div>';
+      } else {
+        html += botones(m.a);
+      }
+      actual.innerHTML = html;
+      actual.classList.remove("hidden");
+      resumen.classList.add("hidden");
+    }
+
+    function mostrarResumen() {
+      actual.classList.add("hidden");
+      var listHechos = hechos.map(function (i) { return "<li>✓ " + esc(momentos[i].t) + "</li>"; }).join("");
+      var listManana = manana.map(function (i) { return "<li>→ " + esc(momentos[i].t) + " (para mañana)</li>"; }).join("");
+      var mensaje = hechos.length === total
+        ? "¡Día completo! La nutria hizo sus 11 momentos. Constancia, no perfección: hoy sí se pudo todo."
+        : hechos.length >= 7
+          ? "¡Muy buen día! La nutria hizo " + hechos.length + " de 11 momentos. Lo que quedó, queda para mañana, sin culpa."
+          : "La nutria hizo " + hechos.length + " de 11 momentos hoy. Cada pasito cuenta, y mañana es otro día para intentarlo.";
+      var des = desayunoElegido >= 0 ? "<p><strong>Desayuno de hoy:</strong> " + esc(desayunos[desayunoElegido].n) + "</p>" : "";
+      resumen.innerHTML = '<p class="moment-num">Resumen del día</p><h3>Así le fue a la nutria hoy</h3>' +
+        '<p>' + mensaje + '</p>' + des +
+        '<ul class="summary-list">' + listHechos + listManana + '</ul>' +
+        '<div class="share-row"><button class="btn btn-primary" data-accion="reiniciar">Jugar de nuevo</button>' +
+        '<a class="btn btn-secondary" href="semaforo.html">Jugar al semáforo</a></div>';
+      resumen.classList.remove("hidden");
+      pintarProgreso();
+    }
+
+    actual.addEventListener("click", function (e) {
+      var card = e.target.closest("[data-desayuno]");
+      if (card) {
+        desayunoElegido = parseInt(card.getAttribute("data-desayuno"), 10);
+        renderMomento();
+        return;
+      }
+      var btn = e.target.closest("[data-accion]");
+      if (!btn || btn.disabled) return;
+      var acc = btn.getAttribute("data-accion");
+      if (acc === "pasito") {
+        pasos = Math.min(100, pasos + 10);
+        renderMomento();
+        return;
+      }
+      if (acc === "desayuno") {
+        hechos.push(idx);
+        idx++;
+        renderMomento();
+        return;
+      }
+      if (acc === "hecho") { hechos.push(idx); idx++; renderMomento(); return; }
+      if (acc === "manana") { manana.push(idx); idx++; renderMomento(); return; }
+    });
+
+    resumen.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-accion]");
+      if (!btn) return;
+      if (btn.getAttribute("data-accion") === "reiniciar") {
+        idx = 0; hechos = []; manana = []; desayunoElegido = -1; pasos = 0;
+        renderMomento();
+      }
+    });
+
+    renderMomento();
+  })();
+  </script>
 </body>
 </html>
