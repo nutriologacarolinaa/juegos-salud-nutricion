@@ -288,6 +288,18 @@ p { margin: 0 0 1em; }
   border-radius: 10px;
   background: #fff;
 }
+.game-play {
+  text-align: center;
+  padding: 32px 16px;
+}
+.game-play p {
+  margin: 0 0 18px;
+  font-size: 1.05rem;
+}
+.game-play .btn {
+  font-size: 1.15rem;
+  padding: 14px 30px;
+}
 .game-note {
   font-size: 0.9rem;
   color: var(--muted);
