@@ -119,6 +119,12 @@ p { margin: 0 0 1em; }
   display: grid;
   place-items: center;
 }
+.brand-mark img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
 
 .menu-toggle {
   display: inline-flex;
