@@ -574,8 +574,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 4,
   "hc_eq": 0.3,
-  "foto": "https://live.staticflickr.com/1324/1040570600_f5b90e0ec4_b.jpg",
-  "foto_titulo": "Warm Spinach, Mushroom Salad"
+  "foto": "https://live.staticflickr.com/2238/2128310714_a8654cdaa3_b.jpg",
+  "foto_titulo": "Espinaca cocida salteada"
  },
  {
   "n": "Jitomate",

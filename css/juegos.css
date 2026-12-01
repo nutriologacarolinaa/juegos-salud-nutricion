@@ -1006,3 +1006,40 @@
   .plato-sticky, .sound-btn { display: none; }
   .dish-plate { box-shadow: none; }
 }
+
+/* ============================================================
+   Ronda 4 (2026-12-01): que las barras fijas no tapen el
+   contenido al bajar
+   ============================================================ */
+
+/* Al saltar a una sección, que aterrice debajo del encabezado
+   fijo y de la barra fija, no escondida detrás de ellas. */
+#plato-grupos,
+#plato-grupos .group-title,
+#vista-plato .plate-stage,
+#vista-plato .dish-plate,
+#vista-juego,
+#vista-juego .sema-play-card,
+#vista-juego .progress-text,
+#vista-juego .badges-row,
+.page-head h1 {
+  scroll-margin-top: 170px;
+}
+
+/* Respiro debajo de las barras fijas. */
+#vista-juego .progress-text { margin-top: 14px; }
+#vista-plato { padding-top: 12px; }
+
+/* En el resultado del plato, la barra fija se esconde para que
+   no tape el platillo servido. El botón "Volver a armar" queda
+   dentro del resultado (conserva lo elegido). */
+.game-area.en-resultado .plato-sticky { display: none; }
+
+/* HUD del semáforo más compacto en celular: se esconden la
+   etiqueta de modo y el nivel (ya se ven en otra parte) para
+   que la píldora sea de una sola línea y tape menos. */
+@media (max-width: 719px) {
+  .sema-hud { gap: 6px; padding: 6px 10px; font-size: 0.85rem; }
+  .sema-hud .hud-tag, .sema-hud .hud-nivel { display: none; }
+  .sema-hud .sound-btn { padding: 6px 10px; min-height: 38px; font-size: 0.85rem; }
+}

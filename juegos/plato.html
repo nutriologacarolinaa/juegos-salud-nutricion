@@ -151,6 +151,7 @@
           </div>
           <p id="plato-descarga" style="text-align:center;font-size:.9rem;color:var(--muted)"></p>
           <div class="share-row no-print">
+            <button class="btn btn-white" id="btn-volver-armar" type="button">↩ Volver a armar</button>
             <button class="btn btn-primary" id="btn-otro">Armar otro plato</button>
             <a class="btn btn-secondary" href="semaforo.html">Jugar al semáforo</a>
           </div>
@@ -437,6 +438,7 @@
     function volverArmar() {
       $("vista-plato").classList.add("hidden");
       $("vista-armar").classList.remove("hidden");
+      $("juego-plato").classList.remove("en-resultado");
       var b2 = $("btn-ver-plato-sticky");
       if (b2) { b2.textContent = "Evaluar mi plato"; }
       actualizarReto();
@@ -525,11 +527,13 @@
       $("plato-descarga").textContent = "";
       $("vista-armar").classList.add("hidden");
       $("vista-plato").classList.remove("hidden");
+      $("juego-plato").classList.add("en-resultado");
       var bSticky = $("btn-ver-plato-sticky");
       if (bSticky) { bSticky.textContent = "↩ Volver a armar"; bSticky.disabled = false; }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    $("btn-volver-armar").addEventListener("click", volverArmar);
     $("btn-otro").addEventListener("click", function () {
       var bSticky = $("btn-ver-plato-sticky");
       if (bSticky) { bSticky.textContent = "Evaluar mi plato"; }
@@ -539,6 +543,7 @@
       $("nombre-plato").value = "";
       $("vista-plato").classList.add("hidden");
       $("vista-armar").classList.remove("hidden");
+      $("juego-plato").classList.remove("en-resultado");
       actualizarReto();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });

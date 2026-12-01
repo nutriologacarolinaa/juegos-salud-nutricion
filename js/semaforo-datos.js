@@ -95,7 +95,7 @@ const SEMAFORO_ALIMENTOS = [
   "color": "rojo",
   "nivel": "facil",
   "tramposo": false,
-  "tip": "Las papitas de bolsa son de vez en cuando: mucha sal y grasa, y se acaban sin sentir.",
+  "tip": "Las papas fritas servidas son de vez en cuando: mucha sal y grasa, y se acaban sin sentir.",
   "dato": "",
   "foto": "https://live.staticflickr.com/22/42711932_63275a104a_b.jpg",
   "foto_titulo": "fast food is the best!"
@@ -307,8 +307,8 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": true,
   "tip": "¡Tramposo! El jugo de caja dice 'néctar' pero casi siempre es agua con azúcar. Es de vez en cuando.",
   "dato": "",
-  "foto": "https://live.staticflickr.com/2518/5825874728_5ca8649341_b.jpg",
-  "foto_titulo": "Juice Box"
+  "foto": "https://live.staticflickr.com/1237/867124917_2867869209_b.jpg",
+  "foto_titulo": "Cartón de jugo de guayaba"
  },
  {
   "n": "Cereal azucarado",
