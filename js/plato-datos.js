@@ -214,8 +214,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 15,
   "hc_eq": 1.0,
-  "foto": "https://live.staticflickr.com/6239/6306095903_78a665890e_b.jpg",
-  "foto_titulo": "Mmm... Tacos - chorizo, queso fresco, onions, tomatoes, jalapenos, sour cream, corn tortillas"
+  "foto": "https://live.staticflickr.com/51/151010202_ea90f701b5_b.jpg",
+  "foto_titulo": "corn tortillas"
  },
  {
   "n": "Arroz cocido",
@@ -226,8 +226,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 15,
   "hc_eq": 1.0,
-  "foto": "https://live.staticflickr.com/4009/4506137935_7220186cb4_b.jpg",
-  "foto_titulo": "Sauteed Broccoli Rabe, Steamed White Rice, and Oven Fried Catfish"
+  "foto": "https://upload.wikimedia.org/wikipedia/commons/7/77/Steamed_rice_in_bowl_01.jpg",
+  "foto_titulo": "Steamed rice in bowl 01"
  },
  {
   "n": "Avena cocida",
@@ -238,8 +238,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 15,
   "hc_eq": 1.0,
-  "foto": "https://live.staticflickr.com/3198/2732313297_4ea744bee1_b.jpg",
-  "foto_titulo": "Breakfast porridge"
+  "foto": "https://live.staticflickr.com/6131/5962793054_ecb1b84aab.jpg",
+  "foto_titulo": "Creamy Vanilla Porridge With Brown Sugar Apples"
  },
  {
   "n": "Papa cocida",
@@ -250,8 +250,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 15,
   "hc_eq": 1.0,
-  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Boiled_potatoes_with_salt_-_Massachusetts.jpg/1280px-Boiled_potatoes_with_salt_-_Massachusetts.jpg",
-  "foto_titulo": "Boiled potatoes with salt - Massachusetts.jpg"
+  "foto": "https://upload.wikimedia.org/wikipedia/commons/8/81/Boiled%2C_floury_potatoes_%285299865427%29.jpg",
+  "foto_titulo": "Boiled, floury potatoes"
  },
  {
   "n": "Elote cocido",
@@ -550,8 +550,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 4,
   "hc_eq": 0.3,
-  "foto": "https://live.staticflickr.com/3034/2336528175_4087c9a948.jpg",
-  "foto_titulo": "carrots"
+  "foto": "https://live.staticflickr.com/4083/5165403759_57de3c1450_b.jpg",
+  "foto_titulo": "Carrots, Carrots and Carrots"
  },
  {
   "n": "Calabacita cocida",
@@ -574,8 +574,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 4,
   "hc_eq": 0.3,
-  "foto": "https://live.staticflickr.com/8374/8582554463_163b4120de.jpg",
-  "foto_titulo": "#kvpinmybelly Palak Paneer. A spicy kick to fresh spinach leaves with cheese. YUM! #foodspotting"
+  "foto": "https://live.staticflickr.com/1324/1040570600_f5b90e0ec4_b.jpg",
+  "foto_titulo": "Warm Spinach, Mushroom Salad"
  },
  {
   "n": "Jitomate",
@@ -742,8 +742,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 4,
   "hc_eq": 0.3,
-  "foto": "https://live.staticflickr.com/7101/7355348630_743d036dbd_b.jpg",
-  "foto_titulo": "Swiss Chard Jun 9, 2012 3-22 PM"
+  "foto": "https://live.staticflickr.com/3346/3449144412_22a6dcd42b_b.jpg",
+  "foto_titulo": "acelga con patatas al jamón"
  },
  {
   "n": "Manzana",

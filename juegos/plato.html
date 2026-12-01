@@ -59,6 +59,26 @@
       </details>
 
       <div class="game-area" id="juego-plato">
+
+          <div class="plato-sticky" id="plato-sticky">
+            <div class="mini-plate" aria-hidden="true"><span class="mini-grasa"></span></div>
+            <div class="plato-sticky-body">
+              <div class="group-counters">
+                <span class="total-chip" id="cnt-proteina">Proteína <strong>0/1</strong></span>
+                <span class="total-chip" id="cnt-carbo">Carbohidratos <strong>0/1</strong></span>
+                <span class="total-chip" id="cnt-grasa">Grasa <strong>0/1</strong></span>
+                <span class="total-chip" id="cnt-verdura">Verduras <strong>0/2</strong></span>
+                <span class="total-chip" id="cnt-fruta">Fruta <strong>0/1</strong></span>
+              </div>
+              <div class="totals">
+                <span class="total-chip"><strong id="tot-kcal">0</strong>kcal aprox.</span>
+                <span class="total-chip"><strong id="tot-prot">0 g</strong>proteína</span>
+                <span class="total-chip"><strong id="tot-hc">0 g</strong>carbohidratos</span>
+              </div>
+            </div>
+            <button class="btn btn-evaluar btn-evaluar-mini" id="btn-ver-plato-sticky" disabled>Evaluar mi plato</button>
+            <button class="sound-btn" id="btn-sonido-plato" type="button" aria-pressed="true">🔊 Sonido</button>
+          </div>
         <!-- Armar -->
         <div id="vista-armar">
           <div class="mode-row" role="group" aria-label="Modos de juego">
@@ -93,25 +113,6 @@
           <p class="plate-empty-note" id="plato-vacio-nota">Tu plato está vacío. Toca un alimento para empezar.</p>
           <p class="plate-dessert">Postre: la fruta, al final de la comida.</p>
 
-          <div class="plato-sticky" id="plato-sticky">
-            <div class="mini-plate" aria-hidden="true"><span class="mini-grasa"></span></div>
-            <div class="plato-sticky-body">
-              <div class="group-counters">
-                <span class="total-chip" id="cnt-proteina">Proteína <strong>0/1</strong></span>
-                <span class="total-chip" id="cnt-carbo">Carbohidratos <strong>0/1</strong></span>
-                <span class="total-chip" id="cnt-grasa">Grasa <strong>0/1</strong></span>
-                <span class="total-chip" id="cnt-verdura">Verduras <strong>0/2</strong></span>
-                <span class="total-chip" id="cnt-fruta">Fruta <strong>0/1</strong></span>
-              </div>
-              <div class="totals">
-                <span class="total-chip"><strong id="tot-kcal">0</strong>kcal aprox.</span>
-                <span class="total-chip"><strong id="tot-prot">0 g</strong>proteína</span>
-                <span class="total-chip"><strong id="tot-hc">0 g</strong>carbohidratos</span>
-              </div>
-            </div>
-            <button class="btn btn-evaluar btn-evaluar-mini" id="btn-ver-plato-sticky" disabled>Evaluar mi plato</button>
-            <button class="sound-btn" id="btn-sonido-plato" type="button" aria-pressed="true">🔊 Sonido</button>
-          </div>
 
           <div class="field"><label for="nombre-plato">Ponle nombre a tu platillo (opcional)</label>
           <input class="input-text" id="nombre-plato" placeholder="Ej. Fajitas de pollo" maxlength="40"></div>
@@ -182,7 +183,7 @@
       { id: "carbohidrato", nombre: "Carbohidratos", nota: "1 alimento = 1 equivalente · 15 g de carbohidratos (20 g si es leguminosa)", req: true, reqTxt: "elige al menos 1" },
       { id: "grasa", nombre: "Grasas saludables", nota: "1 alimento = 1 equivalente · grasa buena, en porción", req: true, reqTxt: "elige al menos 1" },
       { id: "verdura", nombre: "Verduras", nota: "1 alimento = 1 equivalente · 25 kcal", req: true, reqTxt: "elige al menos 2" },
-      { id: "fruta", nombre: "Frutas · el postre", nota: "1 alimento = 1 equivalente · 15 g de carbohidratos", req: false, reqTxt: "opcional, de postre" }
+      { id: "fruta", nombre: "Frutas · el postre", nota: "1 alimento = 1 equivalente · 15 g de carbohidratos", req: true, reqTxt: "elige 1 fruta, de postre" }
     ];
     // Insignias doradas sobre la foto (como en el juego original).
     var BADGES = {
@@ -305,7 +306,7 @@
       function marca(id, ok) { var el = $(id); if (el) el.classList.toggle("done", !!ok); }
       marca("reto-proteina", nProt >= 1); marca("reto-carbo", nCarbo >= 1); marca("reto-grasa", nGrasa >= 1);
       marca("reto-verdura", nVerd >= 2); marca("reto-fruta", nFruta >= 1);
-      marca("reto-completo", nProt >= 1 && nCarbo >= 1 && nGrasa >= 1 && nVerd >= 1);
+      marca("reto-completo", nProt >= 1 && nCarbo >= 1 && nGrasa >= 1 && nVerd >= 1 && nFruta >= 1);
       function cnt(id, n, meta) { var el = $(id); if (el) { el.innerHTML = el.textContent.replace(/\s\d+\/\d+$/, "") + " <strong>" + n + "/" + meta + "</strong>"; el.classList.toggle("done", n >= meta); } }
       cnt("cnt-proteina", cuentaPorc("proteina"), 1); cnt("cnt-carbo", cuentaPorc("carbohidrato"), 1); cnt("cnt-grasa", cuentaPorc("grasa"), 1);
       cnt("cnt-verdura", cuentaPorc("verdura"), 2); cnt("cnt-fruta", cuentaPorc("fruta"), 1);
@@ -426,14 +427,25 @@
       var faltan = gruposFaltantes();
       if (!sel.size) { $("plato-aviso").innerHTML = '<div class="tip-box"><strong>Tu plato está vacío.</strong> Elige al menos un alimento de cada grupo para armarlo.</div>'; return; }
       if (faltan.length) {
-        $("plato-aviso").innerHTML = '<div class="tip-box"><strong>Casi listo.</strong> Te falta elegir de: ' + faltan.map(esc).join(", ") + '. La fruta es opcional, de postre.</div>';
+        $("plato-aviso").innerHTML = '<div class="tip-box"><strong>Casi listo.</strong> Te falta elegir de: ' + faltan.map(esc).join(", ") + '.</div>';
         return;
       }
       $("plato-aviso").innerHTML = "";
       mostrarPlato();
     }
     $("btn-ver-plato").addEventListener("click", intentarVerPlato);
-    $("btn-ver-plato-sticky").addEventListener("click", intentarVerPlato);
+    function volverArmar() {
+      $("vista-plato").classList.add("hidden");
+      $("vista-armar").classList.remove("hidden");
+      var b2 = $("btn-ver-plato-sticky");
+      if (b2) { b2.textContent = "Evaluar mi plato"; }
+      actualizarReto();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    $("btn-ver-plato-sticky").addEventListener("click", function () {
+      if ($("vista-plato").classList.contains("hidden")) { intentarVerPlato(); }
+      else { volverArmar(); }
+    });
     pintarSonidoPlato();
     $("btn-sonido-plato").addEventListener("click", function () { Sonido.toggle(); pintarSonidoPlato(); });
 
@@ -513,10 +525,14 @@
       $("plato-descarga").textContent = "";
       $("vista-armar").classList.add("hidden");
       $("vista-plato").classList.remove("hidden");
+      var bSticky = $("btn-ver-plato-sticky");
+      if (bSticky) { bSticky.textContent = "↩ Volver a armar"; bSticky.disabled = false; }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     $("btn-otro").addEventListener("click", function () {
+      var bSticky = $("btn-ver-plato-sticky");
+      if (bSticky) { bSticky.textContent = "Evaluar mi plato"; }
       sel.clear();
       porc = {};
       document.querySelectorAll(".food-card").forEach(function (c) { c.classList.remove("sel"); c.setAttribute("aria-pressed", "false"); pintarPorciones(parseInt(c.getAttribute("data-i"), 10)); });
@@ -583,12 +599,18 @@
           c.fillStyle = "#fff"; c.font = "800 22px Poppins, sans-serif"; c.textAlign = "center";
           c.fillText("×" + n, x + tam - 14, y + tam - 6);
         }
-        function zona(grupo, rx, ry, rw, rh, tam) {
+        function zona(grupo, rx, ry, rw, rh, tamMax) {
           var arr = porGrupoSel[grupo] || [];
           var n = arr.length; if (!n) return;
-          var cols = Math.max(1, Math.min(n, Math.ceil(Math.sqrt(n * rw / rh))));
+          var gap = 12, tam = tamMax;
+          while (tam > 56) {
+            var cols = Math.max(1, Math.min(n, Math.floor((rw + gap) / (tam + gap))));
+            var filas = Math.ceil(n / cols);
+            if (filas * tam + (filas - 1) * gap <= rh) break;
+            tam -= 8;
+          }
+          var cols = Math.max(1, Math.min(n, Math.floor((rw + gap) / (tam + gap))));
           var filas = Math.ceil(n / cols);
-          var gap = 12;
           var w = cols * tam + (cols - 1) * gap, h = filas * tam + (filas - 1) * gap;
           var x0 = rx + (rw - w) / 2, y0 = ry + (rh - h) / 2;
           arr.forEach(function (f, i) {
@@ -598,16 +620,16 @@
           });
         }
         // Verduras arriba, proteína abajo a la izquierda, carbohidratos abajo a la derecha, grasa al centro.
-        zona("verdura", cx - 185, cy - 225, 370, 150, 78);
-        zona("proteina", cx - 190, cy + 40, 170, 165, 78);
-        zona("carbohidrato", cx + 20, cy + 40, 170, 165, 78);
-        zona("grasa", cx - 48, cy - 58, 96, 96, 60);
+        zona("verdura", cx - 200, cy - 235, 400, 165, 150);
+        zona("proteina", cx - 205, cy + 30, 190, 175, 140);
+        zona("carbohidrato", cx + 15, cy + 30, 190, 175, 140);
+        zona("grasa", cx - 55, cy - 62, 110, 110, 100);
         // Postre (la fruta), aparte, como se sirve al final.
         var frutas = porGrupoSel.fruta || [];
         if (frutas.length) {
           c.fillStyle = "#B83684"; c.font = "700 30px Poppins, sans-serif"; c.textAlign = "center";
           c.fillText("Postre · la fruta, al final", 540, 785);
-          var tam = 70, gap = 12, w = frutas.length * tam + (frutas.length - 1) * gap;
+          var tam = 96, gap = 12, w = frutas.length * tam + (frutas.length - 1) * gap;
           var x0 = 540 - w / 2, y0 = 800;
           frutas.forEach(function (f, i) {
             var x = x0 + i * (tam + gap);

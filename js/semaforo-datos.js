@@ -27,8 +27,8 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": false,
   "tip": "La zanahoria cruda o cocida es de seguido: cruje rico y tiene vitamina A.",
   "dato": "",
-  "foto": "https://live.staticflickr.com/3034/2336528175_4087c9a948.jpg",
-  "foto_titulo": "carrots"
+  "foto": "https://live.staticflickr.com/4083/5165403759_57de3c1450_b.jpg",
+  "foto_titulo": "Carrots, Carrots and Carrots"
  },
  {
   "n": "Agua natural",
@@ -47,8 +47,8 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": false,
   "tip": "El arroz es de a veces: da energía, y en porción de ¼ de taza es 1 equivalente.",
   "dato": "",
-  "foto": "https://live.staticflickr.com/4009/4506137935_7220186cb4_b.jpg",
-  "foto_titulo": "Sauteed Broccoli Rabe, Steamed White Rice, and Oven Fried Catfish"
+  "foto": "https://upload.wikimedia.org/wikipedia/commons/7/77/Steamed_rice_in_bowl_01.jpg",
+  "foto_titulo": "Steamed rice in bowl 01"
  },
  {
   "n": "Pan de caja",
@@ -67,8 +67,8 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": false,
   "tip": "La tortilla de maíz es de a veces: una pieza es 1 equivalente y es la base de muchos platillos.",
   "dato": "",
-  "foto": "https://live.staticflickr.com/6239/6306095903_78a665890e_b.jpg",
-  "foto_titulo": "Mmm... Tacos - chorizo, queso fresco, onions, tomatoes, jalapenos, sour cream, corn tortillas"
+  "foto": "https://live.staticflickr.com/51/151010202_ea90f701b5_b.jpg",
+  "foto_titulo": "corn tortillas"
  },
  {
   "n": "Queso panela",
@@ -97,8 +97,8 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": false,
   "tip": "Las papitas de bolsa son de vez en cuando: mucha sal y grasa, y se acaban sin sentir.",
   "dato": "",
-  "foto": "https://live.staticflickr.com/3041/4569119702_ea5af61ccd_b.jpg",
-  "foto_titulo": "Lay's potato chips bag"
+  "foto": "https://live.staticflickr.com/22/42711932_63275a104a_b.jpg",
+  "foto_titulo": "fast food is the best!"
  },
  {
   "n": "Dulces",
@@ -115,7 +115,7 @@ const SEMAFORO_ALIMENTOS = [
   "color": "rojo",
   "nivel": "facil",
   "tramposo": false,
-  "tip": "El helado es de vez en cuando: ½ taza es 1 equivalente de leche con azúcar; se disfruta, no se prohíbe.",
+  "tip": "El helado es de vez en cuando: ½ taza es 1 equivalente; se disfruta, no se prohíbe.",
   "dato": "",
   "foto": "https://live.staticflickr.com/7219/7359961804_a7ae244934_b.jpg",
   "foto_titulo": "Sweet Sunday, Ice Cream Edition [162/366]"
@@ -221,14 +221,14 @@ const SEMAFORO_ALIMENTOS = [
   "foto_titulo": "Cooling oven prepared 'boiled' eggs"
  },
  {
-  "n": "Leche",
+  "n": "Agua de jamaica con azúcar",
   "color": "amarillo",
   "nivel": "medio",
   "tramposo": false,
-  "tip": "La leche es de a veces: 1 taza es 1 equivalente.",
-  "dato": "1 vaso de leche = 12 g de carbohidratos.",
-  "foto": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Glass_of_milk_on_tablecloth.jpg",
-  "foto_titulo": "Glass of milk on tablecloth"
+  "tip": "El agua de jamaica con azúcar es de a veces: el azúcar es lo que la pone en amarillo; sin azúcar, sería verde.",
+  "dato": "",
+  "foto": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Agua_de_jamaica.jpg",
+  "foto_titulo": "Agua de jamaica"
  },
  {
   "n": "Aguacate",
@@ -267,8 +267,8 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": true,
   "tip": "¡Tramposo! El jugo de naranja parece sano, pero es de vez en cuando: al exprimirlo se pierde la fibra y queda el azúcar concentrada. Mejor la naranja entera.",
   "dato": "½ taza de jugo = 1 equivalente de fruta, pero sin la fibra.",
-  "foto": "https://live.staticflickr.com/5175/5453632542_aba35ca1b9_b.jpg",
-  "foto_titulo": "Orange juice glass in HDR fx"
+  "foto": "https://live.staticflickr.com/5816/22927732374_06442014fd_b.jpg",
+  "foto_titulo": "Fresh glass of orange juice"
  },
  {
   "n": "Barrita de granola",
@@ -307,8 +307,8 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": true,
   "tip": "¡Tramposo! El jugo de caja dice 'néctar' pero casi siempre es agua con azúcar. Es de vez en cuando.",
   "dato": "",
-  "foto": "https://live.staticflickr.com/54/149051867_9ac0163171_b.jpg",
-  "foto_titulo": "everett drinking trader joe's juice box"
+  "foto": "https://live.staticflickr.com/2518/5825874728_5ca8649341_b.jpg",
+  "foto_titulo": "Juice Box"
  },
  {
   "n": "Cereal azucarado",
@@ -327,8 +327,8 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": true,
   "tip": "¡Tramposas! Las galletas maría se sienten ligeras, pero son harina refinada con azúcar: de a veces, 5 piezas son 1 equivalente.",
   "dato": "",
-  "foto": "https://live.staticflickr.com/4130/4956021509_c4ca4a02c8_b.jpg",
-  "foto_titulo": "Maria biscuits: nice cookies Sent from my BlackBerry wireless device"
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Biskuit_Marie_Regal.jpg/1280px-Biskuit_Marie_Regal.jpg",
+  "foto_titulo": "Biskuit Marie Regal"
  },
  {
   "n": "Refresco light",
