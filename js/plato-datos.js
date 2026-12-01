@@ -58,8 +58,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 1,
   "hc": 0,
   "hc_eq": 0.0,
-  "foto": "https://live.staticflickr.com/3138/2705561380_68b6bf0e61_b.jpg",
-  "foto_titulo": "Pinenut and Custard filled Egg White Puffs - Sungs Kitchen"
+  "foto": "https://live.staticflickr.com/3277/2862928062_b9351549f0_b.jpg",
+  "foto_titulo": "Scrambled Egg Whites"
  },
  {
   "n": "Queso cottage",
@@ -70,8 +70,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 1,
   "hc": 0,
   "hc_eq": 0.0,
-  "foto": "https://live.staticflickr.com/2188/1517531815_d2551acc04_b.jpg",
-  "foto_titulo": "Palak Paneer (Pureed Spinach with cottage cheese)"
+  "foto": "https://upload.wikimedia.org/wikipedia/commons/1/16/Cottagecheese200px.jpg",
+  "foto_titulo": "Cottage cheese in a bowl"
  },
  {
   "n": "Pechuga de pavo",
@@ -82,8 +82,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 1,
   "hc": 0,
   "hc_eq": 0.0,
-  "foto": "https://live.staticflickr.com/2279/2216383605_edb763cd63_b.jpg",
-  "foto_titulo": "Turkey-2827"
+  "foto": "https://live.staticflickr.com/3834/8856178134_8a72109be1_b.jpg",
+  "foto_titulo": "Sliced Turkey Dinner, Mashed Potatoes, Gravy, Green Beans"
  },
  {
   "n": "Camarón cocido",
@@ -118,8 +118,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 3,
   "hc": 0,
   "hc_eq": 0.0,
-  "foto": "https://live.staticflickr.com/6223/6256959853_c856ceaab2_b.jpg",
-  "foto_titulo": "Mmm... Corned beef and Swiss on deli rye with Dijon and dill pickles"
+  "foto": "https://live.staticflickr.com/2714/4100349868_4d3cec9bc9_b.jpg",
+  "foto_titulo": "Turkey ham with vegetables"
  },
  {
   "n": "Queso panela",
@@ -562,8 +562,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 4,
   "hc_eq": 0.3,
-  "foto": "https://live.staticflickr.com/4038/4359148688_1b658e1964_b.jpg",
-  "foto_titulo": "Sliced - Zucchini, sunflower seed, Laucke Wholemeal Bread Mix - Breville Breadmaker"
+  "foto": "https://live.staticflickr.com/5062/5862977026_7408edb4f4_b.jpg",
+  "foto_titulo": "Grilled zucchini"
  },
  {
   "n": "Espinaca cocida",
@@ -838,8 +838,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 15,
   "hc_eq": 1.0,
-  "foto": "https://live.staticflickr.com/212/503533058_41ff8ed781_b.jpg",
-  "foto_titulo": "frozen watermelon brain"
+  "foto": "https://live.staticflickr.com/6135/5966455913_c126c86a67_b.jpg",
+  "foto_titulo": "watermelon slices"
  },
  {
   "n": "Melón",

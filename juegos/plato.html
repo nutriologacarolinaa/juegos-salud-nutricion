@@ -76,7 +76,7 @@
           <div class="plate-diagram" aria-hidden="true">
             <div class="seg seg-verdura"><span><small>½</small>VERDURAS</span></div>
             <div class="seg seg-proteina"><span><small>¼</small>PROTEÍNA</span></div>
-            <div class="seg seg-carbo"><span><small>¼</small>CARBO-<br>HIDRATOS</span></div>
+            <div class="seg seg-carbo"><span><small>¼</small>CARBOHIDRATOS</span></div>
             <div class="seg-grasa">GRASA</div>
           </div>
           <p class="plate-empty-note" id="plato-vacio-nota">Tu plato está vacío. Toca un alimento para empezar.</p>
@@ -219,8 +219,8 @@
         gruposHtml += '<button class="food-card" data-i="' + o.i + '" aria-pressed="false">' +
           '<img src="' + esc(f.foto) + '" alt="' + esc(f.n) + '" loading="lazy">' + badge +
           '<span class="food-name">' + esc(f.n) + '</span>' + beneficio +
-          '<span class="food-meta">Porción: ' + esc(f.porcion) + '</span>' +
-          '<span class="food-vals">' + f.kcal + ' kcal · ' + f.prot + ' g proteína · ' + f.hc + ' g carbohidratos</span></button>';
+          '<span class="food-meta">Porción: ' + esc(f.porcion).replace(/(\d+)\s*g\b/g, "$1&nbsp;g") + '</span>' +
+          '<span class="food-vals"><span class="val">' + f.kcal + ' kcal</span> · <span class="val">' + f.prot + ' g proteína</span> · <span class="val">' + f.hc + ' g carbohidratos</span></span></button>';
       });
       gruposHtml += "</div>";
     });

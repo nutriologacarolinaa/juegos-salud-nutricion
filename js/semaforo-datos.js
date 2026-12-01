@@ -257,7 +257,7 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": false,
   "tip": "Las donas son de vez en cuando: harina refinada, azúcar y grasa frita.",
   "dato": "",
-  "foto": "https://live.staticflickr.com/11/12798304_fd3494363f_b.jpg",
+  "foto": "https://live.staticflickr.com/6132/5917694470_a3f52ea57c_b.jpg",
   "foto_titulo": "Donuts"
  },
  {
