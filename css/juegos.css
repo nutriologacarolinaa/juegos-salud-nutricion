@@ -163,8 +163,8 @@
 .plate-diagram .seg small { display: block; font-size: 1.3rem; letter-spacing: 0.04em; }
 .plate-diagram .seg-verdura { top: 24%; left: 50%; transform: translate(-50%, -50%); }
 .plate-diagram .seg-proteina { top: 76%; left: 24%; transform: translate(-50%, -50%); }
-.plate-diagram .seg-carbo { top: 76%; left: 76%; transform: translate(-50%, -50%); font-size: 0.92rem; }
-.plate-diagram .seg-carbo small { font-size: 1.2rem; }
+.plate-diagram .seg-carbo { top: 76%; left: 76%; transform: translate(-50%, -50%); font-size: 0.72rem; letter-spacing: 0.01em; white-space: nowrap; }
+.plate-diagram .seg-carbo small { font-size: 1rem; }
 .plate-diagram .seg-grasa {
   position: absolute;
   left: 50%; top: 50%;
