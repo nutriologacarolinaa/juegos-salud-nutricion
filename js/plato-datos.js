@@ -130,8 +130,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 3,
   "hc": 0,
   "hc_eq": 0.0,
-  "foto": "https://live.staticflickr.com/8084/8327082559_452e7c62e8_b.jpg",
-  "foto_titulo": "Grilled watermelon with panela cheese and pumpkin-seed sauce"
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/WikiCheese_-_Queso_Panela_01.jpg/1280px-WikiCheese_-_Queso_Panela_01.jpg",
+  "foto_titulo": "WikiCheese - Queso Panela 01.jpg"
  },
  {
   "n": "Pierna de pollo",
@@ -166,8 +166,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 3,
   "hc": 0,
   "hc_eq": 0.0,
-  "foto": "https://live.staticflickr.com/4012/4681033650_03e5d6cc8d_b.jpg",
-  "foto_titulo": "Pasta with Sardine-Tomato Sauce"
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Sardines_in_olive_oil_%26_tomato_sauce.JPG/1280px-Sardines_in_olive_oil_%26_tomato_sauce.JPG",
+  "foto_titulo": "Sardines in olive oil & tomato sauce.JPG"
  },
  {
   "n": "Huevo entero",
@@ -202,8 +202,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 3,
   "hc": 0,
   "hc_eq": 0.0,
-  "foto": "https://live.staticflickr.com/2357/2123938252_8939b5b970_b.jpg",
-  "foto_titulo": "French Toast with Ricotta Cheese and Poached Fruits - Squisito"
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Ricotta_fresca_%28Wiki_Loves_Sicilia%29.jpg/1280px-Ricotta_fresca_%28Wiki_Loves_Sicilia%29.jpg",
+  "foto_titulo": "Ricotta fresca"
  },
  {
   "n": "Tortilla de maíz",
@@ -238,8 +238,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 15,
   "hc_eq": 1.0,
-  "foto": "https://live.staticflickr.com/8322/7891841502_d21c253279.jpg",
-  "foto_titulo": "Oatmeal bowl construction site"
+  "foto": "https://live.staticflickr.com/3198/2732313297_4ea744bee1_b.jpg",
+  "foto_titulo": "Breakfast porridge"
  },
  {
   "n": "Papa cocida",
@@ -250,8 +250,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 15,
   "hc_eq": 1.0,
-  "foto": "https://live.staticflickr.com/2477/4378140981_fc2c997744_b.jpg",
-  "foto_titulo": "Foods of Khulungira: Maize meal (ugali), boiled potatoes, chicken stew, pumpkin leaves, fried potatoes and sweet potatoes"
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Boiled_potatoes_with_salt_-_Massachusetts.jpg/1280px-Boiled_potatoes_with_salt_-_Massachusetts.jpg",
+  "foto_titulo": "Boiled potatoes with salt - Massachusetts.jpg"
  },
  {
   "n": "Elote cocido",
@@ -298,8 +298,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 15,
   "hc_eq": 1.0,
-  "foto": "https://live.staticflickr.com/5334/9408996719_f3c203733a_b.jpg",
-  "foto_titulo": "Tahini lentils with pre-cooked quinoa and bulgur mix, courgette and tomato..."
+  "foto": "https://live.staticflickr.com/8446/7846458390_b6b1fe48f5_b.jpg",
+  "foto_titulo": "Confetti quinoa"
  },
  {
   "n": "Camote cocido",
@@ -406,8 +406,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 1,
   "hc": 20,
   "hc_eq": 1.3,
-  "foto": "https://live.staticflickr.com/8034/8037410195_6f24bdbe22_b.jpg",
-  "foto_titulo": "Cooked fava beans (broad beans) and beach herbs"
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Cooked_Fava_beans.jpg/1280px-Cooked_Fava_beans.jpg",
+  "foto_titulo": "Cooked Fava beans.jpg"
  },
  {
   "n": "Aguacate",
@@ -442,8 +442,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 5,
   "hc": 3,
   "hc_eq": 0.2,
-  "foto": "https://live.staticflickr.com/2255/2258190742_bb5b4b4ee4.jpg",
-  "foto_titulo": "Walnuts and peanuts"
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Walnuts_-_whole_and_open_with_halved_kernel.jpg/1280px-Walnuts_-_whole_and_open_with_halved_kernel.jpg",
+  "foto_titulo": "Walnuts - whole and open with halved kernel.jpg"
  },
  {
   "n": "Cacahuates",
@@ -454,8 +454,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 5,
   "hc": 3,
   "hc_eq": 0.2,
-  "foto": "https://live.staticflickr.com/1540/24020283829_451cfd21ac_b.jpg",
-  "foto_titulo": "Bananacue and roasted peanuts"
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Peanuts_%28Arachis_hypogaea%29_-_in_shell%2C_shell_cracked_open%2C_shelled%2C_peeled.jpg/1280px-Peanuts_%28Arachis_hypogaea%29_-_in_shell%2C_shell_cracked_open%2C_shelled%2C_peeled.jpg",
+  "foto_titulo": "Peanuts (Arachis hypogaea) - in shell, shell cracked open, shelled, peeled.jpg"
  },
  {
   "n": "Pepitas",
@@ -502,8 +502,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 5,
   "hc": 3,
   "hc_eq": 0.2,
-  "foto": "https://live.staticflickr.com/4019/4302429978_bbeabbb40f_b.jpg",
-  "foto_titulo": "Goji Berries, Raisins, and Black Sesame Seeds"
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Sa_white_sesame_seeds.jpg/1280px-Sa_white_sesame_seeds.jpg",
+  "foto_titulo": "Sa white sesame seeds.jpg"
  },
  {
   "n": "Pistaches",
@@ -610,8 +610,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 4,
   "hc_eq": 0.3,
-  "foto": "https://live.staticflickr.com/1350/624168078_db8af9650d_b.jpg",
-  "foto_titulo": "Cochineal nopal cactus"
+  "foto": "https://live.staticflickr.com/3579/3829036499_a78507aa86_b.jpg",
+  "foto_titulo": "Ensalada de Nopales"
  },
  {
   "n": "Pepino",
@@ -634,8 +634,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 4,
   "hc_eq": 0.3,
-  "foto": "https://live.staticflickr.com/5712/22586429857_f198517476_b.jpg",
-  "foto_titulo": "CHAYOTE O GUISQUIL ."
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Chayote_1.jpg/1280px-Chayote_1.jpg",
+  "foto_titulo": "Chayote 1.jpg"
  },
  {
   "n": "Coliflor cocida",
@@ -646,8 +646,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 4,
   "hc_eq": 0.3,
-  "foto": "https://live.staticflickr.com/33/59175866_fcc39b4bc2.jpg",
-  "foto_titulo": "Cauliflower Cheese Soup (Recipe)"
+  "foto": "https://upload.wikimedia.org/wikipedia/commons/d/df/Steamed_cauliflower_with_mustard_sauce%2C_vegan_%287159710615%29.jpg",
+  "foto_titulo": "Steamed cauliflower with mustard sauce, vegan (7159710615).jpg"
  },
  {
   "n": "Ejotes cocidos",
@@ -694,8 +694,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 4,
   "hc_eq": 0.3,
-  "foto": "https://live.staticflickr.com/154/401698498_c8ce698a82_b.jpg",
-  "foto_titulo": "onion"
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Mixed_onions.jpg/1280px-Mixed_onions.jpg",
+  "foto_titulo": "Mixed onions.jpg"
  },
  {
   "n": "Betabel cocido",
@@ -706,8 +706,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 4,
   "hc_eq": 0.3,
-  "foto": "https://live.staticflickr.com/21/94635795_180a8ec392_b.jpg",
-  "foto_titulo": "A lovely beetroot crime scene"
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Beetroot_preparing_for_curry.jpg/1280px-Beetroot_preparing_for_curry.jpg",
+  "foto_titulo": "Beetroot preparing for curry.jpg"
  },
  {
   "n": "Espárragos",
@@ -742,8 +742,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 4,
   "hc_eq": 0.3,
-  "foto": "https://live.staticflickr.com/5596/14679846943_7545a3d4ff_b.jpg",
-  "foto_titulo": "Swiss Chard, Vegetable Oyster (salsify), Turnip, and Onion."
+  "foto": "https://live.staticflickr.com/7101/7355348630_743d036dbd_b.jpg",
+  "foto_titulo": "Swiss Chard Jun 9, 2012 3-22 PM"
  },
  {
   "n": "Manzana",
@@ -790,8 +790,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 15,
   "hc_eq": 1.0,
-  "foto": "https://live.staticflickr.com/4096/4755783029_f2f16744e5_b.jpg",
-  "foto_titulo": "PAPAYA"
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Papaya_-_longitudinal_section.jpg/1280px-Papaya_-_longitudinal_section.jpg",
+  "foto_titulo": "Papaya - longitudinal section.jpg"
  },
  {
   "n": "Mango",
@@ -826,8 +826,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 15,
   "hc_eq": 1.0,
-  "foto": "https://live.staticflickr.com/105/301891165_0dbb269ee1_b.jpg",
-  "foto_titulo": "al-pineapple"
+  "foto": "https://live.staticflickr.com/4102/4801048080_bb78aec138_b.jpg",
+  "foto_titulo": "Pineapple Fruit"
  },
  {
   "n": "Sandía",
@@ -850,8 +850,8 @@ const PLATO_ALIMENTOS = [
   "grasa": 0,
   "hc": 15,
   "hc_eq": 1.0,
-  "foto": "https://live.staticflickr.com/127/408478022_b1c7f2d1cd.jpg",
-  "foto_titulo": "melon"
+  "foto": "https://live.staticflickr.com/6076/6110301419_4815b2377d_b.jpg",
+  "foto_titulo": "Cantaloupe: Problem Fruit"
  },
  {
   "n": "Pera",
@@ -912,29 +912,5 @@ const PLATO_ALIMENTOS = [
   "hc_eq": 1.0,
   "foto": "https://live.staticflickr.com/2456/4079430848_ac593bd582.jpg",
   "foto_titulo": "Satsuma Mandarin Orange 1105091912"
- },
- {
-  "n": "Leche descremada",
-  "g": "leche",
-  "porcion": "1 taza · 240 ml",
-  "kcal": 95,
-  "prot": 9,
-  "grasa": 2,
-  "hc": 12,
-  "hc_eq": 0.8,
-  "foto": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Glass_of_milk_on_tablecloth.jpg",
-  "foto_titulo": "Glass of milk on tablecloth"
- },
- {
-  "n": "Yogur natural sin azúcar",
-  "g": "leche",
-  "porcion": "¾ de taza · 180 g",
-  "kcal": 110,
-  "prot": 9,
-  "grasa": 4,
-  "hc": 12,
-  "hc_eq": 0.8,
-  "foto": "https://live.staticflickr.com/4137/4863479378_7ff57a9929_b.jpg",
-  "foto_titulo": "Yuforia natural yogurt"
  }
 ];

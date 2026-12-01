@@ -96,6 +96,7 @@
           <div class="share-row" style="margin-top:18px">
             <button class="btn btn-start" id="btn-empezar">▶ Empezar a jugar</button>
             <button class="btn btn-white" id="btn-guia" type="button" aria-expanded="false">Ver guía completa</button>
+            <button class="sound-btn sound-btn-sema" id="btn-sonido-sema-config" type="button" aria-pressed="true">🔊 Sonido</button>
           </div>
           <p class="config-facts">12 alimentos por partida · tu tiempo corre · 5 estrellas por ganar</p>
 
@@ -119,6 +120,7 @@
             <span class="mini-light" id="sema-minilight" title="El semáforo se enciende en cuanto respondes"><i data-luz="rojo"></i><i data-luz="amarillo"></i><i data-luz="verde"></i></span>
             <span>⏱ Tiempo: <strong id="sema-tiempo">00:00</strong></span>
             <span class="hud-tag" id="sema-tag">Adultos · Nivel Suave</span>
+            <button class="sound-btn sound-btn-sema" id="btn-sonido-sema" type="button" aria-pressed="true">🔊 Sonido</button>
           </div>
           <p class="progress-text" id="sema-progreso"></p>
           <div class="progress"><i id="sema-barra" style="width:0%"></i></div>
@@ -203,6 +205,42 @@
     var jugador = 1, puntosJ1 = null, tiempoJ1 = null;
     var timerId = null, segundos = 0, seedActual = 0, codigoActual = "";
     var respondido = false, glucosaHecha = false;
+
+    // Sonidos suaves (Web Audio API, sin archivos). Se crean solo cuando la jugadora toca algo.
+    var Sonido = (function () {
+      var ctx = null, activo = true;
+      try { activo = localStorage.getItem("semaforo-sonido") !== "off"; } catch (e) {}
+      function ac() {
+        if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+        if (ctx && ctx.state === "suspended") { ctx.resume(); }
+        return ctx;
+      }
+      function nota(freq, t0, dur, vol) {
+        var c = ac(); if (!c || !activo) return;
+        var o = c.createOscillator(), g = c.createGain();
+        o.type = "sine"; o.frequency.value = freq;
+        var t = c.currentTime + t0;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g); g.connect(c.destination);
+        o.start(t); o.stop(t + dur + 0.05);
+      }
+      return {
+        correcto: function () { nota(523, 0, 0.16); nota(784, 0.1, 0.22); },
+        error: function () { nota(330, 0, 0.18); nota(262, 0.12, 0.22); },
+        luz: function () { nota(988, 0, 0.09, 0.08); },
+        estaActivo: function () { return activo; },
+        toggle: function () { activo = !activo; try { localStorage.setItem("semaforo-sonido", activo ? "on" : "off"); } catch (e) {} return activo; }
+      };
+    })();
+    function pintarSonidoSema() {
+      var on = Sonido.estaActivo();
+      document.querySelectorAll(".sound-btn-sema").forEach(function (b) {
+        b.textContent = on ? "🔊 Sonido" : "🔇 Sin sonido";
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
 
     var $ = function (id) { return document.getElementById(id); };
     function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -305,6 +343,7 @@
         var c = el.getAttribute("data-luz");
         el.className = color === c ? "on-" + (c === "rojo" ? "r" : c === "amarillo" ? "y" : "g") : "";
       });
+      if (color) Sonido.luz();
     }
     function empezar() {
       var alimentos = SEMAFORO_ALIMENTOS.filter(function (f) { return f.nivel === nivel; });
@@ -368,7 +407,7 @@
         var f = orden[idx];
         var elegido = b.getAttribute("data-color");
         var ok = elegido === f.color;
-        if (ok) { aciertos++; racha++; } else { racha = 0; }
+        if (ok) { aciertos++; racha++; Sonido.correcto(); } else { racha = 0; Sonido.error(); }
         pintarMiniLuz(f.color);
         $("sema-puntos").textContent = aciertos;
         $("sema-racha").textContent = racha;
@@ -472,6 +511,10 @@
       $("btn-guardar-top").disabled = false;
       $("btn-guardar-top").textContent = "Guardar mi puntaje";
       window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    pintarSonidoSema();
+    document.querySelectorAll(".sound-btn-sema").forEach(function (b) {
+      b.addEventListener("click", function () { Sonido.toggle(); pintarSonidoSema(); });
     });
     $("btn-empezar").addEventListener("click", empezar);
   })();

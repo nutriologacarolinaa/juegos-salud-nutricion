@@ -730,3 +730,267 @@
 @media print {
   .nutria-scene-card, .timeline-card, .sema-play-card, .challenge-card { box-shadow: none; }
 }
+
+/* ============================================================
+   Ronda de arreglos (2026-12-01): panel fijo, porciones,
+   platillo servido, sonidos y encabezados por grupo
+   ============================================================ */
+
+/* ---------- Barra fija del plato (punto 1) ---------- */
+.plato-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--cream);
+  border: 1.5px solid var(--line);
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 6px 18px rgba(63, 94, 70, 0.16);
+  padding: 10px 12px;
+  margin: 14px 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.mini-plate {
+  position: relative;
+  flex: 0 0 auto;
+  width: 58px; height: 58px;
+  border-radius: 50%;
+  background: conic-gradient(from 270deg, #D8EFE0 0deg 180deg, #FDF3C4 180deg 270deg, #FBDCE8 270deg 360deg);
+  border: 3px solid #fff;
+  outline: 1.5px solid var(--line);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+.mini-plate .mini-grasa {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 20px; height: 20px;
+  transform: translate(-50%, -50%);
+  background: #FBE3C8;
+  border-radius: 50%;
+  border: 2px solid #fff;
+}
+.plato-sticky-body { flex: 1 1 320px; min-width: 0; }
+.plato-sticky .group-counters { margin: 0 0 6px; }
+.plato-sticky .totals { margin: 0; }
+.plato-sticky .total-chip { font-size: 0.8rem; padding: 5px 9px; }
+.plato-sticky .total-chip strong { font-size: 0.95rem; display: inline; }
+.btn-evaluar-mini { min-height: 44px; padding: 8px 18px; font-size: 0.95rem; flex: 0 0 auto; }
+
+/* ---------- Botón de sonido (punto 2) ---------- */
+.sound-btn {
+  background: #fff;
+  border: 2px solid var(--sage);
+  color: var(--sage);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  flex: 0 0 auto;
+  min-height: 44px;
+}
+.sound-btn:hover { background: var(--sage-pale); }
+.sound-btn[aria-pressed="false"] { opacity: 0.6; }
+
+/* ---------- Encabezados de grupo inconfundibles (punto 5) ---------- */
+#plato-grupos .group-title {
+  margin: 36px 0 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  border: 1.5px solid transparent;
+}
+#plato-grupos .group-title h3 { font-size: 1.35rem; margin: 0; }
+#plato-grupos .group-title .group-count { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; }
+#plato-grupos .group-title .group-req { font-weight: 700; font-size: 0.92rem; }
+#plato-grupos .group-title .group-llevas { font-weight: 800; }
+#plato-grupos .group-title .group-note { font-size: 0.85rem; flex-basis: 100%; }
+.group-title--proteina { background: #FBDCE8; border-color: #F2A9C6; }
+.group-title--proteina h3, .group-title--proteina .group-count, .group-title--proteina .group-req { color: #B83684; }
+.group-title--carbohidrato { background: #FDF3C4; border-color: #E8D48A; }
+.group-title--carbohidrato h3, .group-title--carbohidrato .group-count, .group-title--carbohidrato .group-req { color: #7A5B00; }
+.group-title--grasa { background: #E7EEE3; border-color: #B9CDB4; }
+.group-title--grasa h3, .group-title--grasa .group-count, .group-title--grasa .group-req { color: #3F5E46; }
+.group-title--verdura { background: #D8EFE0; border-color: #A5D6A7; }
+.group-title--verdura h3, .group-title--verdura .group-count, .group-title--verdura .group-req { color: #2E7D32; }
+.group-title--fruta { background: #F6E3EE; border-color: #E3B7D4; }
+.group-title--fruta h3, .group-title--fruta .group-count, .group-title--fruta .group-req { color: #9E2C70; }
+
+/* ---------- Control de porciones + / - (punto 6) ---------- */
+.food-card .porc-badge {
+  position: absolute;
+  top: 10px; right: 10px;
+  background: var(--sage);
+  color: #fff;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-weight: 800;
+  font-size: 0.85rem;
+  z-index: 2;
+}
+.porc-ctrl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 0 10px;
+}
+.food-card:not(.sel) .porc-ctrl { display: none; }
+.porc-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--sage);
+  background: #fff;
+  color: var(--sage);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+}
+.porc-btn:hover { background: var(--sage-pale); }
+.porc-btn:disabled { opacity: 0.35; cursor: default; }
+.porc-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--sage);
+  font-size: 0.95rem;
+  min-width: 78px;
+  text-align: center;
+}
+
+/* ---------- Platillo servido (punto 10) ---------- */
+.dish-plate {
+  position: relative;
+  width: min(360px, 88vw);
+  aspect-ratio: 1;
+  margin: 18px auto 6px;
+  border-radius: 50%;
+  background: #fff;
+  border: 5px solid #fff;
+  outline: 2px solid var(--line);
+  box-shadow: var(--shadow), inset 0 0 0 2px #EFEFEF;
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+}
+.dish-zone {
+  position: absolute;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.dish-zone--verdura { top: 3%; left: 8%; right: 8%; height: 33%; }
+.dish-zone--proteina { bottom: 5%; left: 6%; width: 40%; height: 34%; }
+.dish-zone--carbohidrato { bottom: 5%; right: 6%; width: 40%; height: 34%; }
+.dish-zone--grasa { left: 50%; top: 50%; transform: translate(-50%, -50%); width: 26%; height: 26%; }
+.dish-item {
+  position: relative;
+  width: 54px; height: 54px;
+  border-radius: 13px;
+  flex: 0 0 auto;
+}
+.dish-item img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 13px;
+  border: 3px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  display: block;
+  margin: 0;
+}
+.dish-item .dish-x {
+  position: absolute;
+  right: -4px; bottom: -4px;
+  background: var(--sage);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border: 2px solid #fff;
+}
+.dish-dessert {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 10px auto 4px;
+  max-width: 420px;
+}
+.dish-dessert-label { font-weight: 700; color: var(--pink); font-size: 0.92rem; }
+.dish-dessert .dish-item { width: 46px; height: 46px; }
+.dish-dessert .dish-item img { border-radius: 11px; }
+
+/* ---------- Resumen que nombra todo (punto 7) ---------- */
+.plato-resumen { list-style: none; margin: 10px 0; padding: 0; text-align: left; }
+.plato-resumen li { padding: 4px 0; line-height: 1.45; font-size: 0.95rem; }
+.plato-resumen .res-grupo {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--sage);
+  font-size: 1.05rem;
+  margin-top: 8px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+}
+
+/* ---------- Tabla de equivalentes, solo si se quiere ver (punto 8) ---------- */
+.equivalentes-detalle {
+  max-width: 720px;
+  margin: 0 auto 6px;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+}
+.equivalentes-detalle summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--sage);
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+}
+.equivalentes-detalle summary:hover { background: var(--sage-pale); }
+.equivalentes-detalle p, .equivalentes-detalle ul { text-align: left; }
+.equivalentes-detalle ul { margin: 8px 0; padding-left: 20px; }
+.equivalentes-detalle li { margin: 4px 0; }
+
+/* ---------- HUD del semáforo fijo al bajar (punto 2a) ---------- */
+.sema-hud {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 6px 18px rgba(63, 94, 70, 0.16);
+}
+.mini-light {
+  background: #263238;
+  border-radius: 999px;
+  padding: 4px 8px;
+}
+.mini-light i { background: #455A64; }
+
+@media (max-width: 719px) {
+  .plato-sticky { gap: 8px; padding: 8px 10px; }
+  .mini-plate { width: 48px; height: 48px; }
+  .plato-sticky .total-chip { font-size: 0.75rem; padding: 4px 7px; }
+  .dish-item { width: 46px; height: 46px; }
+}
+@media print {
+  .plato-sticky, .sound-btn { display: none; }
+  .dish-plate { box-shadow: none; }
+}

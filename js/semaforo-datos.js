@@ -77,8 +77,8 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": false,
   "tip": "El queso panela es de a veces: 3 cubos son 1 equivalente de proteína.",
   "dato": "",
-  "foto": "https://live.staticflickr.com/8084/8327082559_452e7c62e8_b.jpg",
-  "foto_titulo": "Grilled watermelon with panela cheese and pumpkin-seed sauce"
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/WikiCheese_-_Queso_Panela_01.jpg/1280px-WikiCheese_-_Queso_Panela_01.jpg",
+  "foto_titulo": "WikiCheese - Queso Panela 01.jpg"
  },
  {
   "n": "Refresco",
@@ -87,8 +87,8 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": false,
   "tip": "El refresco es de vez en cuando: una lata tiene como 4 equivalentes de azúcar y no nutre.",
   "dato": "",
-  "foto": "https://live.staticflickr.com/1/1274258_0cb7eb2a6c_b.jpg",
-  "foto_titulo": "Soda Can"
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Coca-cola_50cl_can_-_Italia.jpg/1280px-Coca-cola_50cl_can_-_Italia.jpg",
+  "foto_titulo": "Coca-cola 50cl can - Italia.jpg"
  },
  {
   "n": "Papas fritas",
@@ -117,8 +117,8 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": false,
   "tip": "El helado es de vez en cuando: ½ taza es 1 equivalente de leche con azúcar; se disfruta, no se prohíbe.",
   "dato": "",
-  "foto": "https://live.staticflickr.com/4021/4343142522_e642459420_b.jpg",
-  "foto_titulo": "Ice Cream Break"
+  "foto": "https://live.staticflickr.com/7219/7359961804_a7ae244934_b.jpg",
+  "foto_titulo": "Sweet Sunday, Ice Cream Edition [162/366]"
  },
  {
   "n": "Espinaca",
@@ -167,8 +167,8 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": false,
   "tip": "La pechuga de pollo sin piel es de seguido: proteína magra, 30 g son 1 equivalente.",
   "dato": "",
-  "foto": "https://live.staticflickr.com/2297/2349086797_9e3c74dcdb_b.jpg",
-  "foto_titulo": "sin resultados"
+  "foto": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Grilled_Chicken_Breasts_%2828905381261%29.jpg",
+  "foto_titulo": "Grilled Chicken Breasts (28905381261).jpg"
  },
  {
   "n": "Yogur natural sin azúcar",
@@ -177,8 +177,8 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": false,
   "tip": "El yogur natural sin azúcar es de seguido: ¾ de taza es 1 equivalente y tiene proteína y calcio.",
   "dato": "",
-  "foto": "https://live.staticflickr.com/4137/4863479378_7ff57a9929_b.jpg",
-  "foto_titulo": "Yuforia natural yogurt"
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Plain_Yogurt.jpg/1280px-Plain_Yogurt.jpg",
+  "foto_titulo": "Plain Yogurt.jpg"
  },
  {
   "n": "Avena natural",
@@ -187,8 +187,8 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": false,
   "tip": "La avena natural es de seguido: ¼ de taza en hojuelas es 1 equivalente, con fibra que ayuda a la glucosa.",
   "dato": "",
-  "foto": "https://live.staticflickr.com/8322/7891841502_d21c253279.jpg",
-  "foto_titulo": "Oatmeal bowl construction site"
+  "foto": "https://live.staticflickr.com/3198/2732313297_4ea744bee1_b.jpg",
+  "foto_titulo": "Breakfast porridge"
  },
  {
   "n": "Pasta",
@@ -207,8 +207,8 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": false,
   "tip": "La papa cocida es de a veces: ½ pieza es 1 equivalente.",
   "dato": "",
-  "foto": "https://live.staticflickr.com/2477/4378140981_fc2c997744_b.jpg",
-  "foto_titulo": "Foods of Khulungira: Maize meal (ugali), boiled potatoes, chicken stew, pumpkin leaves, fried potatoes and sweet potatoes"
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Boiled_potatoes_with_salt_-_Massachusetts.jpg/1280px-Boiled_potatoes_with_salt_-_Massachusetts.jpg",
+  "foto_titulo": "Boiled potatoes with salt - Massachusetts.jpg"
  },
  {
   "n": "Huevo",
@@ -297,8 +297,8 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": true,
   "tip": "¡Tramposas! Las palomitas naturales son de a veces, pero las de cine con mantequilla y sal son de vez en cuando.",
   "dato": "",
-  "foto": "https://live.staticflickr.com/5529/13974033027_caae614453.jpg",
-  "foto_titulo": "Il Cenacolo - Cinema Edition #popcorn #cinema"
+  "foto": "https://live.staticflickr.com/3917/14369594251_e1e0f9fdbe_b.jpg",
+  "foto_titulo": "Popcorn bowl"
  },
  {
   "n": "Jugo de caja",
@@ -307,8 +307,8 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": true,
   "tip": "¡Tramposo! El jugo de caja dice 'néctar' pero casi siempre es agua con azúcar. Es de vez en cuando.",
   "dato": "",
-  "foto": "https://live.staticflickr.com/8099/8658499694_c703f3a9db.jpg",
-  "foto_titulo": "Juice Box"
+  "foto": "https://live.staticflickr.com/54/149051867_9ac0163171_b.jpg",
+  "foto_titulo": "everett drinking trader joe's juice box"
  },
  {
   "n": "Cereal azucarado",
@@ -357,8 +357,8 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": false,
   "tip": "Las nueces son de seguido: 5 mitades son 1 equivalente; grasa buena, en porción.",
   "dato": "",
-  "foto": "https://live.staticflickr.com/2255/2258190742_bb5b4b4ee4.jpg",
-  "foto_titulo": "Walnuts and peanuts"
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Walnuts_-_whole_and_open_with_halved_kernel.jpg/1280px-Walnuts_-_whole_and_open_with_halved_kernel.jpg",
+  "foto_titulo": "Walnuts - whole and open with halved kernel.jpg"
  },
  {
   "n": "Garbanzos",
@@ -407,7 +407,7 @@ const SEMAFORO_ALIMENTOS = [
   "tramposo": false,
   "tip": "La salchicha es de vez en cuando: es carne procesada con mucha sal y grasa.",
   "dato": "",
-  "foto": "https://live.staticflickr.com/3547/3285896505_1a225838c5_b.jpg",
-  "foto_titulo": "Raw Sausage"
+  "foto": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Sausages_on_a_Grill.jpg/1280px-Sausages_on_a_Grill.jpg",
+  "foto_titulo": "Sausages on a Grill.jpg"
  }
 ];

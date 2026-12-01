@@ -46,6 +46,17 @@
       <div class="notice-box">
         <strong>Porciones con base científica.</strong> Las porciones y los valores siguen el Sistema Mexicano de Alimentos Equivalentes, 5.ª edición, para una dieta de 2,000 kcal. Son valores de referencia para aprender jugando y no sustituyen un plan personalizado.
       </div>
+      <details class="equivalentes-detalle">
+        <summary>¿De dónde salen las porciones?</summary>
+        <p>1 equivalente es la porción que aporta una cantidad parecida de energía y nutrientes. Los valores son de la Tabla 2 del Sistema Mexicano de Alimentos Equivalentes, 5.ª edición:</p>
+        <ul>
+          <li><strong>Proteína:</strong> 1 equivalente = 7 g de proteína · 40–75 kcal.</li>
+          <li><strong>Carbohidratos:</strong> 1 equivalente = 15 g de carbohidratos · 70 kcal (leguminosas: 20 g · 120 kcal).</li>
+          <li><strong>Grasas saludables:</strong> 1 equivalente = 5 g de grasa · 45–70 kcal.</li>
+          <li><strong>Verduras:</strong> 1 equivalente = 25 kcal · 4 g de carbohidratos.</li>
+          <li><strong>Frutas · el postre:</strong> 1 equivalente = 15 g de carbohidratos · 60 kcal.</li>
+        </ul>
+      </details>
 
       <div class="game-area" id="juego-plato">
         <!-- Armar -->
@@ -70,7 +81,7 @@
               <li id="reto-fruta"><span class="box">✓</span>1 fruta de postre, al final</li>
               <li id="reto-completo"><span class="box">✓</span>Los 4 grupos en tu plato</li>
             </ul>
-            <div class="tip-green"><strong>Tip:</strong> la vitamina C de la fruta y las verduras ayuda a que tu cuerpo aproveche mejor el hierro de los frijoles y las lentejas.</div>
+            <div class="tip-green"><strong>Tip:</strong> la vitamina C de la fruta y las verduras ayuda a que tu cuerpo aproveche mejor el hierro de los frijoles y las lentejas.<br><strong>Porciones:</strong> toca un alimento para ponerlo en tu plato; con <strong>+</strong> y <strong>−</strong> le pones más porciones del mismo alimento y la proteína se suma (hasta 4 porciones).</div>
           </div>
 
           <div class="plate-diagram" aria-hidden="true">
@@ -82,17 +93,24 @@
           <p class="plate-empty-note" id="plato-vacio-nota">Tu plato está vacío. Toca un alimento para empezar.</p>
           <p class="plate-dessert">Postre: la fruta, al final de la comida.</p>
 
-          <div class="group-counters">
-            <span class="total-chip" id="cnt-proteina">Proteína <strong>0/1</strong></span>
-            <span class="total-chip" id="cnt-carbo">Carbohidratos <strong>0/1</strong></span>
-            <span class="total-chip" id="cnt-grasa">Grasa <strong>0/1</strong></span>
-            <span class="total-chip" id="cnt-verdura">Verduras <strong>0/2</strong></span>
-            <span class="total-chip" id="cnt-fruta">Fruta <strong>0/1</strong></span>
-          </div>
-          <div class="totals">
-            <span class="total-chip"><strong id="tot-kcal">0</strong>kcal aprox.</span>
-            <span class="total-chip"><strong id="tot-prot">0 g</strong>proteína</span>
-            <span class="total-chip"><strong id="tot-hc">0 g</strong>carbohidratos</span>
+          <div class="plato-sticky" id="plato-sticky">
+            <div class="mini-plate" aria-hidden="true"><span class="mini-grasa"></span></div>
+            <div class="plato-sticky-body">
+              <div class="group-counters">
+                <span class="total-chip" id="cnt-proteina">Proteína <strong>0/1</strong></span>
+                <span class="total-chip" id="cnt-carbo">Carbohidratos <strong>0/1</strong></span>
+                <span class="total-chip" id="cnt-grasa">Grasa <strong>0/1</strong></span>
+                <span class="total-chip" id="cnt-verdura">Verduras <strong>0/2</strong></span>
+                <span class="total-chip" id="cnt-fruta">Fruta <strong>0/1</strong></span>
+              </div>
+              <div class="totals">
+                <span class="total-chip"><strong id="tot-kcal">0</strong>kcal aprox.</span>
+                <span class="total-chip"><strong id="tot-prot">0 g</strong>proteína</span>
+                <span class="total-chip"><strong id="tot-hc">0 g</strong>carbohidratos</span>
+              </div>
+            </div>
+            <button class="btn btn-evaluar btn-evaluar-mini" id="btn-ver-plato-sticky" disabled>Evaluar mi plato</button>
+            <button class="sound-btn" id="btn-sonido-plato" type="button" aria-pressed="true">🔊 Sonido</button>
           </div>
 
           <div class="field"><label for="nombre-plato">Ponle nombre a tu platillo (opcional)</label>
@@ -113,7 +131,8 @@
           <div class="plate-stage" id="print-area">
             <p class="dish-name" id="plato-nombre"></p>
             <p class="progress-text" id="plato-sub"></p>
-            <div class="plate" id="plato-circulo"></div>
+            <div class="dish-plate" id="plato-circulo"></div>
+            <div class="dish-dessert" id="plato-postre"></div>
             <div id="plato-lista"></div>
             <div class="totals" id="plato-totales"></div>
             <p id="plato-hc" style="text-align:center;font-weight:700;color:var(--sage)"></p>
@@ -159,12 +178,11 @@
     "use strict";
     var OTTER = "https://live.staticflickr.com/8831/28292045561_dea7c6111c_b.jpg";
     var GRUPOS = [
-      { id: "proteina", nombre: "Proteína", nota: "1 alimento = 1 equivalente · 7 g de proteína", req: true },
-      { id: "carbohidrato", nombre: "Carbohidratos", nota: "1 alimento = 1 equivalente · 15 g de carbohidratos (20 g si es leguminosa)", req: true },
-      { id: "grasa", nombre: "Grasas saludables", nota: "1 alimento = 1 equivalente · grasa buena, en porción", req: true },
-      { id: "verdura", nombre: "Verduras", nota: "1 alimento = 1 equivalente · 25 kcal", req: true },
-      { id: "fruta", nombre: "Frutas · el postre", nota: "1 alimento = 1 equivalente · 15 g de carbohidratos", req: false },
-      { id: "leche", nombre: "Vaso de leche", nota: "1 vaso = 1 equivalente · 12 g de carbohidratos", req: false }
+      { id: "proteina", nombre: "Proteína", nota: "1 alimento = 1 equivalente · 7 g de proteína", req: true, reqTxt: "elige al menos 1" },
+      { id: "carbohidrato", nombre: "Carbohidratos", nota: "1 alimento = 1 equivalente · 15 g de carbohidratos (20 g si es leguminosa)", req: true, reqTxt: "elige al menos 1" },
+      { id: "grasa", nombre: "Grasas saludables", nota: "1 alimento = 1 equivalente · grasa buena, en porción", req: true, reqTxt: "elige al menos 1" },
+      { id: "verdura", nombre: "Verduras", nota: "1 alimento = 1 equivalente · 25 kcal", req: true, reqTxt: "elige al menos 2" },
+      { id: "fruta", nombre: "Frutas · el postre", nota: "1 alimento = 1 equivalente · 15 g de carbohidratos", req: false, reqTxt: "opcional, de postre" }
     ];
     // Insignias doradas sobre la foto (como en el juego original).
     var BADGES = {
@@ -186,21 +204,72 @@
       "Guayaba": "✦ Mucha vitamina C", "Fresas": "✦ Vitamina C y fibra",
       "Nueces": "✦ Omega-3 vegetal", "Chía": "✦ Omega-3 y fibra",
       "Aceite de oliva": "✦ Grasa buena", "Brócoli cocido": "✦ Vitamina C y fibra",
-      "Camote cocido": "✦ Vitamina A", "Zanahoria": "✦ Vitamina A",
-      "Yogur natural sin azúcar": "✦ Probióticos naturales", "Leche descremada": "✦ Calcio y proteína"
+      "Camote cocido": "✦ Vitamina A", "Zanahoria": "✦ Vitamina A"
     };
     // Modos: qué alimentos esconde cada modo (por nombre). "libre" no esconde nada.
     var MODOS = {
       libre: { nota: "Todos los alimentos a la vista. Arma libremente.", ocultar: [] },
-      glucosa: { nota: "Cuenta carbohidratos: cada alimento de carbohidrato o fruta vale 1 equivalente, la leche 0.8.", ocultar: [] },
+      glucosa: { nota: "Cuenta carbohidratos: cada alimento de carbohidrato o fruta vale 1 equivalente.", ocultar: [] },
       corazon: { nota: "Opciones amigas del corazón: pescado, nueces, aceite de oliva, aguacate y verduras.", ocultar: ["Bistec de res", "Muslo de pollo", "Pierna de pollo", "Jamón de pavo", "Bolillo"] },
       vegetariano: { nota: "Sin carne ni pescado. El huevo, el queso y las leguminosas aportan la proteína.", ocultar: ["Pechuga de pollo", "Pescado blanco", "Atún en agua", "Atún fresco", "Camarón cocido", "Salmón", "Jamón de pavo", "Pechuga de pavo", "Pierna de pollo", "Bistec de res", "Sardina en jitomate", "Muslo de pollo"] },
       mexicano: { nota: "Lo rico y económico de siempre: tortilla, frijoles, huevo, nopal y fruta de temporada.", ocultar: ["Salmón", "Atún en agua", "Atún fresco", "Camarón cocido", "Quinua cocida", "Espagueti cocido", "Pan de caja integral", "Bolillo", "Amaranto", "Palomitas naturales", "Tostadas horneadas", "Almendras", "Nueces", "Chía", "Crema de cacahuate", "Pistaches", "Jamón de pavo", "Pechuga de pavo", "Bistec de res", "Queso cottage"] }
     };
     var modoActual = "libre";
-    var ORDEN_PLATO = ["verdura", "proteina", "carbohidrato", "grasa", "fruta", "leche"];
+    var ORDEN_PLATO = ["verdura", "proteina", "carbohidrato", "grasa", "fruta"];
     var sel = new Set();
+    var porc = {}; // porciones por alimento (índice -> 1..4). 1 porción = 1 equivalente.
     var retoActivo = false, retoMeta = 0;
+
+    // Sonidos suaves (Web Audio API, sin archivos). Se crean solo cuando la jugadora toca algo.
+    var Sonido = (function () {
+      var ctx = null, activo = true;
+      try { activo = localStorage.getItem("plato-sonido") !== "off"; } catch (e) {}
+      function ac() {
+        if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+        if (ctx && ctx.state === "suspended") { ctx.resume(); }
+        return ctx;
+      }
+      function nota(freq, t0, dur, vol) {
+        var c = ac(); if (!c || !activo) return;
+        var o = c.createOscillator(), g = c.createGain();
+        o.type = "sine"; o.frequency.value = freq;
+        var t = c.currentTime + t0;
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        o.connect(g); g.connect(c.destination);
+        o.start(t); o.stop(t + dur + 0.05);
+      }
+      return {
+        agregar: function () { nota(660, 0, 0.12); nota(880, 0.07, 0.14); },
+        quitar: function () { nota(520, 0, 0.12); nota(392, 0.07, 0.14); },
+        estaActivo: function () { return activo; },
+        toggle: function () { activo = !activo; try { localStorage.setItem("plato-sonido", activo ? "on" : "off"); } catch (e) {} return activo; }
+      };
+    })();
+    function pintarSonidoPlato() {
+      var b = $("btn-sonido-plato");
+      if (!b) return;
+      var on = Sonido.estaActivo();
+      b.textContent = on ? "🔊 Sonido" : "🔇 Sin sonido";
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    function porcionesDe(i) { return porc[i] || 1; }
+    function pintarPorciones(i) {
+      var card = document.querySelector('.food-card[data-i="' + i + '"]');
+      if (!card) return;
+      var f = PLATO_ALIMENTOS[i], n = porcionesDe(i);
+      var num = card.querySelector(".porc-num");
+      if (num) num.textContent = n + (n === 1 ? " porción" : " porciones");
+      var badge = card.querySelector("[data-porc-badge]");
+      if (badge) { badge.textContent = "×" + n; badge.classList.toggle("hidden", n <= 1); }
+      var vals = card.querySelector(".food-vals");
+      if (vals) vals.innerHTML = '<span class="val">' + (f.kcal * n) + ' kcal</span> · <span class="val">' + (f.prot * n) + ' g proteína</span> · <span class="val">' + (f.hc * n) + ' g carbohidratos</span>';
+      var menos = card.querySelector('.porc-btn[data-porc="-1"]');
+      var mas = card.querySelector('.porc-btn[data-porc="1"]');
+      if (menos) menos.disabled = n <= 1;
+      if (mas) mas.disabled = n >= 4;
+    }
 
     var $ = function (id) { return document.getElementById(id); };
     function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
@@ -211,16 +280,18 @@
     var gruposHtml = "";
     GRUPOS.forEach(function (gr) {
       var lista = porGrupo(gr.id);
-      gruposHtml += '<div class="group-title"><h3>' + esc(gr.nombre) + '</h3><span class="group-count">(' + lista.length + ')</span><span class="group-note">' + esc(gr.nota) + '</span></div><div class="food-grid">';
+      gruposHtml += '<div class="group-title group-title--' + gr.id + '"><h3>' + esc(gr.nombre) + '</h3><span class="group-count">(' + lista.length + ')</span><span class="group-req">' + esc(gr.reqTxt) + ' · <span class="group-llevas" data-grupo="' + gr.id + '">llevas 0 porciones</span></span><span class="group-note">' + esc(gr.nota) + '</span></div><div class="food-grid">';
       lista.forEach(function (o) {
         var f = o.f;
         var badge = BADGES[f.n] ? '<span class="food-badge">' + esc(BADGES[f.n]) + '</span>' : "";
         var beneficio = BENEFICIOS[f.n] ? '<span class="food-benefit">' + esc(BENEFICIOS[f.n]) + '</span>' : "";
-        gruposHtml += '<button class="food-card" data-i="' + o.i + '" aria-pressed="false">' +
+        gruposHtml += '<div class="food-card" data-i="' + o.i + '" role="button" tabindex="0" aria-pressed="false">' +
           '<img src="' + esc(f.foto) + '" alt="' + esc(f.n) + '" loading="lazy">' + badge +
+          '<span class="porc-badge hidden" data-porc-badge>×2</span>' +
           '<span class="food-name">' + esc(f.n) + '</span>' + beneficio +
           '<span class="food-meta">Porción: ' + esc(f.porcion).replace(/(\d+)\s*g\b/g, "$1&nbsp;g") + '</span>' +
-          '<span class="food-vals"><span class="val">' + f.kcal + ' kcal</span> · <span class="val">' + f.prot + ' g proteína</span> · <span class="val">' + f.hc + ' g carbohidratos</span></span></button>';
+          '<span class="food-vals"><span class="val">' + f.kcal + ' kcal</span> · <span class="val">' + f.prot + ' g proteína</span> · <span class="val">' + f.hc + ' g carbohidratos</span></span>' +
+          '<span class="porc-ctrl"><button type="button" class="porc-btn" data-porc="-1" aria-label="Quitar una porción de ' + esc(f.n) + '">−</button><span class="porc-num">1 porción</span><button type="button" class="porc-btn" data-porc="1" aria-label="Agregar una porción de ' + esc(f.n) + '">+</button></span></div>';
       });
       gruposHtml += "</div>";
     });
@@ -228,23 +299,31 @@
 
     function actualizarReto() {
       var lista = seleccionados();
-      function cuenta(g) { return lista.filter(function (f) { return f.g === g; }).length; }
-      var nProt = cuenta("proteina"), nCarbo = cuenta("carbohidrato"), nGrasa = cuenta("grasa"), nVerd = cuenta("verdura"), nFruta = cuenta("fruta");
+      function cuentaAlim(g) { return lista.filter(function (f) { return f.g === g; }).length; }
+      function cuentaPorc(g) { var n = 0; lista.forEach(function (f) { if (f.g === g) n += porcionesDe(PLATO_ALIMENTOS.indexOf(f)); }); return n; }
+      var nProt = cuentaAlim("proteina"), nCarbo = cuentaAlim("carbohidrato"), nGrasa = cuentaAlim("grasa"), nVerd = cuentaAlim("verdura"), nFruta = cuentaAlim("fruta");
       function marca(id, ok) { var el = $(id); if (el) el.classList.toggle("done", !!ok); }
       marca("reto-proteina", nProt >= 1); marca("reto-carbo", nCarbo >= 1); marca("reto-grasa", nGrasa >= 1);
       marca("reto-verdura", nVerd >= 2); marca("reto-fruta", nFruta >= 1);
       marca("reto-completo", nProt >= 1 && nCarbo >= 1 && nGrasa >= 1 && nVerd >= 1);
       function cnt(id, n, meta) { var el = $(id); if (el) { el.innerHTML = el.textContent.replace(/\s\d+\/\d+$/, "") + " <strong>" + n + "/" + meta + "</strong>"; el.classList.toggle("done", n >= meta); } }
-      cnt("cnt-proteina", nProt, 1); cnt("cnt-carbo", nCarbo, 1); cnt("cnt-grasa", nGrasa, 1);
-      cnt("cnt-verdura", nVerd, 2); cnt("cnt-fruta", nFruta, 1);
+      cnt("cnt-proteina", cuentaPorc("proteina"), 1); cnt("cnt-carbo", cuentaPorc("carbohidrato"), 1); cnt("cnt-grasa", cuentaPorc("grasa"), 1);
+      cnt("cnt-verdura", cuentaPorc("verdura"), 2); cnt("cnt-fruta", cuentaPorc("fruta"), 1);
+      document.querySelectorAll(".group-llevas").forEach(function (el) {
+        var n = cuentaPorc(el.getAttribute("data-grupo"));
+        el.textContent = "llevas " + n + (n === 1 ? " porción" : " porciones");
+      });
       var tot = { kcal: 0, prot: 0, hc: 0 };
-      lista.forEach(function (f) { tot.kcal += f.kcal; tot.prot += f.prot; tot.hc += f.hc; });
+      lista.forEach(function (f) { var n = porcionesDe(PLATO_ALIMENTOS.indexOf(f)); tot.kcal += f.kcal * n; tot.prot += f.prot * n; tot.hc += f.hc * n; });
       $("tot-kcal").textContent = tot.kcal;
       $("tot-prot").textContent = tot.prot + " g";
       $("tot-hc").textContent = tot.hc + " g";
       var nota = $("plato-vacio-nota");
-      if (nota) nota.textContent = lista.length ? lista.length + (lista.length === 1 ? " alimento en tu plato" : " alimentos en tu plato") : "Tu plato está vacío. Toca un alimento para empezar.";
-      $("btn-ver-plato").disabled = lista.length === 0;
+      var totalPorc = lista.reduce(function (a, f) { return a + porcionesDe(PLATO_ALIMENTOS.indexOf(f)); }, 0);
+      if (nota) nota.textContent = lista.length ? totalPorc + (totalPorc === 1 ? " porción en tu plato" : " porciones en tu plato") : "Tu plato está vacío. Toca un alimento para empezar.";
+      var dis = lista.length === 0;
+      $("btn-ver-plato").disabled = dis;
+      var b2 = $("btn-ver-plato-sticky"); if (b2) b2.disabled = dis;
     }
 
     function aplicarModo() {
@@ -254,16 +333,18 @@
         var escondido = ocultar.indexOf(f.n) !== -1;
         card.classList.toggle("hidden", escondido);
         if (escondido && sel.has(parseInt(card.getAttribute("data-i"), 10))) {
-          sel.delete(parseInt(card.getAttribute("data-i"), 10));
+          var ii = parseInt(card.getAttribute("data-i"), 10);
+          sel.delete(ii); delete porc[ii];
           card.classList.remove("sel");
           card.setAttribute("aria-pressed", "false");
+          pintarPorciones(ii);
         }
       });
       $("modo-nota").textContent = MODOS[modoActual].nota;
       if (modoActual === "glucosa") {
         retoActivo = true;
         retoMeta = [3, 4, 5][Math.floor(Math.random() * 3)];
-        $("reto-texto").textContent = "Reto de glucosa: arma un plato con " + retoMeta + " equivalentes de carbohidratos (≈ " + (retoMeta * 15) + " g). Cada alimento de carbohidrato o fruta cuenta 1 eq; la leche, 0.8 eq; la verdura, casi nada.";
+        $("reto-texto").textContent = "Reto de glucosa: arma un plato con " + retoMeta + " equivalentes de carbohidratos (≈ " + (retoMeta * 15) + " g). Cada alimento de carbohidrato o fruta cuenta 1 eq; la verdura, casi nada.";
         $("reto-texto").classList.remove("hidden");
       } else {
         retoActivo = false;
@@ -287,9 +368,27 @@
       var card = e.target.closest(".food-card");
       if (!card) return;
       var i = parseInt(card.getAttribute("data-i"), 10);
-      if (sel.has(i)) { sel.delete(i); card.classList.remove("sel"); card.setAttribute("aria-pressed", "false"); }
-      else { sel.add(i); card.classList.add("sel"); card.setAttribute("aria-pressed", "true"); }
+      var btnPorc = e.target.closest(".porc-btn");
+      if (btnPorc) {
+        if (!sel.has(i)) return;
+        var d = parseInt(btnPorc.getAttribute("data-porc"), 10);
+        porc[i] = Math.min(4, Math.max(1, porcionesDe(i) + d));
+        pintarPorciones(i);
+        if (d > 0) Sonido.agregar(); else Sonido.quitar();
+        actualizarReto();
+        return;
+      }
+      if (sel.has(i)) { sel.delete(i); delete porc[i]; card.classList.remove("sel"); card.setAttribute("aria-pressed", "false"); pintarPorciones(i); Sonido.quitar(); }
+      else { sel.add(i); porc[i] = 1; card.classList.add("sel"); card.setAttribute("aria-pressed", "true"); pintarPorciones(i); Sonido.agregar(); }
       actualizarReto();
+    });
+    // Teclado: Enter o Espacio sobre una tarjeta la elige.
+    $("plato-grupos").addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      var card = e.target.closest(".food-card");
+      if (!card || e.target.closest(".porc-btn")) return;
+      e.preventDefault();
+      card.click();
     });
 
     $("btn-sorpresa").addEventListener("click", function () {
@@ -297,20 +396,23 @@
         var visibles = porGrupo(g).filter(function (o) { return MODOS[modoActual].ocultar.indexOf(o.f.n) === -1; });
         if (!visibles.length) return;
         var pick = visibles[Math.floor(Math.random() * visibles.length)];
-        sel.add(pick.i);
+        sel.add(pick.i); porc[pick.i] = 1; pintarPorciones(pick.i);
       });
       document.querySelectorAll(".food-card").forEach(function (card) {
         var i = parseInt(card.getAttribute("data-i"), 10);
         card.classList.toggle("sel", sel.has(i));
         card.setAttribute("aria-pressed", sel.has(i) ? "true" : "false");
       });
+      Sonido.agregar();
       actualizarReto();
       document.getElementById("plato-grupos").scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     $("btn-vaciar").addEventListener("click", function () {
       sel.clear();
-      document.querySelectorAll(".food-card").forEach(function (c) { c.classList.remove("sel"); c.setAttribute("aria-pressed", "false"); });
+      porc = {};
+      document.querySelectorAll(".food-card").forEach(function (c) { c.classList.remove("sel"); c.setAttribute("aria-pressed", "false"); pintarPorciones(parseInt(c.getAttribute("data-i"), 10)); });
+      Sonido.quitar();
       actualizarReto();
     });
 
@@ -320,16 +422,20 @@
       return GRUPOS.filter(function (gr) { return gr.req && !seleccionados().some(function (f) { return f.g === gr.id; }); }).map(function (gr) { return gr.nombre; });
     }
 
-    $("btn-ver-plato").addEventListener("click", function () {
+    function intentarVerPlato() {
       var faltan = gruposFaltantes();
       if (!sel.size) { $("plato-aviso").innerHTML = '<div class="tip-box"><strong>Tu plato está vacío.</strong> Elige al menos un alimento de cada grupo para armarlo.</div>'; return; }
       if (faltan.length) {
-        $("plato-aviso").innerHTML = '<div class="tip-box"><strong>Casi listo.</strong> Te falta elegir de: ' + faltan.map(esc).join(", ") + '. La fruta y el vaso de leche son opcionales.</div>';
+        $("plato-aviso").innerHTML = '<div class="tip-box"><strong>Casi listo.</strong> Te falta elegir de: ' + faltan.map(esc).join(", ") + '. La fruta es opcional, de postre.</div>';
         return;
       }
       $("plato-aviso").innerHTML = "";
       mostrarPlato();
-    });
+    }
+    $("btn-ver-plato").addEventListener("click", intentarVerPlato);
+    $("btn-ver-plato-sticky").addEventListener("click", intentarVerPlato);
+    pintarSonidoPlato();
+    $("btn-sonido-plato").addEventListener("click", function () { Sonido.toggle(); pintarSonidoPlato(); });
 
     function mostrarPlato() {
       var lista = seleccionados();
@@ -339,23 +445,50 @@
       lista.forEach(function (f) { (porGrupoSel[f.g] = porGrupoSel[f.g] || []).push(f); });
       var ordenados = [];
       ORDEN_PLATO.forEach(function (g) { (porGrupoSel[g] || []).forEach(function (f) { ordenados.push(f); }); });
+      // Platillo servido: las fotos reales, acomodadas como en un plato de verdad
+      // (verduras arriba, proteína abajo a la izquierda, carbohidratos abajo a la derecha, grasa al centro).
+      function itemHtml(f) {
+        var n = porcionesDe(PLATO_ALIMENTOS.indexOf(f));
+        return '<span class="dish-item"><img src="' + esc(f.foto) + '" alt="' + esc(f.n) + '">' + (n > 1 ? '<span class="dish-x">×' + n + '</span>' : '') + '</span>';
+      }
       var circulo = $("plato-circulo");
-      circulo.innerHTML = ordenados.map(function (f) {
-        return '<img class="plate-item" src="' + esc(f.foto) + '" alt="' + esc(f.n) + '" title="' + esc(f.n) + '">';
-      }).join("");
+      circulo.innerHTML =
+        '<div class="dish-zone dish-zone--verdura">' + (porGrupoSel.verdura || []).map(itemHtml).join("") + '</div>' +
+        '<div class="dish-zone dish-zone--proteina">' + (porGrupoSel.proteina || []).map(itemHtml).join("") + '</div>' +
+        '<div class="dish-zone dish-zone--carbohidrato">' + (porGrupoSel.carbohidrato || []).map(itemHtml).join("") + '</div>' +
+        '<div class="dish-zone dish-zone--grasa">' + (porGrupoSel.grasa || []).map(itemHtml).join("") + '</div>';
       circulo.querySelectorAll("img").forEach(function (im) { im.onerror = function () { im.style.display = "none"; }; });
-      $("plato-lista").innerHTML = '<div class="totals">' + ordenados.map(function (f) {
-        return '<span class="total-chip"><span class="chip chip--' + f.g + '">' + esc(f.g) + '</span> ' + esc(f.n) + ' · ' + esc(f.porcion) + '</span>';
-      }).join("") + "</div>";
-      var tot = { kcal: 0, prot: 0, hc: 0, grasa: 0, hcEq: 0 };
-      lista.forEach(function (f) { tot.kcal += f.kcal; tot.prot += f.prot; tot.hc += f.hc; tot.grasa += f.grasa; tot.hcEq += f.hc_eq; });
+      // Postre (la fruta), aparte, como se sirve al final de la comida.
+      var postre = $("plato-postre");
+      if (postre) {
+        var frutas = porGrupoSel.fruta || [];
+        postre.innerHTML = frutas.length
+          ? '<span class="dish-dessert-label">Postre · la fruta, al final:</span>' + frutas.map(itemHtml).join("")
+          : "";
+      }
+      // Resumen que nombra todo lo elegido: cada alimento, sus porciones y su proteína.
+      var nombreGrupo = { proteina: "Proteína", carbohidrato: "Carbohidratos", grasa: "Grasas saludables", verdura: "Verduras", fruta: "Frutas · el postre" };
+      var resumen = '<h3 style="text-align:left">Tu plato tiene:</h3><ul class="plato-resumen">';
+      ORDEN_PLATO.forEach(function (g) {
+        var arr = porGrupoSel[g] || [];
+        if (!arr.length) return;
+        resumen += '<li class="res-grupo">' + nombreGrupo[g] + '</li>';
+        arr.forEach(function (f) {
+          var n = porcionesDe(PLATO_ALIMENTOS.indexOf(f));
+          resumen += '<li><strong>' + esc(f.n) + '</strong> · ' + n + (n === 1 ? ' porción' : ' porciones') + ' (' + esc(f.porcion) + ' c/u) · ' + (f.prot * n) + ' g de proteína · ' + (f.kcal * n) + ' kcal</li>';
+        });
+      });
+      resumen += '</ul>';
+      $("plato-lista").innerHTML = resumen;
+      var tot = { kcal: 0, prot: 0, hc: 0, grasa: 0, hcEq: 0, porc: 0 };
+      lista.forEach(function (f) { var n = porcionesDe(PLATO_ALIMENTOS.indexOf(f)); tot.kcal += f.kcal * n; tot.prot += f.prot * n; tot.hc += f.hc * n; tot.grasa += f.grasa * n; tot.hcEq += f.hc_eq * n; tot.porc += n; });
       tot.hcEq = Math.round(tot.hcEq * 10) / 10;
       $("plato-totales").innerHTML =
         '<span class="total-chip"><strong>' + tot.kcal + '</strong>kcal</span>' +
         '<span class="total-chip"><strong>' + tot.prot + ' g</strong>proteína</span>' +
         '<span class="total-chip"><strong>' + tot.hc + ' g</strong>carbohidratos</span>' +
         '<span class="total-chip"><strong>' + tot.grasa + ' g</strong>grasa</span>';
-      $("plato-hc").textContent = "Equivalentes de carbohidratos: " + tot.hcEq + " (≈ " + tot.hc + " g)";
+      $("plato-hc").textContent = "En total: " + tot.porc + (tot.porc === 1 ? " porción" : " porciones") + " · Equivalentes de carbohidratos: " + tot.hcEq + " (≈ " + tot.hc + " g)";
       if (retoActivo) {
         var ok = Math.abs(tot.hcEq - retoMeta) <= 0.5;
         $("plato-reto").innerHTML = ok
@@ -368,14 +501,13 @@
       for (var i = 1; i <= 5; i++) st += '<span class="' + (i <= estrellas ? "" : "off") + '">★</span>';
       $("plato-estrellas").innerHTML = st;
       var tip = "Un plato con los 4 grupos es un plato completo: proteína, carbohidratos con fibra, grasa buena y verduras. La fruta, de postre, es el cierre perfecto.";
-      if (porGrupoSel.leche) tip = "El vaso de leche suma calcio y proteína. Recuerda: 1 vaso (1 equivalente) = 12 g de carbohidratos, por si los estás contando.";
-      else if (tot.hcEq >= 6) tip = "Tu plato trae bastantes carbohidratos. No es malo: son energía. Si los cuentas por tu glucosa, fíjate en la porción de cada uno.";
+      if (tot.hcEq >= 6) tip = "Tu plato trae bastantes carbohidratos. No es malo: son energía. Si los cuentas por tu glucosa, fíjate en la porción de cada uno.";
       else if (porGrupoSel.fruta) tip = "La fruta de postre es una gran idea: dulzor natural con fibra. Mejor entera que en jugo.";
       $("plato-tip").textContent = tip;
       var nutria = $("plato-nutria");
       nutria.src = OTTER;
       nutria.onerror = function () { nutria.style.display = "none"; };
-      var textoWa = "Mi plato: " + nombre + " — " + ordenados.map(function (f) { return f.n; }).join(", ") +
+      var textoWa = "Mi plato: " + nombre + " — " + ordenados.map(function (f) { var n = porcionesDe(PLATO_ALIMENTOS.indexOf(f)); return f.n + " ×" + n + " (" + (f.prot * n) + " g proteína)"; }).join(", ") +
         ". " + tot.kcal + " kcal, " + tot.prot + " g de proteína, " + tot.hc + " g de carbohidratos (" + tot.hcEq + " equivalentes). Lo armé jugando en Juegos de salud y nutrición.";
       $("btn-wa").href = "https://wa.me/?text=" + encodeURIComponent(textoWa);
       $("plato-descarga").textContent = "";
@@ -386,7 +518,8 @@
 
     $("btn-otro").addEventListener("click", function () {
       sel.clear();
-      document.querySelectorAll(".food-card").forEach(function (c) { c.classList.remove("sel"); c.setAttribute("aria-pressed", "false"); });
+      porc = {};
+      document.querySelectorAll(".food-card").forEach(function (c) { c.classList.remove("sel"); c.setAttribute("aria-pressed", "false"); pintarPorciones(parseInt(c.getAttribute("data-i"), 10)); });
       $("nombre-plato").value = "";
       $("vista-plato").classList.add("hidden");
       $("vista-armar").classList.remove("hidden");
@@ -414,27 +547,27 @@
       var lista = seleccionados();
       var nombre = ($("nombre-plato").value || "").trim() || "Mi plato";
       var tot = { kcal: 0, prot: 0, hc: 0 };
-      lista.forEach(function (f) { tot.kcal += f.kcal; tot.prot += f.prot; tot.hc += f.hc; });
+      lista.forEach(function (f) { var n = porcionesDe(PLATO_ALIMENTOS.indexOf(f)); tot.kcal += f.kcal * n; tot.prot += f.prot * n; tot.hc += f.hc * n; });
+      var porGrupoSel = {};
+      lista.forEach(function (f) { (porGrupoSel[f.g] = porGrupoSel[f.g] || []).push(f); });
       var cargas = lista.map(function (f) { return cargarImg(f.foto); });
       Promise.all(cargas).then(function (imgs) {
+        var porImg = {};
+        lista.forEach(function (f, k) { porImg[f.n] = imgs[k]; });
         var cv = document.createElement("canvas");
         cv.width = 1080; cv.height = 1080;
         var c = cv.getContext("2d");
         c.fillStyle = "#F7F3E8"; c.fillRect(0, 0, 1080, 1080);
         c.fillStyle = "#3F5E46"; c.font = "800 44px 'Baloo 2', sans-serif"; c.textAlign = "center";
-        c.fillText("Mi plato saludable", 540, 90);
+        c.fillText("Mi plato saludable", 540, 85);
         c.fillStyle = "#B83684"; c.font = "700 40px Poppins, sans-serif";
-        c.fillText(nombre.slice(0, 34), 540, 150);
-        // Plato
-        c.beginPath(); c.arc(540, 480, 260, 0, Math.PI * 2); c.fillStyle = "#fff"; c.fill();
+        c.fillText(nombre.slice(0, 34), 540, 145);
+        // Plato servido (círculo blanco con borde, como un plato de verdad)
+        var cx = 540, cy = 460, R = 260;
+        c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.fillStyle = "#fff"; c.fill();
         c.lineWidth = 6; c.strokeStyle = "#7A9B7E"; c.stroke();
-        c.beginPath(); c.arc(540, 480, 200, 0, Math.PI * 2); c.strokeStyle = "#DCE3D3"; c.lineWidth = 2; c.stroke();
-        var n = imgs.length, cols = n <= 4 ? 2 : 3, tam = 120, gap = 16;
-        var filas = Math.ceil(n / cols);
-        var x0 = 540 - (cols * tam + (cols - 1) * gap) / 2;
-        var y0 = 480 - (filas * tam + (filas - 1) * gap) / 2;
-        imgs.forEach(function (im, i) {
-          var x = x0 + (i % cols) * (tam + gap), y = y0 + Math.floor(i / cols) * (tam + gap);
+        c.beginPath(); c.arc(cx, cy, R - 42, 0, Math.PI * 2); c.strokeStyle = "#DCE3D3"; c.lineWidth = 2; c.stroke();
+        function dibujarFoto(im, x, y, tam) {
           if (im) {
             c.save(); c.beginPath(); c.rect(x, y, tam, tam); c.clip();
             var s = Math.max(im.width / tam, im.height / tam);
@@ -442,15 +575,51 @@
             c.restore();
           } else {
             c.fillStyle = "#E7EEE3"; c.fillRect(x, y, tam, tam);
-            c.fillStyle = "#3F5E46"; c.font = "800 56px 'Baloo 2', sans-serif";
-            c.fillText((lista[i].n || "?").charAt(0), x + tam / 2, y + tam / 2 + 20);
           }
-        });
-        c.fillStyle = "#2E3A2F"; c.font = "700 34px Poppins, sans-serif";
-        c.fillText(tot.kcal + " kcal · " + tot.prot + " g proteína · " + tot.hc + " g carbohidratos", 540, 830);
+        }
+        function dibujarX(x, y, tam, n) {
+          if (n <= 1) return;
+          c.beginPath(); c.arc(x + tam - 14, y + tam - 14, 20, 0, Math.PI * 2); c.fillStyle = "#3F5E46"; c.fill();
+          c.fillStyle = "#fff"; c.font = "800 22px Poppins, sans-serif"; c.textAlign = "center";
+          c.fillText("×" + n, x + tam - 14, y + tam - 6);
+        }
+        function zona(grupo, rx, ry, rw, rh, tam) {
+          var arr = porGrupoSel[grupo] || [];
+          var n = arr.length; if (!n) return;
+          var cols = Math.max(1, Math.min(n, Math.ceil(Math.sqrt(n * rw / rh))));
+          var filas = Math.ceil(n / cols);
+          var gap = 12;
+          var w = cols * tam + (cols - 1) * gap, h = filas * tam + (filas - 1) * gap;
+          var x0 = rx + (rw - w) / 2, y0 = ry + (rh - h) / 2;
+          arr.forEach(function (f, i) {
+            var x = x0 + (i % cols) * (tam + gap), y = y0 + Math.floor(i / cols) * (tam + gap);
+            dibujarFoto(porImg[f.n], x, y, tam);
+            dibujarX(x, y, tam, porcionesDe(PLATO_ALIMENTOS.indexOf(f)));
+          });
+        }
+        // Verduras arriba, proteína abajo a la izquierda, carbohidratos abajo a la derecha, grasa al centro.
+        zona("verdura", cx - 185, cy - 225, 370, 150, 78);
+        zona("proteina", cx - 190, cy + 40, 170, 165, 78);
+        zona("carbohidrato", cx + 20, cy + 40, 170, 165, 78);
+        zona("grasa", cx - 48, cy - 58, 96, 96, 60);
+        // Postre (la fruta), aparte, como se sirve al final.
+        var frutas = porGrupoSel.fruta || [];
+        if (frutas.length) {
+          c.fillStyle = "#B83684"; c.font = "700 30px Poppins, sans-serif"; c.textAlign = "center";
+          c.fillText("Postre · la fruta, al final", 540, 785);
+          var tam = 70, gap = 12, w = frutas.length * tam + (frutas.length - 1) * gap;
+          var x0 = 540 - w / 2, y0 = 800;
+          frutas.forEach(function (f, i) {
+            var x = x0 + i * (tam + gap);
+            dibujarFoto(porImg[f.n], x, y0, tam);
+            dibujarX(x, y0, tam, porcionesDe(PLATO_ALIMENTOS.indexOf(f)));
+          });
+        }
+        c.fillStyle = "#2E3A2F"; c.font = "700 34px Poppins, sans-serif"; c.textAlign = "center";
+        c.fillText(tot.kcal + " kcal · " + tot.prot + " g proteína · " + tot.hc + " g carbohidratos", 540, 925);
         c.fillStyle = "#5C6B5E"; c.font = "400 28px Poppins, sans-serif";
-        c.fillText("Juegos de salud y nutrición · @nutriologacarolinaa", 540, 890);
-        c.fillText("Dulce Carolina Abarca Martínez · Nutrióloga clínica", 540, 930);
+        c.fillText("Juegos de salud y nutrición · @nutriologacarolinaa", 540, 975);
+        c.fillText("Dulce Carolina Abarca Martínez · Nutrióloga clínica", 540, 1015);
         cv.toBlob(function (blob) {
           if (!blob) { $("plato-descarga").textContent = "No se pudo generar la imagen. Prueba de nuevo con conexión."; btn.disabled = false; btn.textContent = "Descargar imagen para Instagram"; return; }
           var a = document.createElement("a");
