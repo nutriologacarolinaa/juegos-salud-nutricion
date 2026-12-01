@@ -9,6 +9,33 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <style>
+    .contact-profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+      margin: 6px 0 24px;
+    }
+    .contact-photo {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 50%;
+      border: 4px solid var(--pink);
+      box-shadow: var(--shadow);
+    }
+    .contact-profile-text h2 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+    }
+    .contact-profile-text p {
+      margin: 0;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -40,6 +67,14 @@
       <div class="page-head">
         <h1>Contacto</h1>
         <p>¿Quieres agendar una consulta o tienes una duda? Escríbeme por WhatsApp. Las consultas son en línea y presenciales en Guadalajara.</p>
+      </div>
+
+      <div class="contact-profile">
+        <img src="carolina-foto-profesional.jpg" alt="Dulce Carolina Abarca Martínez, nutrióloga clínica" class="contact-photo">
+        <div class="contact-profile-text">
+          <h2>Dulce Carolina Abarca Martínez</h2>
+          <p>Nutrióloga clínica · Diplomado en Educación en Diabetes</p>
+        </div>
       </div>
 
       <section class="section">
