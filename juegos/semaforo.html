@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/juegos.css">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -36,10 +37,31 @@
   </header>
 
   <main id="contenido">
-    <div class="container">
-      <div class="page-head">
+    <div class="container sema-narrow">
+      <div class="page-head" style="text-align:center">
         <h1>El semáforo de los alimentos</h1>
-        <p>Van apareciendo alimentos con su foto real y tú los acomodas: verde para los de seguido, amarillo para los de a veces y rojo para los de de vez en cuando. Al final ves tus estrellas y tu repaso con fotos.</p>
+        <p style="margin:0 auto;max-width:560px">Un alimento a la vez, una decisión a la vez. Van apareciendo alimentos con su foto real. Tú decides cada cuándo van mejor en tu semana: seguido, a veces o de vez en cuando. Sin culpa, sin prohibidos — solo frecuencia.</p>
+      </div>
+      <div class="traffic-light" aria-hidden="true">
+        <span class="light"></span><span class="light"></span><span class="light"></span>
+        <span class="stick"></span>
+      </div>
+      <div class="color-examples">
+        <div class="color-example color-example--verde">
+          <img src="https://live.staticflickr.com/5055/5478500913_a364fe642e_b.jpg" alt="Brócoli" loading="lazy">
+          <p class="ce-name">🟢 Verde</p>
+          <p class="ce-desc">Seguido · casi diario</p>
+        </div>
+        <div class="color-example color-example--amarillo">
+          <img src="https://live.staticflickr.com/6239/6306095903_78a665890e_b.jpg" alt="Tacos" loading="lazy">
+          <p class="ce-name">🟡 Amarillo</p>
+          <p class="ce-desc">A veces · cuidando la porción</p>
+        </div>
+        <div class="color-example color-example--rojo">
+          <img src="https://live.staticflickr.com/11/12798304_fd3494363f_b.jpg" alt="Donas" loading="lazy">
+          <p class="ce-name">🔴 Rojo</p>
+          <p class="ce-desc">De vez en cuando · antojo</p>
+        </div>
       </div>
       <div class="tip-box">
         <strong>Sin regaños:</strong> ningún alimento está prohibido. El semáforo solo te ayuda a ver con qué frecuencia conviene cada uno, y cada respuesta viene con su tip amable.
@@ -48,47 +70,75 @@
       <div class="game-area" id="juego-semaforo">
         <!-- Configuración -->
         <div id="vista-config">
-          <div class="game-toolbar"><span class="lbl">Modo:</span>
-            <button class="pill" data-modo="ninos">Niños</button>
-            <button class="pill active" data-modo="adultos">Adultos</button>
+          <p class="config-label">¿Quién juega?</p>
+          <div class="config-pills">
+            <button class="pill" data-modo="ninos">👧🧒 Niñas y niños</button>
+            <button class="pill active" data-modo="adultos">🧑 Adultos</button>
+            <button class="pill" data-modo="familia">🤝 En familia</button>
           </div>
-          <div class="game-toolbar"><span class="lbl">Nivel:</span>
-            <button class="pill active" data-nivel="facil">Fácil (12)</button>
-            <button class="pill" data-nivel="medio">Medio (14)</button>
-            <button class="pill" data-nivel="dificil">Difícil (15)</button>
+          <p class="config-label">Elige tu nivel</p>
+          <div class="config-pills">
+            <button class="pill active" data-nivel="facil">Suave<small>12 alimentos</small></button>
+            <button class="pill" data-nivel="medio">Medio<small>14 alimentos</small></button>
+            <button class="pill" data-nivel="dificil">Reto<small>15 alimentos</small></button>
           </div>
-          <div class="game-toolbar"><span class="lbl">Reto:</span>
+          <p class="config-label">¿Reto con alguien?</p>
+          <div class="config-pills">
             <button class="pill active" data-reto="solo">Solo</button>
-            <button class="pill" data-reto="mismo">Mismo celular (2 jugadores)</button>
-            <button class="pill" data-reto="distancia">A distancia (con código)</button>
+            <button class="pill" data-reto="mismo">Mismo celular · 2 jugadores</button>
+            <button class="pill" data-reto="distancia">A distancia · con código</button>
           </div>
           <div id="caja-codigo" class="hidden">
             <div class="field"><label for="codigo-entrada">Código de tu retador (ej. SEMA-F-2K9Q)</label>
             <input class="input-text" id="codigo-entrada" placeholder="SEMA-" autocomplete="off"></div>
             <p style="font-size:.9rem;color:var(--muted)">Si te retaron a distancia, escribe el código para jugar con los mismos alimentos y en el mismo orden.</p>
           </div>
-          <div class="share-row">
-            <button class="btn btn-primary" id="btn-empezar">Empezar a jugar</button>
+          <div class="share-row" style="margin-top:18px">
+            <button class="btn btn-start" id="btn-empezar">▶ Empezar a jugar</button>
+            <button class="btn btn-white" id="btn-guia" type="button" aria-expanded="false">Ver guía completa</button>
           </div>
-          <h3>Top 10 en este dispositivo</h3>
+          <p class="config-facts">12 alimentos por partida · tu tiempo corre · 5 estrellas por ganar</p>
+
+          <div id="guia-completa" class="hidden" style="margin-top:18px">
+            <h3>Guía completa: los 41 alimentos</h3>
+            <p style="color:var(--muted);font-size:.92rem">Todos los alimentos del juego, ya acomodados por color. Los marcados con <strong style="color:var(--pink)">¡Tramposo!</strong> son los que más confunden.</p>
+            <div id="guia-listas"></div>
+          </div>
+
+          <h3 style="text-align:center;margin-top:26px">🏆 Top 10 que sí o sí debes dominar</h3>
+          <p style="text-align:center;color:var(--muted);font-size:.92rem">Los 10 alimentos que más confunden. Si dominas estos, dominas el semáforo.</p>
+          <ol class="top10-master" id="top10-master"></ol>
+
+          <h3 style="margin-top:26px">Top 10 de puntajes en este dispositivo</h3>
           <ol class="top10" id="top10-lista"><li>Todavía no hay puntajes guardados. ¡Sé la primera persona en el Top 10!</li></ol>
         </div>
 
         <!-- Juego -->
         <div id="vista-juego" class="hidden">
+          <div class="sema-hud">
+            <span class="mini-light" id="sema-minilight" title="El semáforo se enciende en cuanto respondes"><i data-luz="rojo"></i><i data-luz="amarillo"></i><i data-luz="verde"></i></span>
+            <span>⏱ Tiempo: <strong id="sema-tiempo">00:00</strong></span>
+            <span class="hud-tag" id="sema-tag">Adultos · Nivel Suave</span>
+          </div>
           <p class="progress-text" id="sema-progreso"></p>
           <div class="progress"><i id="sema-barra" style="width:0%"></i></div>
-          <p class="progress-text">Tiempo: <strong id="sema-tiempo">00:00</strong> · Aciertos: <strong id="sema-aciertos">0</strong></p>
+          <p class="sema-level">Aciertos: <strong id="sema-aciertos">0</strong> · Puntos: <strong id="sema-puntos">0</strong> · Racha: <strong id="sema-racha">0</strong> · <strong id="sema-nivel">Nivel 1 · Semilla</strong></p>
+          <div class="badges-row" id="sema-insignias" aria-label="Insignias por ganar">
+            <span class="badge-slot">⭐</span><span class="badge-slot">⭐</span><span class="badge-slot">⭐</span><span class="badge-slot">⭐</span><span class="badge-slot">⭐</span><span class="badge-slot">⭐</span>
+          </div>
           <div class="sema-stage">
-            <img class="sema-photo" id="sema-foto" src="" alt="">
-            <p class="sema-name" id="sema-nombre"></p>
-            <p id="sema-tramposo" style="color:var(--pink);font-weight:700"></p>
-            <div class="sema-btns">
-              <button class="sema-btn sema-btn--verde" data-color="verde">Verde · Seguido</button>
-              <button class="sema-btn sema-btn--amarillo" data-color="amarillo">Amarillo · A veces</button>
-              <button class="sema-btn sema-btn--rojo" data-color="rojo">Rojo · De vez en cuando</button>
+            <div class="sema-play-card">
+              <img class="sema-photo" id="sema-foto" src="" alt="">
+              <p class="sema-name" id="sema-nombre"></p>
+              <p class="sema-question">¿Cada cuándo va mejor en tu semana?</p>
+              <p id="sema-tramposo" style="color:var(--pink);font-weight:700"></p>
+              <div class="sema-btns">
+                <button class="sema-btn sema-btn--verde" data-color="verde"><span class="btn-light"></span>Verde<small>Seguido · casi diario</small></button>
+                <button class="sema-btn sema-btn--amarillo" data-color="amarillo"><span class="btn-light"></span>Amarillo<small>A veces · cuidando la porción</small></button>
+                <button class="sema-btn sema-btn--rojo" data-color="rojo"><span class="btn-light"></span>Rojo<small>De vez en cuando · antojo</small></button>
+              </div>
+              <div id="sema-feedback"></div>
             </div>
-            <div id="sema-feedback"></div>
           </div>
         </div>
 
@@ -126,6 +176,7 @@
         </div>
       </div>
 
+      <p class="game-foot">Hecho para jugar, aprender y antojar — <strong>Dulce Carolina Abarca Martínez, nutrióloga clínica</strong></p>
       <p><a href="../index.html">← Volver al inicio</a></p>
     </div>
   </main>
@@ -147,7 +198,8 @@
     "use strict";
     var TOP_KEY = "semaforo-top10-v1";
     var modo = "adultos", nivel = "facil", reto = "solo";
-    var orden = [], idx = 0, aciertos = 0, respuestas = [];
+    var quien = "adultos";
+    var orden = [], idx = 0, aciertos = 0, respuestas = [], racha = 0;
     var jugador = 1, puntosJ1 = null, tiempoJ1 = null;
     var timerId = null, segundos = 0, seedActual = 0, codigoActual = "";
     var respondido = false, glucosaHecha = false;
@@ -158,12 +210,21 @@
     function shuffle(arr, seed) { var r = mulberry32(seed), a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
     function nivelChar(n) { return n === "facil" ? "F" : n === "medio" ? "M" : "D"; }
     function nivelDeChar(c) { return c === "F" ? "facil" : c === "M" ? "medio" : "dificil"; }
-    function nombreNivel(n) { return n === "facil" ? "Fácil" : n === "medio" ? "Medio" : "Difícil"; }
+    function nombreNivel(n) { return n === "facil" ? "Suave" : n === "medio" ? "Medio" : "Reto"; }
+    function nombreQuien(q) { return q === "ninos" ? "Niñas y niños" : q === "familia" ? "En familia" : "Adultos"; }
     function nombreColor(c) { return c === "verde" ? "Verde (seguido)" : c === "amarillo" ? "Amarillo (a veces)" : "Rojo (de vez en cuando)"; }
     function fmtTiempo(s) { var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r; }
 
     // Configuración
-    document.querySelectorAll("[data-modo]").forEach(function (b) { b.addEventListener("click", function () { modo = b.getAttribute("data-modo"); document.querySelectorAll("[data-modo]").forEach(function (x) { x.classList.toggle("active", x === b); }); }); });
+    document.querySelectorAll("[data-modo]").forEach(function (b) { b.addEventListener("click", function () {
+      var m = b.getAttribute("data-modo");
+      quien = m;
+      if (m === "familia") { modo = "adultos"; reto = "mismo"; }
+      else { modo = m; }
+      document.querySelectorAll("[data-modo]").forEach(function (x) { x.classList.toggle("active", x === b); });
+      document.querySelectorAll("[data-reto]").forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-reto") === reto); });
+      $("caja-codigo").classList.toggle("hidden", reto !== "distancia");
+    }); });
     document.querySelectorAll("[data-nivel]").forEach(function (b) { b.addEventListener("click", function () { nivel = b.getAttribute("data-nivel"); document.querySelectorAll("[data-nivel]").forEach(function (x) { x.classList.toggle("active", x === b); }); }); });
     document.querySelectorAll("[data-reto]").forEach(function (b) { b.addEventListener("click", function () { reto = b.getAttribute("data-reto"); document.querySelectorAll("[data-reto]").forEach(function (x) { x.classList.toggle("active", x === b); }); $("caja-codigo").classList.toggle("hidden", reto !== "distancia"); }); });
 
@@ -180,6 +241,71 @@
     }
     pintarTop();
 
+    // Top 10 que sí o sí debes dominar (los que más confunden, con su porqué).
+    var TOP10_MAESTRO = [
+      { n: "Jugo de naranja", por: "Parece sano, pero sin la fibra de la fruta es casi como el refresco: rojo." },
+      { n: "Barrita de granola", por: "Dice “saludable” en la caja, pero muchas traen mucha azúcar: amarillo." },
+      { n: "Yogur con fruta", por: "El de sabor trae azúcar añadida: amarillo, no verde." },
+      { n: "Palomitas de cine", por: "Con mantequilla y sal se van a rojo; las naturales, sin nada, son amarillo." },
+      { n: "Jugo de caja", por: "Azúcar sin fibra: rojo, aunque diga “100% jugo”." },
+      { n: "Cereal azucarado", por: "El desayuno dulce de todos los días no es verde: rojo." },
+      { n: "Galletas maría", por: "Se ven inocentes, pero son azúcar con harina: amarillo." },
+      { n: "Refresco light", por: "Sin azúcar, pero sigue siendo refresco: amarillo, no verde." },
+      { n: "Yogur natural sin azúcar", por: "Verde: proteína y calcio sin azúcar añadida." },
+      { n: "Avena natural", por: "Verde: fibra que llena y energía tranquila." }
+    ];
+    (function pintarTop10Maestro() {
+      var html = "";
+      TOP10_MAESTRO.forEach(function (it, i) {
+        var f = null;
+        SEMAFORO_ALIMENTOS.forEach(function (x) { if (x.n === it.n) f = x; });
+        if (!f) return;
+        html += '<li><span class="rank">' + (i + 1) + '</span>' +
+          '<img src="' + esc(f.foto) + '" alt="" loading="lazy">' +
+          '<div><span class="tm-name">' + esc(f.n) + ' <span class="dot dot--' + f.color + '"></span>' + nombreColor(f.color) + '</span>' +
+          '<span class="tm-why">' + esc(it.por) + '</span></div></li>';
+      });
+      $("top10-master").innerHTML = html;
+    })();
+
+    // Guía completa: los 41 alimentos por color.
+    (function pintarGuia() {
+      var grupos = { verde: [], amarillo: [], rojo: [] };
+      SEMAFORO_ALIMENTOS.forEach(function (f) { grupos[f.color].push(f); });
+      var titulos = { verde: "🟢 Verde · Seguido, casi diario", amarillo: "🟡 Amarillo · A veces, cuidando la porción", rojo: "🔴 Rojo · De vez en cuando, antojo" };
+      var html = "";
+      ["verde", "amarillo", "rojo"].forEach(function (c) {
+        html += '<div class="guide-group"><h4>' + titulos[c] + ' (' + grupos[c].length + ')</h4><ul class="guide-list">';
+        grupos[c].forEach(function (f) {
+          html += '<li><img src="' + esc(f.foto) + '" alt="" loading="lazy"><span>' + esc(f.n) + (f.tramposo ? ' <span class="tramposo-tag">¡Tramposo!</span>' : '') + '</span></li>';
+        });
+        html += "</ul></div>";
+      });
+      $("guia-listas").innerHTML = html;
+    })();
+
+    $("btn-guia").addEventListener("click", function () {
+      var g = $("guia-completa");
+      var abierto = g.classList.toggle("hidden") === false;
+      this.setAttribute("aria-expanded", abierto ? "true" : "false");
+      this.textContent = abierto ? "Ocultar guía" : "Ver guía completa";
+      if (abierto) g.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    function nombreNivelInsig(n) {
+      return n <= 2 ? "Nivel 1 · Semilla" : n <= 5 ? "Nivel 2 · Brote" : n <= 8 ? "Nivel 3 · Hoja" : n <= 11 ? "Nivel 4 · Flor" : "Nivel 5 · Árbol";
+    }
+    function pintarInsignias() {
+      var ganadas = Math.min(6, Math.floor(aciertos / 2));
+      var slots = document.querySelectorAll("#sema-insignias .badge-slot");
+      slots.forEach(function (s, i) { s.classList.toggle("won", i < ganadas); });
+    }
+    function pintarMiniLuz(color) {
+      document.querySelectorAll("#sema-minilight i").forEach(function (el) {
+        var c = el.getAttribute("data-luz");
+        el.className = color === c ? "on-" + (c === "rojo" ? "r" : c === "amarillo" ? "y" : "g") : "";
+      });
+    }
     function empezar() {
       var alimentos = SEMAFORO_ALIMENTOS.filter(function (f) { return f.nivel === nivel; });
       var codigoIngresado = ($("codigo-entrada").value || "").trim();
@@ -195,7 +321,7 @@
       }
       alimentos = SEMAFORO_ALIMENTOS.filter(function (f) { return f.nivel === nivel; });
       orden = shuffle(alimentos, seedActual);
-      idx = 0; aciertos = 0; respuestas = []; segundos = 0; jugador = 1; puntosJ1 = null; tiempoJ1 = null; glucosaHecha = false;
+      idx = 0; aciertos = 0; respuestas = []; segundos = 0; jugador = 1; puntosJ1 = null; tiempoJ1 = null; glucosaHecha = false; racha = 0;
       $("res-glucosa-fb").textContent = "";
       document.querySelectorAll("[data-glucosa]").forEach(function (b) { b.classList.remove("active"); b.disabled = false; });
       $("vista-config").classList.add("hidden");
@@ -215,10 +341,16 @@
     function renderComida() {
       respondido = false;
       var f = orden[idx];
-      $("sema-progreso").textContent = (reto === "mismo" ? "Jugador " + jugador + " · " : "") + "Alimento " + (idx + 1) + " de " + orden.length + " · Nivel " + nombreNivel(nivel);
+      $("sema-progreso").textContent = (reto === "mismo" ? "Jugador " + jugador + " · " : "") + "Alimento " + (idx + 1) + " de " + orden.length + " · " + Math.round(idx / orden.length * 100) + "% del camino";
       $("sema-barra").style.width = Math.round(idx / orden.length * 100) + "%";
       $("sema-aciertos").textContent = aciertos;
+      $("sema-puntos").textContent = aciertos;
+      $("sema-racha").textContent = racha;
+      $("sema-nivel").textContent = nombreNivelInsig(aciertos);
+      $("sema-tag").textContent = nombreQuien(quien) + " · Nivel " + nombreNivel(nivel);
       $("sema-tiempo").textContent = fmtTiempo(segundos);
+      pintarInsignias();
+      pintarMiniLuz(null);
       var img = $("sema-foto");
       img.src = f.foto; img.alt = f.n;
       img.onerror = function () { img.style.display = "none"; };
@@ -236,7 +368,12 @@
         var f = orden[idx];
         var elegido = b.getAttribute("data-color");
         var ok = elegido === f.color;
-        if (ok) aciertos++;
+        if (ok) { aciertos++; racha++; } else { racha = 0; }
+        pintarMiniLuz(f.color);
+        $("sema-puntos").textContent = aciertos;
+        $("sema-racha").textContent = racha;
+        $("sema-nivel").textContent = nombreNivelInsig(aciertos);
+        pintarInsignias();
         respuestas.push({ f: f, elegido: elegido, ok: ok });
         document.querySelectorAll(".sema-btn").forEach(function (x) { x.disabled = true; });
         var fb = $("sema-feedback");
@@ -286,7 +423,7 @@
         versus.innerHTML = '<div class="tip-box"><strong>Turno del Jugador 2:</strong> el Jugador 1 hizo ' + puntosJ1 + ' aciertos en ' + fmtTiempo(tiempoJ1) + '. Ahora juega el Jugador 2 con los mismos alimentos.</div>' +
           '<div class="share-row"><button class="btn btn-primary" id="btn-j2">Jugar como Jugador 2</button></div>';
         $("btn-j2").addEventListener("click", function () {
-          jugador = 2; idx = 0; aciertos = 0; respuestas = []; segundos = 0;
+          jugador = 2; idx = 0; aciertos = 0; respuestas = []; segundos = 0; racha = 0;
           $("vista-resultados").classList.add("hidden");
           $("vista-juego").classList.remove("hidden");
           clearInterval(timerId);

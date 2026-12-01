@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/juegos.css">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -38,27 +39,102 @@
   <main id="contenido">
     <div class="container">
       <div class="page-head">
-        <h1>El día de la nutria</h1>
-        <p>Acompaña a la nutria en sus 11 momentos del día: despertar, tomar agua, desayunar, moverse, comer, caminar, cenar y dormir. Cada pasito suma.</p>
+        <h1>El día de la nutria 🦦</h1>
+        <p class="lead">Acompaña a la nutria en sus 11 momentos del día: despertar, tomar agua, desayunar, moverse, comer, caminar, cenar y dormir. Cada pasito suma.</p>
       </div>
       <div class="tip-box">
         <strong>Sin culpa:</strong> si un hábito se te pasa, lo marcas como “para mañana” y la nutria lo intenta al día siguiente. La constancia es lo que suma, no la perfección.
       </div>
 
       <div class="game-area" id="juego-nutria">
-        <div class="nutria-track" aria-hidden="true">
-          <span class="nutria-flag" title="Meta"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v18" stroke="#3F5E46" stroke-width="2" stroke-linecap="round"/><path d="M5 4h12l-3 4 3 4H5z" fill="#B83684"/></svg></span>
-          <div class="ground"></div>
-          <img class="nutria-otter" id="nutria-otter" src="" alt="La nutria caminando">
+        <div class="nutria-layout">
+          <div class="nutria-scene-card">
+            <div class="nutria-bubble">
+              <span class="bubble-n" aria-hidden="true">N</span>
+              <p><strong>LA NUTRIA DICE</strong><br>Zzz… todavía estoy dormida. ¿Me despiertas con calma?</p>
+            </div>
+            <div class="nutria-scene" role="img" aria-label="La nutria dormida con su gorrito verde, junto al río, al amanecer">
+              <svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg">
+                <rect width="600" height="360" fill="#FDE3C8"/>
+                <circle cx="520" cy="52" r="30" fill="#F6C453"/>
+                <g stroke="#F6C453" stroke-width="5" stroke-linecap="round">
+                  <line x1="520" y1="8" x2="520" y2="16"/><line x1="520" y1="88" x2="520" y2="96"/>
+                  <line x1="476" y1="52" x2="484" y2="52"/><line x1="556" y1="52" x2="564" y2="52"/>
+                  <line x1="489" y1="21" x2="495" y2="27"/><line x1="545" y1="77" x2="551" y2="83"/>
+                  <line x1="551" y1="21" x2="545" y2="27"/><line x1="495" y1="77" x2="489" y2="83"/>
+                </g>
+                <ellipse cx="120" cy="58" rx="56" ry="20" fill="#fff"/>
+                <ellipse cx="300" cy="38" rx="46" ry="16" fill="#fff"/>
+                <ellipse cx="430" cy="92" rx="40" ry="14" fill="#fff"/>
+                <rect x="56" y="180" width="18" height="92" fill="#8D6E63"/>
+                <circle cx="65" cy="148" r="46" fill="#7A9B7E"/>
+                <circle cx="34" cy="176" r="30" fill="#7A9B7E"/>
+                <circle cx="96" cy="176" r="30" fill="#7A9B7E"/>
+                <path d="M0 248 Q150 234 300 248 T600 248 L600 306 Q450 320 300 306 T0 306 Z" fill="#BFE3F0"/>
+                <path d="M40 268 Q120 260 200 268" stroke="#8FC7DE" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M340 284 Q420 276 500 284" stroke="#8FC7DE" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <rect y="300" width="600" height="60" fill="#BFE3A0"/>
+                <circle cx="90" cy="330" r="6" fill="#B83684"/><circle cx="150" cy="342" r="5" fill="#F6C453"/>
+                <circle cx="480" cy="332" r="6" fill="#fff"/><circle cx="540" cy="344" r="5" fill="#B83684"/>
+                <circle cx="210" cy="338" r="5" fill="#fff"/>
+                <ellipse cx="386" cy="286" rx="44" ry="16" fill="#7B5E52" transform="rotate(-24 386 286)"/>
+                <ellipse cx="300" cy="256" rx="62" ry="78" fill="#8D6E63"/>
+                <ellipse cx="300" cy="274" rx="40" ry="55" fill="#F5E6C8"/>
+                <ellipse cx="272" cy="332" rx="16" ry="9" fill="#7B5E52"/>
+                <ellipse cx="328" cy="332" rx="16" ry="9" fill="#7B5E52"/>
+                <ellipse cx="242" cy="266" rx="12" ry="20" fill="#8D6E63" transform="rotate(14 242 266)"/>
+                <ellipse cx="358" cy="266" rx="12" ry="20" fill="#8D6E63" transform="rotate(-14 358 266)"/>
+                <circle cx="256" cy="98" r="13" fill="#8D6E63"/><circle cx="256" cy="98" r="6" fill="#F5E6C8"/>
+                <circle cx="344" cy="98" r="13" fill="#8D6E63"/><circle cx="344" cy="98" r="6" fill="#F5E6C8"/>
+                <circle cx="300" cy="140" r="52" fill="#8D6E63"/>
+                <path d="M248 110 Q250 55 300 52 Q350 55 352 110 Q326 92 300 92 Q274 92 248 110 Z" fill="#2F5D33"/>
+                <line x1="300" y1="52" x2="300" y2="38" stroke="#2F5D33" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="300" cy="34" r="9" fill="#fff" stroke="#2F5D33" stroke-width="2"/>
+                <ellipse cx="300" cy="158" rx="34" ry="22" fill="#F5E6C8"/>
+                <ellipse cx="300" cy="148" rx="9" ry="6.5" fill="#5D4037"/>
+                <path d="M292 164 q8 6 16 0" stroke="#5D4037" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M266 128 q10 9 20 0" stroke="#5D4037" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M314 128 q10 9 20 0" stroke="#5D4037" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <text x="382" y="96" font-family="'Baloo 2', sans-serif" font-size="26" font-weight="800" fill="#2F5D33">Z</text>
+                <text x="408" y="68" font-family="'Baloo 2', sans-serif" font-size="32" font-weight="800" fill="#2F5D33">Z</text>
+                <text x="436" y="42" font-family="'Baloo 2', sans-serif" font-size="38" font-weight="800" fill="#2F5D33">Z</text>
+              </svg>
+            </div>
+            <div class="nutria-real">
+              <img src="https://live.staticflickr.com/8831/28292045561_dea7c6111c_b.jpg" alt="La nutria de verdad" loading="lazy">
+              <span>Esta es la nutria de verdad, la que inspiró el juego. La de arriba es su dibujo, dormida con su gorrito verde.</span>
+            </div>
+            <p style="font-weight:700;color:var(--sage);margin:16px 0 0">Así va su día</p>
+            <div class="day-segments" id="nutria-segmentos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <p class="progress-text" id="nutria-progreso">Estás en el momento 1 de 11 · Despertar · Te faltan 11 momentitos</p>
+            <div class="nutria-stats">
+              <div class="nutria-stat"><div class="stat-label">Puntos</div><div class="stat-value" id="nutria-puntos">0</div></div>
+              <div class="nutria-stat"><div class="stat-label">Racha</div><div class="stat-value" id="nutria-racha">0</div></div>
+              <div class="nutria-stat"><div class="stat-label">Estrellas</div><div class="stat-value" id="nutria-estrellas"><span class="star-off">☆☆☆</span></div></div>
+            </div>
+            <div class="day-pills">
+              <span class="day-pill">🕖 Hora del día: <strong id="dia-hora">7:00 a. m.</strong></span>
+              <span class="day-pill">Hábitos listos: <strong id="dia-habitos">0 de 11</strong></span>
+              <span class="day-pill">Pasos hoy: <strong id="dia-pasos">0</strong></span>
+              <span class="day-pill">Ánimo: <strong id="dia-animo">Despertando</strong></span>
+            </div>
+          </div>
+
+          <div class="timeline-card">
+            <h2>Los momentos de su día</h2>
+            <p class="timeline-sub">En orden, como pasa un día de verdad. Lo que se pase queda anotado para mañana, sin regaños.</p>
+            <ol class="timeline" id="nutria-linea"></ol>
+            <a class="timeline-restart" href="#" id="btn-reiniciar-dia">Empezar el día de nuevo ↺</a>
+          </div>
+
+          <div class="nutria-detail">
+            <div class="moment-card" id="momento-actual"></div>
+            <div class="moment-card hidden" id="nutria-resumen"></div>
+          </div>
         </div>
-        <p class="progress-text" id="nutria-progreso">Momento 1 de 11</p>
-        <div class="progress" aria-hidden="true"><i id="nutria-barra" style="width:0%"></i></div>
-
-        <div class="moment-card" id="momento-actual"></div>
-
-        <div class="moment-card hidden" id="nutria-resumen"></div>
       </div>
 
+      <p class="nutria-foot">Un juego para acompañar, no para presionar: un día tranquilo también es un buen día.</p>
       <p><a href="../index.html">← Volver al inicio</a></p>
     </div>
   </main>
@@ -81,24 +157,70 @@
     var momentos = NUTRIA_MOMENTOS;
     var desayunos = NUTRIA_DESAYUNOS;
     var total = momentos.length;
-    var idx = 0, hechos = [], manana = [], desayunoElegido = -1, pasos = 0;
-
-    var otter = document.getElementById("nutria-otter");
-    otter.src = NUTRIA_OTTER_FOTO;
-    otter.onerror = function () { otter.style.display = "none"; };
+    var idx = 0, hechos = [], manana = [], desayunoElegido = -1, pasos = 0, racha = 0;
+    // Horas e iconos de cada momento (como en el juego original).
+    var HORAS = ["7:00 a. m.", "7:15 a. m.", "7:30 a. m.", "10:30 a. m.", "11:30 a. m.", "1:00 p. m.", "5:00 p. m.", "6:00 p. m.", "7:30 p. m.", "9:00 p. m.", "9:30 p. m."];
+    var ICONOS = ["☀️", "💧", "🥣", "🤸", "🍎", "🍽️", "👣", "💧", "🌙", "🕯️", "😴"];
+    var ANIMOS = ["Despertando", "Despierta", "Con energía", "Activa", "Con energía", "A gusto", "En movimiento", "Tranquila", "Relajada", "Con sueño", "Dormida"];
 
     var progreso = document.getElementById("nutria-progreso");
-    var barra = document.getElementById("nutria-barra");
     var actual = document.getElementById("momento-actual");
     var resumen = document.getElementById("nutria-resumen");
 
     function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 
+    // Línea de tiempo (se construye una vez y se actualiza en cada momento).
+    var linea = document.getElementById("nutria-linea");
+    linea.innerHTML = momentos.map(function (m, i) {
+      return '<li data-i="' + i + '"><span class="tl-icon">' + ICONOS[i] + '</span>' +
+        '<div class="tl-body"><span class="tl-name">' + esc(m.t) + '</span><br>' +
+        '<span class="tl-time">' + HORAS[i] + '</span> <span class="tl-estado"></span></div></li>';
+    }).join("");
+
     function pintarProgreso() {
       var pct = Math.round((idx / total) * 100);
-      progreso.textContent = idx >= total ? "Día completo" : "Momento " + (idx + 1) + " de " + total;
-      barra.style.width = pct + "%";
-      otter.style.left = "calc(" + (idx / total * 88) + "% + 6px)";
+      if (idx >= total) {
+        progreso.textContent = "Día completo · " + hechos.length + " de " + total + " momentos listos";
+      } else {
+        progreso.textContent = "Estás en el momento " + (idx + 1) + " de " + total + " · " + momentos[idx].t + " · Te faltan " + (total - idx) + " momentitos";
+      }
+      var segs = document.querySelectorAll("#nutria-segmentos i");
+      segs.forEach(function (s, i) {
+        s.className = hechos.indexOf(i) !== -1 ? "done" : manana.indexOf(i) !== -1 ? "skipped" : i === idx ? "now" : "";
+      });
+      var puntos = document.getElementById("nutria-puntos");
+      if (puntos) puntos.textContent = hechos.length;
+      var r = document.getElementById("nutria-racha");
+      if (r) r.textContent = racha + (racha === 1 ? " seguido" : " seguidos");
+      var est = document.getElementById("nutria-estrellas");
+      if (est) {
+        var n = hechos.length <= 3 ? 0 : hechos.length <= 6 ? 1 : hechos.length <= 9 ? 2 : 3;
+        var s = "";
+        for (var k = 1; k <= 3; k++) s += k <= n ? "★" : '<span class="star-off">☆</span>';
+        est.innerHTML = s;
+      }
+      var hora = document.getElementById("dia-hora");
+      if (hora) hora.textContent = idx >= total ? "Día completo" : HORAS[idx];
+      var hab = document.getElementById("dia-habitos");
+      if (hab) hab.textContent = hechos.length + " de " + total;
+      var pa = document.getElementById("dia-pasos");
+      if (pa) pa.textContent = pasos;
+      var an = document.getElementById("dia-animo");
+      if (an) an.textContent = idx >= total ? "¡Día completo!" : ANIMOS[idx];
+      linea.querySelectorAll("li").forEach(function (li) {
+        var i = parseInt(li.getAttribute("data-i"), 10);
+        var estado = li.querySelector(".tl-estado");
+        li.classList.remove("done", "now", "skipped");
+        if (hechos.indexOf(i) !== -1) { li.classList.add("done"); estado.innerHTML = '<span class="tl-check">✓ Listo</span>'; }
+        else if (manana.indexOf(i) !== -1) { li.classList.add("skipped"); estado.textContent = "· Para mañana"; }
+        else if (i === idx) { li.classList.add("now"); estado.innerHTML = '<span class="tl-now">Ahora</span>'; }
+        else { estado.textContent = ""; }
+      });
+    }
+
+    function reiniciar() {
+      idx = 0; hechos = []; manana = []; desayunoElegido = -1; pasos = 0; racha = 0;
+      renderMomento();
     }
 
     function botones(hechoTxt) {
@@ -112,7 +234,7 @@
       pintarProgreso();
       if (idx >= total) { mostrarResumen(); return; }
       var m = momentos[idx];
-      var html = '<p class="moment-num">Momento ' + (idx + 1) + ' de ' + total + '</p>' +
+      var html = '<p class="moment-time">Momento ' + (idx + 1) + ' de ' + total + ' · ' + HORAS[idx] + '</p>' +
         '<h3>' + esc(m.t) + '</h3><p>' + esc(m.x) + '</p>';
       if (m.t === "Desayunar") {
         html += '<div class="breakfast-grid">';
@@ -175,21 +297,25 @@
       }
       if (acc === "desayuno") {
         hechos.push(idx);
+        racha++;
         idx++;
         renderMomento();
         return;
       }
-      if (acc === "hecho") { hechos.push(idx); idx++; renderMomento(); return; }
-      if (acc === "manana") { manana.push(idx); idx++; renderMomento(); return; }
+      if (acc === "hecho") { hechos.push(idx); racha++; idx++; renderMomento(); return; }
+      if (acc === "manana") { manana.push(idx); racha = 0; idx++; renderMomento(); return; }
     });
 
     resumen.addEventListener("click", function (e) {
       var btn = e.target.closest("[data-accion]");
       if (!btn) return;
-      if (btn.getAttribute("data-accion") === "reiniciar") {
-        idx = 0; hechos = []; manana = []; desayunoElegido = -1; pasos = 0;
-        renderMomento();
-      }
+      if (btn.getAttribute("data-accion") === "reiniciar") reiniciar();
+    });
+
+    document.getElementById("btn-reiniciar-dia").addEventListener("click", function (e) {
+      e.preventDefault();
+      reiniciar();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
     renderMomento();

@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/juegos.css">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -38,28 +39,73 @@
   <main id="contenido">
     <div class="container">
       <div class="page-head">
-        <h1>Arma tu plato saludable</h1>
-        <p>Elige un alimento de cada grupo — proteína, carbohidratos ricos en fibra, grasas saludables, verduras y fruta — y mira cómo se va armando tu plato. Cada alimento vale 1 equivalente del SMAE, 5.ª edición.</p>
+        <span class="game-kicker">Juego de nutrición · Para armar y aprender</span>
+        <h1>Arma tu plato <span class="pink-word">saludable</span></h1>
+        <p class="lead">Arma tu plato con la mitad de verduras, un cuarto de proteína y un cuarto de carbohidratos, la grasa buena en el centro y la fruta de postre. Cada alimento vale 1 equivalente y tiene su porción casera.</p>
       </div>
-      <div class="tip-box">
-        <strong>Con base en el Sistema Mexicano de Alimentos Equivalentes, 5.ª edición.</strong> Las porciones son en medida casera y los valores son el aporte promedio por 1 equivalente de su grupo (Tabla 2 del SMAE). Son valores de referencia para aprender jugando y no sustituyen un plan personalizado.
+      <div class="notice-box">
+        <strong>Porciones con base científica.</strong> Las porciones y los valores siguen el Sistema Mexicano de Alimentos Equivalentes, 5.ª edición, para una dieta de 2,000 kcal. Son valores de referencia para aprender jugando y no sustituyen un plan personalizado.
       </div>
 
       <div class="game-area" id="juego-plato">
         <!-- Armar -->
         <div id="vista-armar">
-          <div class="game-toolbar"><span class="lbl">Reto de glucosa:</span>
-            <button class="pill" id="btn-reto" aria-pressed="false">Quiero el reto (arma un plato con carbohidratos contados)</button>
+          <div class="mode-row" role="group" aria-label="Modos de juego">
+            <button class="mode-pill active" data-modo-plato="libre" aria-pressed="true">🥗 Plato libre</button>
+            <button class="mode-pill" data-modo-plato="glucosa" aria-pressed="false">🩸 Amigable con la glucosa</button>
+            <button class="mode-pill" data-modo-plato="corazon" aria-pressed="false">❤️ Corazón contento</button>
+            <button class="mode-pill" data-modo-plato="vegetariano" aria-pressed="false">🌱 Vegetariano completo</button>
+            <button class="mode-pill" data-modo-plato="mexicano" aria-pressed="false">🇲🇽 Rico, mexicano y económico</button>
           </div>
-          <p id="reto-texto" class="hidden" style="font-weight:700;color:var(--sage)"></p>
+          <p class="mode-note" id="modo-nota">Todos los alimentos a la vista. Arma libremente.</p>
+          <p id="reto-texto" class="hidden" style="font-weight:700;color:var(--sage);text-align:center"></p>
+
+          <div class="challenge-card">
+            <h2>Tu reto: arma el plato completo</h2>
+            <ul class="check-pills">
+              <li id="reto-proteina"><span class="box">✓</span>1 proteína</li>
+              <li id="reto-carbo"><span class="box">✓</span>1 carbohidrato</li>
+              <li id="reto-grasa"><span class="box">✓</span>1 grasa saludable</li>
+              <li id="reto-verdura"><span class="box">✓</span>2 verduras</li>
+              <li id="reto-fruta"><span class="box">✓</span>1 fruta de postre, al final</li>
+              <li id="reto-completo"><span class="box">✓</span>Los 4 grupos en tu plato</li>
+            </ul>
+            <div class="tip-green"><strong>Tip:</strong> la vitamina C de la fruta y las verduras ayuda a que tu cuerpo aproveche mejor el hierro de los frijoles y las lentejas.</div>
+          </div>
+
+          <div class="plate-diagram" aria-hidden="true">
+            <div class="seg seg-verdura"><span><small>½</small>VERDURAS</span></div>
+            <div class="seg seg-proteina"><span><small>¼</small>PROTEÍNA</span></div>
+            <div class="seg seg-carbo"><span><small>¼</small>CARBO-<br>HIDRATOS</span></div>
+            <div class="seg-grasa">GRASA</div>
+          </div>
+          <p class="plate-empty-note" id="plato-vacio-nota">Tu plato está vacío. Toca un alimento para empezar.</p>
+          <p class="plate-dessert">Postre: la fruta, al final de la comida.</p>
+
+          <div class="group-counters">
+            <span class="total-chip" id="cnt-proteina">Proteína <strong>0/1</strong></span>
+            <span class="total-chip" id="cnt-carbo">Carbohidratos <strong>0/1</strong></span>
+            <span class="total-chip" id="cnt-grasa">Grasa <strong>0/1</strong></span>
+            <span class="total-chip" id="cnt-verdura">Verduras <strong>0/2</strong></span>
+            <span class="total-chip" id="cnt-fruta">Fruta <strong>0/1</strong></span>
+          </div>
+          <div class="totals">
+            <span class="total-chip"><strong id="tot-kcal">0</strong>kcal aprox.</span>
+            <span class="total-chip"><strong id="tot-prot">0 g</strong>proteína</span>
+            <span class="total-chip"><strong id="tot-hc">0 g</strong>carbohidratos</span>
+          </div>
+
           <div class="field"><label for="nombre-plato">Ponle nombre a tu platillo (opcional)</label>
           <input class="input-text" id="nombre-plato" placeholder="Ej. Fajitas de pollo" maxlength="40"></div>
-          <p class="progress-text" id="plato-contador">0 alimentos en tu plato</p>
+
+          <div class="plate-actions">
+            <button class="btn btn-evaluar" id="btn-ver-plato" disabled>Evaluar mi plato</button>
+            <button class="btn btn-white" id="btn-sorpresa" type="button">🎲 Plato sorpresa</button>
+            <button class="btn btn-white" id="btn-vaciar" type="button">🧹 Vaciar plato</button>
+          </div>
+
           <div id="plato-grupos"></div>
           <div id="plato-aviso"></div>
-          <div class="share-row">
-            <button class="btn btn-primary btn-block" id="btn-ver-plato">Ver mi plato</button>
-          </div>
         </div>
 
         <!-- Plato terminado -->
@@ -91,6 +137,7 @@
         </div>
       </div>
 
+      <p class="game-foot">Hecho para jugar, aprender y antojar — <strong>Dulce Carolina Abarca Martínez, nutrióloga clínica</strong></p>
       <p><a href="../index.html">← Volver al inicio</a></p>
     </div>
   </main>
@@ -113,12 +160,44 @@
     var OTTER = "https://live.staticflickr.com/8831/28292045561_dea7c6111c_b.jpg";
     var GRUPOS = [
       { id: "proteina", nombre: "Proteína", nota: "1 alimento = 1 equivalente · 7 g de proteína", req: true },
-      { id: "carbohidrato", nombre: "Carbohidratos con fibra", nota: "1 alimento = 1 equivalente · 15 g de carbohidratos (20 g si es leguminosa)", req: true },
+      { id: "carbohidrato", nombre: "Carbohidratos", nota: "1 alimento = 1 equivalente · 15 g de carbohidratos (20 g si es leguminosa)", req: true },
       { id: "grasa", nombre: "Grasas saludables", nota: "1 alimento = 1 equivalente · grasa buena, en porción", req: true },
       { id: "verdura", nombre: "Verduras", nota: "1 alimento = 1 equivalente · 25 kcal", req: true },
-      { id: "fruta", nombre: "Fruta (postre, opcional)", nota: "1 alimento = 1 equivalente · 15 g de carbohidratos", req: false },
-      { id: "leche", nombre: "Vaso de leche (opcional)", nota: "1 vaso = 1 equivalente · 12 g de carbohidratos", req: false }
+      { id: "fruta", nombre: "Frutas · el postre", nota: "1 alimento = 1 equivalente · 15 g de carbohidratos", req: false },
+      { id: "leche", nombre: "Vaso de leche", nota: "1 vaso = 1 equivalente · 12 g de carbohidratos", req: false }
     ];
+    // Insignias doradas sobre la foto (como en el juego original).
+    var BADGES = {
+      "Salmón": "OMEGA-3", "Atún fresco": "OMEGA-3", "Sardina en jitomate": "OMEGA-3",
+      "Avena cocida": "FIBRA +", "Frijoles": "FIBRA +", "Lentejas": "FIBRA +", "Garbanzos": "FIBRA +",
+      "Pan de caja integral": "INTEGRAL", "Amaranto": "INTEGRAL",
+      "Naranja": "VIT. C", "Guayaba": "VIT. C", "Fresas": "VIT. C", "Kiwi": "VIT. C",
+      "Manzana": "CON CÁSCARA",
+      "Espinaca cocida": "HOJA VERDE", "Lechuga": "HOJA VERDE", "Acelga cocida": "HOJA VERDE",
+      "Uvas": "ANTIOXIDANTE",
+      "Aguacate": "OMEGA-9",
+      "Huevo entero": "1 PORCIÓN", "Queso panela": "1 PORCIÓN"
+    };
+    var BENEFICIOS = {
+      "Salmón": "✦ Omega-3 para el corazón", "Atún fresco": "✦ Omega-3 para el corazón",
+      "Avena cocida": "✦ Fibra que llena", "Frijoles": "✦ Fibra y proteína vegetal",
+      "Lentejas": "✦ Hierro y fibra", "Aguacate": "✦ Grasa buena",
+      "Espinaca cocida": "✦ Hierro y folato", "Naranja": "✦ Vitamina C",
+      "Guayaba": "✦ Mucha vitamina C", "Fresas": "✦ Vitamina C y fibra",
+      "Nueces": "✦ Omega-3 vegetal", "Chía": "✦ Omega-3 y fibra",
+      "Aceite de oliva": "✦ Grasa buena", "Brócoli cocido": "✦ Vitamina C y fibra",
+      "Camote cocido": "✦ Vitamina A", "Zanahoria": "✦ Vitamina A",
+      "Yogur natural sin azúcar": "✦ Probióticos naturales", "Leche descremada": "✦ Calcio y proteína"
+    };
+    // Modos: qué alimentos esconde cada modo (por nombre). "libre" no esconde nada.
+    var MODOS = {
+      libre: { nota: "Todos los alimentos a la vista. Arma libremente.", ocultar: [] },
+      glucosa: { nota: "Cuenta carbohidratos: cada alimento de carbohidrato o fruta vale 1 equivalente, la leche 0.8.", ocultar: [] },
+      corazon: { nota: "Opciones amigas del corazón: pescado, nueces, aceite de oliva, aguacate y verduras.", ocultar: ["Bistec de res", "Muslo de pollo", "Pierna de pollo", "Jamón de pavo", "Bolillo"] },
+      vegetariano: { nota: "Sin carne ni pescado. El huevo, el queso y las leguminosas aportan la proteína.", ocultar: ["Pechuga de pollo", "Pescado blanco", "Atún en agua", "Atún fresco", "Camarón cocido", "Salmón", "Jamón de pavo", "Pechuga de pavo", "Pierna de pollo", "Bistec de res", "Sardina en jitomate", "Muslo de pollo"] },
+      mexicano: { nota: "Lo rico y económico de siempre: tortilla, frijoles, huevo, nopal y fruta de temporada.", ocultar: ["Salmón", "Atún en agua", "Atún fresco", "Camarón cocido", "Quinua cocida", "Espagueti cocido", "Pan de caja integral", "Bolillo", "Amaranto", "Palomitas naturales", "Tostadas horneadas", "Almendras", "Nueces", "Chía", "Crema de cacahuate", "Pistaches", "Jamón de pavo", "Pechuga de pavo", "Bistec de res", "Queso cottage"] }
+    };
+    var modoActual = "libre";
     var ORDEN_PLATO = ["verdura", "proteina", "carbohidrato", "grasa", "fruta", "leche"];
     var sel = new Set();
     var retoActivo = false, retoMeta = 0;
@@ -131,18 +210,78 @@
     // Render de grupos
     var gruposHtml = "";
     GRUPOS.forEach(function (gr) {
-      gruposHtml += '<div class="group-title"><h3>' + esc(gr.nombre) + '</h3><span class="group-note">' + esc(gr.nota) + '</span></div><div class="food-grid">';
-      porGrupo(gr.id).forEach(function (o) {
+      var lista = porGrupo(gr.id);
+      gruposHtml += '<div class="group-title"><h3>' + esc(gr.nombre) + '</h3><span class="group-count">(' + lista.length + ')</span><span class="group-note">' + esc(gr.nota) + '</span></div><div class="food-grid">';
+      lista.forEach(function (o) {
         var f = o.f;
+        var badge = BADGES[f.n] ? '<span class="food-badge">' + esc(BADGES[f.n]) + '</span>' : "";
+        var beneficio = BENEFICIOS[f.n] ? '<span class="food-benefit">' + esc(BENEFICIOS[f.n]) + '</span>' : "";
         gruposHtml += '<button class="food-card" data-i="' + o.i + '" aria-pressed="false">' +
-          '<img src="' + esc(f.foto) + '" alt="' + esc(f.n) + '" loading="lazy">' +
-          '<span class="food-name">' + esc(f.n) + '</span>' +
-          '<span class="food-meta">1 equivalente · ' + esc(f.porcion) + '</span>' +
+          '<img src="' + esc(f.foto) + '" alt="' + esc(f.n) + '" loading="lazy">' + badge +
+          '<span class="food-name">' + esc(f.n) + '</span>' + beneficio +
+          '<span class="food-meta">Porción: ' + esc(f.porcion) + '</span>' +
           '<span class="food-vals">' + f.kcal + ' kcal · ' + f.prot + ' g proteína · ' + f.hc + ' g carbohidratos</span></button>';
       });
       gruposHtml += "</div>";
     });
     $("plato-grupos").innerHTML = gruposHtml;
+
+    function actualizarReto() {
+      var lista = seleccionados();
+      function cuenta(g) { return lista.filter(function (f) { return f.g === g; }).length; }
+      var nProt = cuenta("proteina"), nCarbo = cuenta("carbohidrato"), nGrasa = cuenta("grasa"), nVerd = cuenta("verdura"), nFruta = cuenta("fruta");
+      function marca(id, ok) { var el = $(id); if (el) el.classList.toggle("done", !!ok); }
+      marca("reto-proteina", nProt >= 1); marca("reto-carbo", nCarbo >= 1); marca("reto-grasa", nGrasa >= 1);
+      marca("reto-verdura", nVerd >= 2); marca("reto-fruta", nFruta >= 1);
+      marca("reto-completo", nProt >= 1 && nCarbo >= 1 && nGrasa >= 1 && nVerd >= 1);
+      function cnt(id, n, meta) { var el = $(id); if (el) { el.innerHTML = el.textContent.replace(/\s\d+\/\d+$/, "") + " <strong>" + n + "/" + meta + "</strong>"; el.classList.toggle("done", n >= meta); } }
+      cnt("cnt-proteina", nProt, 1); cnt("cnt-carbo", nCarbo, 1); cnt("cnt-grasa", nGrasa, 1);
+      cnt("cnt-verdura", nVerd, 2); cnt("cnt-fruta", nFruta, 1);
+      var tot = { kcal: 0, prot: 0, hc: 0 };
+      lista.forEach(function (f) { tot.kcal += f.kcal; tot.prot += f.prot; tot.hc += f.hc; });
+      $("tot-kcal").textContent = tot.kcal;
+      $("tot-prot").textContent = tot.prot + " g";
+      $("tot-hc").textContent = tot.hc + " g";
+      var nota = $("plato-vacio-nota");
+      if (nota) nota.textContent = lista.length ? lista.length + (lista.length === 1 ? " alimento en tu plato" : " alimentos en tu plato") : "Tu plato está vacío. Toca un alimento para empezar.";
+      $("btn-ver-plato").disabled = lista.length === 0;
+    }
+
+    function aplicarModo() {
+      var ocultar = MODOS[modoActual].ocultar;
+      document.querySelectorAll(".food-card").forEach(function (card) {
+        var f = PLATO_ALIMENTOS[parseInt(card.getAttribute("data-i"), 10)];
+        var escondido = ocultar.indexOf(f.n) !== -1;
+        card.classList.toggle("hidden", escondido);
+        if (escondido && sel.has(parseInt(card.getAttribute("data-i"), 10))) {
+          sel.delete(parseInt(card.getAttribute("data-i"), 10));
+          card.classList.remove("sel");
+          card.setAttribute("aria-pressed", "false");
+        }
+      });
+      $("modo-nota").textContent = MODOS[modoActual].nota;
+      if (modoActual === "glucosa") {
+        retoActivo = true;
+        retoMeta = [3, 4, 5][Math.floor(Math.random() * 3)];
+        $("reto-texto").textContent = "Reto de glucosa: arma un plato con " + retoMeta + " equivalentes de carbohidratos (≈ " + (retoMeta * 15) + " g). Cada alimento de carbohidrato o fruta cuenta 1 eq; la leche, 0.8 eq; la verdura, casi nada.";
+        $("reto-texto").classList.remove("hidden");
+      } else {
+        retoActivo = false;
+        $("reto-texto").classList.add("hidden");
+      }
+      actualizarReto();
+    }
+
+    document.querySelectorAll("[data-modo-plato]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        modoActual = b.getAttribute("data-modo-plato");
+        document.querySelectorAll("[data-modo-plato]").forEach(function (x) {
+          x.classList.toggle("active", x === b);
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        aplicarModo();
+      });
+    });
 
     $("plato-grupos").addEventListener("click", function (e) {
       var card = e.target.closest(".food-card");
@@ -150,19 +289,32 @@
       var i = parseInt(card.getAttribute("data-i"), 10);
       if (sel.has(i)) { sel.delete(i); card.classList.remove("sel"); card.setAttribute("aria-pressed", "false"); }
       else { sel.add(i); card.classList.add("sel"); card.setAttribute("aria-pressed", "true"); }
-      $("plato-contador").textContent = sel.size + (sel.size === 1 ? " alimento en tu plato" : " alimentos en tu plato");
+      actualizarReto();
     });
 
-    $("btn-reto").addEventListener("click", function () {
-      retoActivo = !retoActivo;
-      this.classList.toggle("active", retoActivo);
-      this.setAttribute("aria-pressed", retoActivo ? "true" : "false");
-      if (retoActivo) {
-        retoMeta = [3, 4, 5][Math.floor(Math.random() * 3)];
-        $("reto-texto").textContent = "Reto de glucosa: arma un plato con " + retoMeta + " equivalentes de carbohidratos (≈ " + (retoMeta * 15) + " g). Cada alimento de carbohidrato o fruta cuenta 1 eq; la leche, 0.8 eq; la verdura, casi nada.";
-        $("reto-texto").classList.remove("hidden");
-      } else { $("reto-texto").classList.add("hidden"); }
+    $("btn-sorpresa").addEventListener("click", function () {
+      ["proteina", "carbohidrato", "grasa", "verdura"].forEach(function (g) {
+        var visibles = porGrupo(g).filter(function (o) { return MODOS[modoActual].ocultar.indexOf(o.f.n) === -1; });
+        if (!visibles.length) return;
+        var pick = visibles[Math.floor(Math.random() * visibles.length)];
+        sel.add(pick.i);
+      });
+      document.querySelectorAll(".food-card").forEach(function (card) {
+        var i = parseInt(card.getAttribute("data-i"), 10);
+        card.classList.toggle("sel", sel.has(i));
+        card.setAttribute("aria-pressed", sel.has(i) ? "true" : "false");
+      });
+      actualizarReto();
+      document.getElementById("plato-grupos").scrollIntoView({ behavior: "smooth", block: "start" });
     });
+
+    $("btn-vaciar").addEventListener("click", function () {
+      sel.clear();
+      document.querySelectorAll(".food-card").forEach(function (c) { c.classList.remove("sel"); c.setAttribute("aria-pressed", "false"); });
+      actualizarReto();
+    });
+
+    actualizarReto();
 
     function gruposFaltantes() {
       return GRUPOS.filter(function (gr) { return gr.req && !seleccionados().some(function (f) { return f.g === gr.id; }); }).map(function (gr) { return gr.nombre; });
@@ -235,10 +387,10 @@
     $("btn-otro").addEventListener("click", function () {
       sel.clear();
       document.querySelectorAll(".food-card").forEach(function (c) { c.classList.remove("sel"); c.setAttribute("aria-pressed", "false"); });
-      $("plato-contador").textContent = "0 alimentos en tu plato";
       $("nombre-plato").value = "";
       $("vista-plato").classList.add("hidden");
       $("vista-armar").classList.remove("hidden");
+      actualizarReto();
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
     $("btn-pdf").addEventListener("click", function () { window.print(); });
