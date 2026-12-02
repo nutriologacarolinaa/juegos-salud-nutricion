@@ -1262,7 +1262,7 @@ function evaluate(){
   var combosOk=combos.filter(function(c){return c.ok});
   var r=document.getElementById('result');
   r.innerHTML='<div class="stars">'+stars+'</div><h2>'+verdict+'</h2>'
-    +'<p class="verdict">Completaste '+passed+' de '+ch.checks.length+' condiciones del reto · '+t.kcal+' kcal · '+t.prot+' g de proteína · '+t.fat+' g de grasa · '+t.hc+' g de carbohidratos</p>'
+    +'<p class="verdict">Completaste '+passed+' de '+ch.checks.length+' condiciones del reto</p>'
     +rewardsHtml
     +'<div class="plate-name"><small>'+(customName?'El nombre que tú le pusiste':'Tu creación se llama')+'</small><strong>“'+plateName+'”</strong></div>'
     +'<figure class="dish-figure"><p class="dish-title">🍽️ Tu platillo ya finalizado</p><img id="dishImg" alt="Tu platillo ya finalizado con todos los alimentos combinados en un solo plato"><figcaption>Así quedó tu creación: todo junto y combinado en un solo plato, con la fruta en su platito de postre 💚<br>Esta misma foto grande va en tu PDF.</figcaption></figure>'
@@ -1631,7 +1631,15 @@ function downloadPDF(){
     doc.text('Resumen de tu resultado · Arma, aprende y comparte tu creación',W-M,28.5,{align:'right'});
     doc.setFillColor(PINK[0],PINK[1],PINK[2]); doc.rect(0,35,W,1.6,'F');
     doc.setFillColor(GOLD[0],GOLD[1],GOLD[2]); doc.rect(0,36.6,W,1,'F');
-    y=45;
+    // Datos de la nutrióloga al inicio de la primera hoja
+    var meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    var hoy=new Date();
+    var fechaTxt=hoy.getDate()+' de '+meses[hoy.getMonth()]+' de '+hoy.getFullYear();
+    doc.setFont('helvetica','bold'); doc.setFontSize(9.5); doc.setTextColor(PINK[0],PINK[1],PINK[2]);
+    doc.text('Dulce Carolina Abarca Martínez · Nutrióloga clínica · Céd. Prof. 1342535',W/2,42.5,{align:'center'});
+    doc.setFont('helvetica','normal'); doc.setFontSize(9.5); doc.setTextColor(MUT[0],MUT[1],MUT[2]);
+    doc.text('Instagram @nutriologacarolinaa · WhatsApp 9982691057 · '+fechaTxt,W/2,47.5,{align:'center'});
+    y=55;
     para('Tu creación: "'+R.plateName+'"',16.5,'bold',3,PINK);
     // Tarjeta de resumen: puntaje grande a la izquierda; veredicto y reto a la derecha
     var retoTxt='Reto: '+R.modeTitle.replace('Reto: ','').replace('Tu reto: ','')+' · '+R.passed+' de '+R.totalChecks+' condiciones cumplidas';
@@ -1666,6 +1674,10 @@ function downloadPDF(){
       doc.text('con la fruta en su platito de postre, al final de la comida.',W/2,y,{align:'center'});
       y+=9;
     }
+    // Retroalimentación justo después de la foto del platillo: qué hizo bien
+    // y cómo subir de nivel, antes de la lista de alimentos por porciones.
+    if(R.good.length){ heading('Lo que hice bien',SAGE,SAGEL); R.good.forEach(function(g){ para('• '+g,11,'normal',1.5); }); y+=2; }
+    if(R.improve.length){ heading('Para subir de nivel',PINK,PINKL); R.improve.forEach(function(g){ para('• '+g,11,'normal',1.5); }); y+=2; }
     heading('Mi plato, por porciones',SAGE,SAGEL);
     para('Tus alimentos, agrupados por grupo del Plato del Bien Comer: cada uno vale 1 equivalente del SMAE.',9.5,'italic',4,MUT);
     ['verdura','proteina','carbo','grasa','fruta'].forEach(function(z){
@@ -1690,13 +1702,6 @@ function downloadPDF(){
       });
       y+=2;
     });
-    checkPage(14);
-    doc.setFillColor(PINKL[0],PINKL[1],PINKL[2]); doc.roundedRect(M,y-7,maxW,12,2,2,'F');
-    doc.setFont('helvetica','bold'); doc.setFontSize(13.5); doc.setTextColor(PINK[0],PINK[1],PINK[2]);
-    doc.text('Totales: '+R.t.kcal+' kcal · '+R.t.prot+' g proteína · '+R.t.fat+' g grasa · '+R.t.hc+' g carbohidratos',W/2,y+1.5,{align:'center'});
-    y+=13;
-    if(R.good.length){ heading('Lo que hice bien',SAGE,SAGEL); R.good.forEach(function(g){ para('• '+g,11,'normal',1.5); }); y+=2; }
-    if(R.improve.length){ heading('Para subir de nivel',PINK,PINKL); R.improve.forEach(function(g){ para('• '+g,11,'normal',1.5); }); y+=2; }
     var ck=R.combos.filter(function(c){return c.ok});
     if(ck.length){ heading('Combinaciones que suman',SAGE,SAGEL); ck.forEach(function(c){ para('• '+c.txt,11,'normal',1.5); }); y+=2; }
     // Tip con la nutria nutrióloga señalándolo
@@ -1724,7 +1729,13 @@ function downloadPDF(){
     var noteLs=doc.splitTextToSize('Aporte promedio por equivalente (Tabla 2) del Sistema Mexicano de Alimentos Equivalentes, 5ª edición. Medidas caseras de la 5ª ed.; gramos de la lista de equivalentes (4ª ed.). Material educativo; no sustituye una consulta personalizada.',maxW);
     checkPage(noteLs.length*3.8+2);
     noteLs.forEach(function(l){ doc.text(l,W/2,y,{align:'center'}); y+=3.8; });
-    doc.save('mi-plato-saludable.pdf');
+    try{ doc.save('mi-plato-saludable.pdf'); }
+    catch(e){
+      var blob=doc.output('blob');
+      var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+      a.download='mi-plato-saludable.pdf'; document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },2000);
+    }
   });
 }
 
