@@ -1,5 +1,5 @@
 // Datos del juego El día de la nutria — 11 momentos + 4 desayunos.
-const NUTRIA_OTTER_FOTO = "https://live.staticflickr.com/8831/28292045561_dea7c6111c_b.jpg";
+// La nutria es solo el dibujo (SVG, café, panza crema, gorro verde); no hay foto real.
 const NUTRIA_MOMENTOS = [
  {
   "t": "Despertar",

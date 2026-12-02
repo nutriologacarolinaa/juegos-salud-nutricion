@@ -583,23 +583,6 @@
   background: #FDE3C8;
 }
 .nutria-scene svg { display: block; width: 100%; height: auto; }
-.nutria-real {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 12px;
-  font-size: 0.88rem;
-  color: var(--muted);
-}
-.nutria-real img {
-  width: 56px; height: 56px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 3px solid #fff;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
-  flex: 0 0 auto;
-}
-
 /* Progreso del día: 11 segmentos */
 .day-segments {
   display: flex;
@@ -1042,4 +1025,215 @@
   .sema-hud { gap: 6px; padding: 6px 10px; font-size: 0.85rem; }
   .sema-hud .hud-tag, .sema-hud .hud-nivel { display: none; }
   .sema-hud .sound-btn { padding: 6px 10px; min-height: 38px; font-size: 0.85rem; }
+}
+
+/* ============================================================
+   Nutria móvil (2026-12-01): la nutria se mueve con las
+   flechas del teclado o con los botones en pantalla
+   ============================================================ */
+
+/* Indicación corta de cómo se juega (al inicio de la página). */
+.nutria-howto {
+  margin: 12px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--sage);
+  background: var(--sage-pale);
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  max-width: 720px;
+}
+.nutria-howto strong { color: var(--sage); }
+
+/* Indicación dentro de cada momento (encima de la zona de juego). */
+.nutria-play-hint {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin: 10px 0 8px;
+  line-height: 1.45;
+}
+.nutria-play-hint strong { color: var(--sage); }
+
+/* Zona de juego: la orilla del río donde camina la nutria. */
+.nutria-play {
+  position: relative;
+  height: 150px;
+  border-radius: 18px;
+  border: 2px solid #B9CDB4;
+  background: linear-gradient(180deg, #FDE3C8 0%, #FDF6D8 45%, #D8EFE0 100%);
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: none;
+  outline: none;
+}
+.nutria-play--tall { height: 232px; }
+.nutria-play:focus-visible {
+  outline: 3px solid var(--pink);
+  outline-offset: 2px;
+}
+.nutria-play--kb { border-color: var(--pink); box-shadow: 0 0 0 3px var(--pink-soft); }
+
+/* La nutria que se mueve (no intercepta toques: las opciones
+   de abajo siguen siendo tocables aunque la nutria pase encima). */
+.nutria-player {
+  position: absolute;
+  left: 0; top: 0;
+  width: 64px; height: 64px;
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform;
+}
+.nutria-player-inner { width: 100%; height: 100%; }
+.nutria-player.walking .nutria-player-inner {
+  animation: nutria-bob 0.35s ease-in-out infinite;
+}
+@keyframes nutria-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(-4deg); }
+}
+.nutria-player-svg {
+  width: 100%; height: 100%;
+  display: block;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.28));
+}
+.nutria-player-svg.facing-left { transform: scaleX(-1); }
+
+/* Opciones dentro de la zona de juego. */
+.nutria-target {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  min-height: 48px;
+  border-radius: 999px;
+  border: 2px solid var(--sage);
+  background: #fff;
+  color: var(--sage);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.25;
+  padding: 10px 16px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(63, 94, 70, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  max-width: 46%;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.nutria-target:hover { background: var(--sage-pale); }
+.nutria-target:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
+.nutria-target.t-primary { background: var(--pink); border-color: var(--pink); color: #fff; }
+.nutria-target.t-primary:hover { background: #9E2C70; }
+.nutria-target.t-secondary { background: #fff; border-color: var(--sage); color: var(--sage); }
+/* La opción donde está parada la nutria: se agranda y brilla. */
+.nutria-target.active {
+  transform: translate(-50%, -50%) scale(1.12);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px #FFF3C4, 0 6px 16px rgba(201, 162, 39, 0.45);
+  z-index: 4;
+}
+.nutria-target.t-primary.active { background: #9E2C70; }
+/* Opción de desayuno: tarjetita con foto y nombre. */
+.nutria-target.t-food {
+  flex-direction: column;
+  gap: 4px;
+  border-radius: 16px;
+  padding: 8px 10px;
+  min-height: 0;
+  max-width: 44%;
+  font-size: 0.85rem;
+}
+.nutria-target.t-food img {
+  width: 56px; height: 42px;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+  border: 2px solid #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+.nutria-target.t-food span { line-height: 1.2; }
+
+/* Sacudida suave cuando se pulsa "Elegir" sin estar sobre una opción. */
+.nutria-play--shake { animation: nutria-shake 0.3s ease; }
+@keyframes nutria-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* Línea con la descripción del desayuno señalado o elegido. */
+.nutria-sel-info {
+  font-size: 0.92rem;
+  color: var(--muted);
+  margin: 10px 2px 0;
+  line-height: 1.45;
+}
+.nutria-sel-info strong { color: var(--sage); }
+
+/* Control de flechas en pantalla (para celular y para quien
+   prefiera tocar). El botón del centro confirma la opción. */
+.nutria-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 68px);
+  grid-template-rows: repeat(3, 64px);
+  gap: 8px;
+  justify-content: center;
+  margin: 16px auto 4px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dpad-btn {
+  border-radius: 18px;
+  border: 2px solid var(--sage);
+  background: #fff;
+  color: var(--sage);
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  min-height: 0;
+  box-shadow: 0 2px 8px rgba(63, 94, 70, 0.15);
+  touch-action: none;
+}
+.dpad-btn:active { background: var(--sage-pale); transform: scale(0.94); }
+.dpad-btn[data-dir="up"] { grid-column: 2; grid-row: 1; }
+.dpad-btn[data-dir="left"] { grid-column: 1; grid-row: 2; }
+.dpad-btn[data-dir="right"] { grid-column: 3; grid-row: 2; }
+.dpad-btn[data-dir="down"] { grid-column: 2; grid-row: 3; }
+.dpad-confirm {
+  grid-column: 2; grid-row: 2;
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #fff;
+  font-size: 1.25rem;
+}
+.dpad-confirm:active { background: #33503A; }
+.nutria-dpad-note {
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 2px 0 0;
+}
+
+@media (min-width: 720px) {
+  .nutria-dpad { grid-template-columns: repeat(3, 60px); grid-template-rows: repeat(3, 56px); gap: 6px; }
+  .dpad-btn { font-size: 1.5rem; border-radius: 16px; }
+}
+@media (max-width: 719px) {
+  .nutria-play { height: 140px; }
+  .nutria-play--tall { height: 216px; }
+  .nutria-player { width: 56px; height: 56px; }
+  .nutria-target { font-size: 0.85rem; padding: 9px 12px; }
+  .nutria-target.t-food img { width: 48px; height: 36px; }
+}
+@media print {
+  .nutria-dpad, .nutria-dpad-note { display: none; }
 }

@@ -41,6 +41,7 @@
       <div class="page-head">
         <h1>El día de la nutria 🦦</h1>
         <p class="lead">Acompaña a la nutria en sus 11 momentos del día: despertar, tomar agua, desayunar, moverse, comer, caminar, cenar y dormir. Cada pasito suma.</p>
+        <p class="nutria-howto">🎮 <strong>Ahora la nutria se mueve:</strong> usa las flechas del teclado (← ↑ ↓ →) o los botones de abajo para llevarla hasta la opción y pulsa Enter para elegirla.</p>
       </div>
       <div class="tip-box">
         <strong>Sin culpa:</strong> si un hábito se te pasa, lo marcas como “para mañana” y la nutria lo intenta al día siguiente. La constancia es lo que suma, no la perfección.
@@ -100,10 +101,6 @@
                 <text x="436" y="42" font-family="'Baloo 2', sans-serif" font-size="38" font-weight="800" fill="#2F5D33">Z</text>
               </svg>
             </div>
-            <div class="nutria-real">
-              <img src="https://live.staticflickr.com/8831/28292045561_dea7c6111c_b.jpg" alt="La nutria de verdad" loading="lazy">
-              <span>Esta es la nutria de verdad, la que inspiró el juego. La de arriba es su dibujo, dormida con su gorrito verde.</span>
-            </div>
             <p style="font-weight:700;color:var(--sage);margin:16px 0 0">Así va su día</p>
             <div class="day-segments" id="nutria-segmentos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <p class="progress-text" id="nutria-progreso">Estás en el momento 1 de 11 · Despertar · Te faltan 11 momentitos</p>
@@ -143,8 +140,10 @@
     <div class="container footer-inner">
       <p class="foot-name">Dulce Carolina Abarca Martínez</p>
       <p>Nutrióloga clínica · Diplomado en Educación en Diabetes</p>
-      <p><a href="https://www.instagram.com/nutriologacarolinaa">Instagram: @nutriologacarolinaa</a> · <a href="https://wa.me/5219982691057?text=Hola%2C%20quiero%20agendar%20una%20consulta">WhatsApp: 998 269 1057</a></p>
-      <p>Guadalajara, Jalisco</p>
+      <p class="foot-social">
+        <a class="social-link" href="https://www.instagram.com/nutriologacarolinaa"><span class="social-ico social-ico--ig" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg></span>@nutriologacarolinaa</a>
+        <a class="social-link" href="https://wa.me/5219982691057"><span class="social-ico social-ico--wa" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#fff" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>998 269 1057</a>
+      </p>
       <p class="foot-small">© <span data-year>2026</span> · Hecho con cariño para aprender jugando.</p>
     </div>
   </footer>
@@ -168,6 +167,235 @@
     var resumen = document.getElementById("nutria-resumen");
 
     function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+
+    // ---------- La nutria se mueve (flechas del teclado o botones) ----------
+    var OTTER_W = 64, OTTER_H = 64;
+    var OTTER_SPEED = 240; // px por segundo al mantener la flecha apretada
+    var OTTER_STEP = 26;   // px por toque o pulsación
+    var OTTER_SVG = '<svg class="nutria-player-svg" viewBox="0 0 120 112" aria-hidden="true">' +
+      '<ellipse cx="60" cy="80" rx="36" ry="28" fill="#8D6E63"/>' +
+      '<ellipse cx="60" cy="86" rx="22" ry="18" fill="#F5E6C8"/>' +
+      '<ellipse cx="38" cy="104" rx="12" ry="6" fill="#7B5E52"/>' +
+      '<ellipse cx="82" cy="104" rx="12" ry="6" fill="#7B5E52"/>' +
+      '<ellipse cx="26" cy="74" rx="8" ry="14" fill="#8D6E63" transform="rotate(20 26 74)"/>' +
+      '<ellipse cx="94" cy="74" rx="8" ry="14" fill="#8D6E63" transform="rotate(-20 94 74)"/>' +
+      '<circle cx="60" cy="36" r="27" fill="#8D6E63"/>' +
+      '<circle cx="37" cy="16" r="9" fill="#8D6E63"/><circle cx="37" cy="16" r="4.5" fill="#F5E6C8"/>' +
+      '<circle cx="83" cy="16" r="9" fill="#8D6E63"/><circle cx="83" cy="16" r="4.5" fill="#F5E6C8"/>' +
+      '<path d="M34 28 Q36 6 60 6 Q84 6 86 28 Q74 18 60 18 Q46 18 34 28 Z" fill="#2F5D33"/>' +
+      '<circle cx="60" cy="6" r="5" fill="#fff" stroke="#2F5D33" stroke-width="1.5"/>' +
+      '<ellipse cx="60" cy="46" rx="16" ry="11" fill="#F5E6C8"/>' +
+      '<ellipse cx="60" cy="42" rx="4.5" ry="3.5" fill="#5D4037"/>' +
+      '<path d="M55 49 q5 4 10 0" stroke="#5D4037" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+      '<path d="M42 34 q5 4 10 0" stroke="#5D4037" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+      '<path d="M68 34 q5 4 10 0" stroke="#5D4037" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+      '</svg>';
+    var otterPos = { x: 0, y: 0 };
+    var otterFacing = 1; // 1 = mira a la derecha, -1 = mira a la izquierda
+    var held = {}; // flechas apretadas: {left:true, right:true, up:true, down:true}
+    var rafId = null, lastT = 0;
+    var kbActive = false; // el jugador ya tocó la zona o usó el teclado
+    var lastMomentIdx = -1;
+    var activeTarget = null;
+    var targetRects = []; // rectángulos de las opciones, en coordenadas de la zona
+
+    function playEl() { return document.getElementById("nutria-play"); }
+    function otterEl() { return document.getElementById("nutria-player"); }
+
+    function playSize() {
+      var pe = playEl();
+      if (!pe) return null;
+      return { w: pe.clientWidth, h: pe.clientHeight };
+    }
+
+    function applyOtter() {
+      var oe = otterEl();
+      if (!oe) return;
+      oe.style.transform = "translate(" + otterPos.x + "px," + otterPos.y + "px)";
+      var svg = oe.querySelector("svg");
+      if (svg) svg.classList.toggle("facing-left", otterFacing < 0);
+    }
+
+    function clampOtter() {
+      var s = playSize();
+      if (!s) return;
+      otterPos.x = Math.max(0, Math.min(s.w - OTTER_W, otterPos.x));
+      otterPos.y = Math.max(0, Math.min(s.h - OTTER_H, otterPos.y));
+    }
+
+    // La nutria vuelve al centro cuando cambia el momento.
+    function resetOtter() {
+      var s = playSize();
+      if (!s) return;
+      otterPos.x = Math.max(0, (s.w - OTTER_W) / 2);
+      otterPos.y = Math.max(0, (s.h - OTTER_H) / 2);
+      otterFacing = 1;
+      applyOtter();
+    }
+
+    function moveOtter(dx, dy) {
+      var pe = playEl();
+      if (!pe) return;
+      var ox = otterPos.x, oy = otterPos.y;
+      otterPos.x += dx;
+      otterPos.y += dy;
+      if (dx > 0) otterFacing = 1;
+      if (dx < 0) otterFacing = -1;
+      clampOtter();
+      applyOtter();
+      if (otterPos.x !== ox || otterPos.y !== oy) {
+        var oe = otterEl();
+        if (oe) {
+          oe.classList.add("walking");
+          clearTimeout(oe._walkT);
+          oe._walkT = setTimeout(function () { oe.classList.remove("walking"); }, 240);
+        }
+      }
+      updateActiveTarget();
+    }
+
+    function cacheTargetRects() {
+      targetRects = [];
+      var pe = playEl();
+      if (!pe) return;
+      var pr = pe.getBoundingClientRect();
+      pe.querySelectorAll(".nutria-target").forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        targetRects.push({
+          el: el,
+          left: r.left - pr.left - 18,
+          top: r.top - pr.top - 18,
+          right: r.right - pr.left + 18,
+          bottom: r.bottom - pr.top + 18,
+          cx: r.left - pr.left + r.width / 2,
+          cy: r.top - pr.top + r.height / 2
+        });
+      });
+    }
+
+    // La opción donde está parada la nutria se resalta.
+    function updateActiveTarget() {
+      var pe = playEl();
+      if (!pe) { activeTarget = null; return; }
+      var cx = otterPos.x + OTTER_W / 2;
+      var cy = otterPos.y + OTTER_H / 2;
+      var best = null, bestD = Infinity;
+      targetRects.forEach(function (t) {
+        if (cx >= t.left && cx <= t.right && cy >= t.top && cy <= t.bottom) {
+          var d = Math.hypot(cx - t.cx, cy - t.cy);
+          if (d < bestD) { bestD = d; best = t.el; }
+        }
+      });
+      if (best !== activeTarget) {
+        if (activeTarget) activeTarget.classList.remove("active");
+        activeTarget = best;
+        if (activeTarget) {
+          activeTarget.classList.add("active");
+          var di = activeTarget.getAttribute("data-desayuno");
+          var info = document.getElementById("nutria-sel-info");
+          if (di !== null && info) {
+            var d = desayunos[parseInt(di, 10)];
+            info.innerHTML = "<strong>" + esc(d.n) + ":</strong> " + esc(d.d);
+          }
+        }
+      }
+    }
+
+    function confirmActive() {
+      if (activeTarget) { activeTarget.click(); return true; }
+      var pe = playEl();
+      if (pe) {
+        pe.classList.remove("nutria-play--shake");
+        void pe.offsetWidth;
+        pe.classList.add("nutria-play--shake");
+      }
+      return false;
+    }
+
+    function loop(t) {
+      if (!playEl()) { rafId = null; return; }
+      var dt = Math.min(0.05, (t - lastT) / 1000 || 0);
+      lastT = t;
+      var dx = 0, dy = 0;
+      if (held.left) dx -= 1;
+      if (held.right) dx += 1;
+      if (held.up) dy -= 1;
+      if (held.down) dy += 1;
+      if (dx === 0 && dy === 0) { stopLoop(); return; }
+      var len = Math.hypot(dx, dy);
+      dx /= len; dy /= len;
+      moveOtter(dx * OTTER_SPEED * dt, dy * OTTER_SPEED * dt);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function startLoop() {
+      if (rafId !== null) return;
+      lastT = performance.now();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    function stopLoop() {
+      if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+    }
+
+    // Las opciones de cada momento, como las "llega" la nutria.
+    function normalTargets(m) {
+      return [
+        { accion: "manana", label: "Para mañana", cls: "t-secondary", left: "14%", top: "50%" },
+        { accion: "hecho", label: m.a, cls: "t-primary", left: "86%", top: "50%" }
+      ];
+    }
+    function desayunoTargets() {
+      var pos = [
+        { left: "24%", top: "26%" },
+        { left: "76%", top: "26%" },
+        { left: "24%", top: "74%" },
+        { left: "76%", top: "74%" }
+      ];
+      return desayunos.map(function (d, i) {
+        return { desayuno: i, label: d.n, foto: d.foto, cls: "t-food", left: pos[i].left, top: pos[i].top };
+      });
+    }
+    function confirmTargets(kind, label) {
+      return [
+        { accion: "manana", label: "Para mañana", cls: "t-secondary", left: "14%", top: "50%" },
+        { accion: kind, label: label, cls: "t-primary", left: "86%", top: "50%" }
+      ];
+    }
+    function caminarTargets() {
+      var t = [{ accion: "manana", label: "Para mañana", cls: "t-secondary", left: "14%", top: "50%" }];
+      if (pasos >= 100) {
+        t.push({ accion: "hecho", label: "¡Caminé mis 100 pasos!", cls: "t-primary", left: "86%", top: "50%" });
+      } else {
+        t.push({ accion: "pasito", label: "Dar un pasito (+10)", cls: "t-primary", left: "86%", top: "50%" });
+      }
+      return t;
+    }
+
+    function playAreaHTML(targets, tall) {
+      var tHtml = targets.map(function (t) {
+        var attrs = t.desayuno !== undefined
+          ? 'data-desayuno="' + t.desayuno + '"'
+          : 'data-accion="' + t.accion + '"';
+        var inner = t.foto
+          ? '<img src="' + esc(t.foto) + '" alt="" loading="lazy"><span>' + esc(t.label) + '</span>'
+          : esc(t.label);
+        return '<button type="button" class="nutria-target ' + t.cls + '" ' + attrs +
+          ' style="left:' + t.left + ';top:' + t.top + '">' + inner + '</button>';
+      }).join("");
+      return '<div class="nutria-play' + (tall ? ' nutria-play--tall' : '') + '" id="nutria-play" tabindex="0" role="application" aria-label="Zona de juego: mueve a la nutria con las flechas del teclado o con los botones">' +
+        '<div class="nutria-player" id="nutria-player"><div class="nutria-player-inner">' + OTTER_SVG + '</div></div>' + tHtml + '</div>';
+    }
+
+    function dpadHTML() {
+      return '<div class="nutria-dpad" id="nutria-dpad" aria-label="Controles para mover a la nutria">' +
+        '<button type="button" class="dpad-btn" data-dir="up" aria-label="Mover hacia arriba">↑</button>' +
+        '<button type="button" class="dpad-btn" data-dir="left" aria-label="Mover hacia la izquierda">←</button>' +
+        '<button type="button" class="dpad-btn dpad-confirm" data-accion="confirmar" aria-label="Elegir la opción donde está la nutria">✓</button>' +
+        '<button type="button" class="dpad-btn" data-dir="right" aria-label="Mover hacia la derecha">→</button>' +
+        '<button type="button" class="dpad-btn" data-dir="down" aria-label="Mover hacia abajo">↓</button>' +
+        '</div><p class="nutria-dpad-note">Mantén apretada una flecha para caminar · El ✓ elige la opción donde está la nutria</p>';
+    }
 
     // Línea de tiempo (se construye una vez y se actualiza en cada momento).
     var linea = document.getElementById("nutria-linea");
@@ -220,14 +448,9 @@
 
     function reiniciar() {
       idx = 0; hechos = []; manana = []; desayunoElegido = -1; pasos = 0; racha = 0;
+      held = {}; stopLoop();
+      lastMomentIdx = -1; // para que la nutria vuelva al centro
       renderMomento();
-    }
-
-    function botones(hechoTxt) {
-      return '<div class="share-row">' +
-        '<button class="btn btn-primary" data-accion="hecho">' + esc(hechoTxt) + '</button>' +
-        '<button class="btn btn-secondary" data-accion="manana">Para mañana</button>' +
-        '</div>';
     }
 
     function renderMomento() {
@@ -235,33 +458,43 @@
       if (idx >= total) { mostrarResumen(); return; }
       var m = momentos[idx];
       var html = '<p class="moment-time">Momento ' + (idx + 1) + ' de ' + total + ' · ' + HORAS[idx] + '</p>' +
-        '<h3>' + esc(m.t) + '</h3><p>' + esc(m.x) + '</p>';
+        '<h3>' + esc(m.t) + '</h3><p>' + esc(m.x) + '</p>' +
+        '<p class="nutria-play-hint"><strong>Mueve a la nutria</strong> con las flechas del teclado (← ↑ ↓ →) o con los botones de abajo. Llévala hasta la opción y pulsa <strong>Enter</strong> para elegirla (o tócala directo).</p>';
       if (m.t === "Desayunar") {
-        html += '<div class="breakfast-grid">';
-        desayunos.forEach(function (d, i) {
-          html += '<button class="breakfast-card' + (desayunoElegido === i ? ' sel' : '') + '" data-desayuno="' + i + '">' +
-            '<img src="' + esc(d.foto) + '" alt="' + esc(d.n) + '" loading="lazy">' +
-            '<span class="b-name">' + esc(d.n) + '</span>' +
-            '<span class="b-desc">' + esc(d.d) + '</span></button>';
-        });
-        html += '</div><div class="share-row"><button class="btn btn-primary" data-accion="desayuno" ' + (desayunoElegido < 0 ? 'disabled' : '') + '>Desayuné esto</button>' +
-          '<button class="btn btn-secondary" data-accion="manana">Para mañana</button></div>';
+        if (desayunoElegido < 0) {
+          html += playAreaHTML(desayunoTargets(), true);
+          html += '<p class="nutria-sel-info" id="nutria-sel-info">Lleva a la nutria hasta un desayuno para verlo aquí.</p>';
+        } else {
+          var d = desayunos[desayunoElegido];
+          html += '<p class="nutria-sel-info"><strong>Elegiste:</strong> ' + esc(d.n) + ' — ' + esc(d.d) + '</p>';
+          html += playAreaHTML(confirmTargets("desayuno", "Desayuné esto"), false);
+        }
       } else if (m.t === "Caminar 100 pasos") {
         html += '<div class="walk-box"><p class="walk-count"><span id="pasos-num">' + pasos + '</span> / 100 pasos</p>' +
-          '<div class="progress"><i style="width:' + pasos + '%"></i></div>' +
-          '<div class="share-row"><button class="btn btn-primary" data-accion="pasito">Dar un pasito (+10)</button>' +
-          '<button class="btn btn-secondary" data-accion="manana">Para mañana</button></div>' +
-          (pasos >= 100 ? '<div class="share-row"><button class="btn btn-primary" data-accion="hecho">¡Caminé mis 100 pasos!</button></div>' : '') +
-          '</div>';
+          '<div class="progress"><i style="width:' + pasos + '%"></i></div></div>';
+        html += playAreaHTML(caminarTargets(), false);
       } else {
-        html += botones(m.a);
+        html += playAreaHTML(normalTargets(m), false);
       }
+      html += dpadHTML();
       actual.innerHTML = html;
       actual.classList.remove("hidden");
       resumen.classList.add("hidden");
+      // La nutria vuelve al centro solo cuando cambia el momento;
+      // dentro del mismo momento se queda donde estaba.
+      if (idx !== lastMomentIdx) { lastMomentIdx = idx; resetOtter(); }
+      else { clampOtter(); applyOtter(); }
+      cacheTargetRects();
+      updateActiveTarget();
+      var pe = playEl();
+      if (pe) {
+        pe.classList.toggle("nutria-play--kb", kbActive);
+        if (kbActive) pe.focus({ preventScroll: true });
+      }
     }
 
     function mostrarResumen() {
+      held = {}; stopLoop();
       actual.classList.add("hidden");
       var listHechos = hechos.map(function (i) { return "<li>✓ " + esc(momentos[i].t) + "</li>"; }).join("");
       var listManana = manana.map(function (i) { return "<li>→ " + esc(momentos[i].t) + " (para mañana)</li>"; }).join("");
@@ -281,6 +514,8 @@
     }
 
     actual.addEventListener("click", function (e) {
+      // Tocar la zona de juego activa el control por teclado.
+      if (e.target.closest("#nutria-play")) { kbActive = true; var pe = playEl(); if (pe) pe.classList.add("nutria-play--kb"); }
       var card = e.target.closest("[data-desayuno]");
       if (card) {
         desayunoElegido = parseInt(card.getAttribute("data-desayuno"), 10);
@@ -290,6 +525,7 @@
       var btn = e.target.closest("[data-accion]");
       if (!btn || btn.disabled) return;
       var acc = btn.getAttribute("data-accion");
+      if (acc === "confirmar") { confirmActive(); return; }
       if (acc === "pasito") {
         pasos = Math.min(100, pasos + 10);
         renderMomento();
@@ -304,6 +540,91 @@
       }
       if (acc === "hecho") { hechos.push(idx); racha++; idx++; renderMomento(); return; }
       if (acc === "manana") { manana.push(idx); racha = 0; idx++; renderMomento(); return; }
+    });
+
+    // ---------- Flechas del teclado ----------
+    var KEYMAP = { ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" };
+    var DIR_STEP = { left: [-OTTER_STEP, 0], right: [OTTER_STEP, 0], up: [0, -OTTER_STEP], down: [0, OTTER_STEP] };
+
+    document.addEventListener("keydown", function (e) {
+      var dir = KEYMAP[e.key];
+      var pe = playEl();
+      if (!pe || idx >= total) return;
+      if (dir) {
+        // Solo se capturan las flechas cuando la zona de juego está
+        // en pantalla (así no se rompe el scroll del resto de la página).
+        var r = pe.getBoundingClientRect();
+        var inView = r.bottom > 0 && r.top < window.innerHeight;
+        if (!inView && document.activeElement !== pe) return;
+        e.preventDefault();
+        kbActive = true;
+        pe.classList.add("nutria-play--kb");
+        if (!held[dir]) {
+          held[dir] = true;
+          var d = DIR_STEP[dir];
+          moveOtter(d[0], d[1]);
+          startLoop();
+        }
+        return;
+      }
+      if ((e.key === "Enter" || e.key === " ") && activeTarget) {
+        // Si el foco está en un botón, su activación nativa ya lo hace.
+        var tag = (e.target && e.target.tagName) || "";
+        if (tag === "BUTTON" || tag === "A" || tag === "INPUT") return;
+        e.preventDefault();
+        kbActive = true;
+        confirmActive();
+      }
+    });
+
+    document.addEventListener("keyup", function (e) {
+      var dir = KEYMAP[e.key];
+      if (!dir) return;
+      delete held[dir];
+      if (!held.left && !held.right && !held.up && !held.down) stopLoop();
+    });
+
+    // Si la ventana pierde el foco, la nutria se detiene.
+    window.addEventListener("blur", function () {
+      held = {};
+      stopLoop();
+    });
+
+    // ---------- Control de flechas en pantalla (celular) ----------
+    actual.addEventListener("pointerdown", function (e) {
+      var dirBtn = e.target.closest("[data-dir]");
+      if (!dirBtn) return;
+      e.preventDefault();
+      kbActive = true;
+      var pe = playEl();
+      if (pe) pe.classList.add("nutria-play--kb");
+      var dir = dirBtn.getAttribute("data-dir");
+      held[dir] = true;
+      var d = DIR_STEP[dir];
+      moveOtter(d[0], d[1]);
+      startLoop();
+      if (pe) pe.focus({ preventScroll: true });
+    });
+
+    function endDir(e) {
+      var dirBtn = e.target.closest("[data-dir]");
+      if (!dirBtn) return;
+      delete held[dirBtn.getAttribute("data-dir")];
+      if (!held.left && !held.right && !held.up && !held.down) stopLoop();
+    }
+    actual.addEventListener("pointerup", endDir);
+    actual.addEventListener("pointercancel", endDir);
+    actual.addEventListener("pointerout", function (e) {
+      if (e.buttons > 0) endDir(e);
+    });
+
+    // Si cambia el tamaño de la pantalla, la nutria se queda dentro
+    // de la zona y las opciones se vuelven a medir.
+    window.addEventListener("resize", function () {
+      clampOtter();
+      applyOtter();
+      cacheTargetRects();
+      updateActiveTarget();
     });
 
     resumen.addEventListener("click", function (e) {

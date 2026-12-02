@@ -89,10 +89,14 @@
 
   function walkTo(card, href, invite) {
     var sr = section.getBoundingClientRect();
-    var cr = card.getBoundingClientRect();
+    /* La nutria baja hasta el botón "Jugar" de la tarjeta, que está
+       bien adentro de ella: así el descenso se ve claro en todas
+       las tarjetas, también en las de la fila de arriba. */
+    var btn = card.querySelector("a.btn") || card.querySelector("a");
+    var br = btn ? btn.getBoundingClientRect() : card.getBoundingClientRect();
     var size = otterSize();
-    var x = (cr.right - sr.left) - size * 0.5;
-    var y = (cr.top - sr.top) - size * 0.5;
+    var x = (br.left - sr.left) + br.width / 2 - size / 2;
+    var y = (br.top - sr.top) - size * 0.55;
     bubble.textContent = invite;
     guide.classList.add("show-bubble");
     guide.classList.add("walking");
@@ -101,7 +105,7 @@
     if (timer) clearTimeout(timer);
     timer = setTimeout(function () {
       window.location.href = href;
-    }, reduced ? 0 : 1050);
+    }, reduced ? 0 : 1100);
   }
 
   // Inicio: la nutria en su lugar, y se recoloca si cambia el tamaño
