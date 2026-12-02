@@ -914,3 +914,123 @@ const PLATO_ALIMENTOS = [
   "foto_titulo": "Satsuma Mandarin Orange 1105091912"
  }
 ];
+
+// Platillos que se pueden armar con los alimentos del juego.
+// "base": ingredientes que TODOS deben estar (cada entrada puede ser un
+// nombre exacto o una lista de alternativas, de la que basta una).
+// "extra": ingredientes que suman puntos si también están.
+// Al evaluar, gana el platillo con mayor puntaje; en empate, el primero.
+const PLATILLOS = [
+ {
+  "nombre": "Ceviche",
+  "frase": "¡Tu platillo es un ceviche!",
+  "nota": "Pescado con pepino, jitomate, cebolla, aguacate y tostadas. ¡Qué fresco!",
+  "foto": "https://cookiguide.com/wp-content/uploads/2026/08/serving-ceviche-on-crisp-tostadas.webp",
+  "base": [["Pescado blanco", "Atún en agua", "Atún fresco", "Camarón cocido", "Salmón"], "Pepino", "Jitomate", "Cebolla"],
+  "extra": ["Aguacate", "Tostadas horneadas"]
+ },
+ {
+  "nombre": "Tacos",
+  "frase": "¡Tu platillo son unos tacos!",
+  "nota": "Tortilla, proteína, cebolla y verduras frescas.",
+  "foto": "https://tastingtable.com/img/gallery/15-types-of-tacos-explained/tacos-de-pollo-1670427057.jpg",
+  "base": ["Tortilla de maíz", ["Pechuga de pollo", "Bistec de res", "Pescado blanco", "Pierna de pollo", "Muslo de pollo"], "Cebolla"],
+  "extra": ["Jitomate", "Aguacate", "Lechuga", "Pimiento morrón"]
+ },
+ {
+  "nombre": "Ensalada con pollo",
+  "frase": "¡Tu platillo es una ensalada con pollo!",
+  "nota": "Lechuga, jitomate, pepino y pollo. Frescura total.",
+  "foto": "https://i.blogs.es/9f5353/ensalada-pollo1/1366_2000.jpg",
+  "base": ["Lechuga", "Jitomate", "Pepino", ["Pechuga de pollo", "Huevo entero"]],
+  "extra": ["Zanahoria", "Aguacate", "Aceite de oliva", "Pimiento morrón", "Cebolla"]
+ },
+ {
+  "nombre": "Pollo con arroz y verduras",
+  "frase": "¡Tu platillo es pollo con arroz y verduras!",
+  "nota": "Pollo, arroz y verduras: un clásico completo.",
+  "foto": "https://quehagodecomer.com/wp-content/uploads/sites/22/2025/11/QueHagoDeComer_Arroz_Pollo_Verduras.jpg",
+  "base": ["Pechuga de pollo", "Arroz cocido", ["Brócoli cocido", "Zanahoria", "Calabacita cocida", "Ejotes cocidos", "Coliflor cocida"]],
+  "extra": ["Champiñones", "Pimiento morrón", "Aceite de oliva", "Elote cocido"]
+ },
+ {
+  "nombre": "Pescado con arroz",
+  "frase": "¡Tu platillo es pescado con arroz!",
+  "nota": "Pescado, arroz y ensalada fresca.",
+  "foto": "https://www.arise-app.com/images/dishes/es/pescado-con-arroz-y-ensalada-oairi8.webp",
+  "base": [["Pescado blanco", "Salmón"], "Arroz cocido", ["Lechuga", "Jitomate", "Pepino"]],
+  "extra": ["Aguacate", "Aceite de oliva", "Brócoli cocido", "Cebolla"]
+ },
+ {
+  "nombre": "Huevos con nopales",
+  "frase": "¡Tu platillo son huevos con nopales!",
+  "nota": "Huevo, nopal asado y jitomate. ¡Qué desayuno!",
+  "foto": "https://www.arise-app.com/images/dishes/es/huevos-a-la-mexicana-con-nopal-asado-1lp2le.webp",
+  "base": ["Huevo entero", "Nopal cocido", "Jitomate"],
+  "extra": ["Cebolla", "Pimiento morrón", "Tortilla de maíz", "Aguacate"]
+ },
+ {
+  "nombre": "Frijoles con arroz",
+  "frase": "¡Tu platillo son frijoles con arroz!",
+  "nota": "Frijoles y arroz: proteína vegetal completa.",
+  "foto": "https://teresasrecipes.com/images/88307bda-83ad-4a37-b5b0-6b61fbf0e223.jpg",
+  "base": ["Frijoles", "Arroz cocido"],
+  "extra": ["Jitomate", "Cebolla", "Aguacate", "Tortilla de maíz"]
+ },
+ {
+  "nombre": "Sopa de lentejas",
+  "frase": "¡Tu platillo es una sopa de lentejas!",
+  "nota": "Lentejas con jitomate, cebolla y verduras.",
+  "foto": "https://recetas.encolombia.com/wp-content/uploads/2026/02/sopa-de-lentejas-casera.jpg",
+  "base": ["Lentejas", "Jitomate", "Cebolla"],
+  "extra": ["Zanahoria", "Espinaca cocida", "Papa cocida", "Acelga cocida"]
+ },
+ {
+  "nombre": "Sándwich integral",
+  "frase": "¡Tu platillo es un sándwich integral!",
+  "nota": "Pan integral, pavo, lechuga, jitomate y aguacate.",
+  "foto": "https://media.transformbypaula.com/wp-content/uploads/2024/05/pan-integral-con-pechuga-de-pavo-tomate-lechuga-y-aguacate--600x600.jpg",
+  "base": ["Pan de caja integral", ["Pechuga de pavo", "Jamón de pavo", "Queso panela"], "Lechuga"],
+  "extra": ["Jitomate", "Aguacate", "Pepino"]
+ },
+ {
+  "nombre": "Pasta con verduras",
+  "frase": "¡Tu platillo es pasta con verduras!",
+  "nota": "Espagueti con champiñones y verduras.",
+  "foto": "https://d36fw6y2wq3bat.cloudfront.net/recipes/espaguetis-con-champinones-y-esparragos/900/espaguetis-con-champinones-y-esparragos.jpg",
+  "base": ["Espagueti cocido", ["Champiñones", "Brócoli cocido", "Pimiento morrón", "Calabacita cocida", "Espárragos"]],
+  "extra": ["Aceite de oliva", "Jitomate", "Espinaca cocida"]
+ },
+ {
+  "nombre": "Tostadas de atún",
+  "frase": "¡Tu platillo son tostadas de atún!",
+  "nota": "Tostadas con atún, guacamole, jitomate y cebolla.",
+  "foto": "https://www.arise-app.com/images/dishes/es/tostadas-de-atun-y-guacamol-it3gso.webp",
+  "base": ["Tostadas horneadas", "Atún en agua", "Jitomate", "Cebolla"],
+  "extra": ["Aguacate", "Pepino", "Lechuga"]
+ },
+ {
+  "nombre": "Ensalada de nopales",
+  "frase": "¡Tu platillo es una ensalada de nopales!",
+  "nota": "Nopal, jitomate y cebolla, bien fresca.",
+  "foto": "https://thaicaliente.com/wp-content/uploads/2021/03/Nopales-3.webp",
+  "base": ["Nopal cocido", "Jitomate", "Cebolla"],
+  "extra": ["Aguacate", "Queso panela", "Pepino"]
+ },
+ {
+  "nombre": "Pollo con verduras",
+  "frase": "¡Tu platillo es pollo con verduras!",
+  "nota": "Pollo a la plancha con verduras.",
+  "foto": "https://www.consum.es/sites/default/files/styles/ancho_contenido_1140_/public/images/hoycomemos/20225verduras-salt.jpg?itok=G-scK_kP",
+  "base": ["Pechuga de pollo", ["Brócoli cocido", "Zanahoria", "Calabacita cocida", "Ejotes cocidos", "Coliflor cocida", "Espárragos"]],
+  "extra": ["Champiñones", "Pimiento morrón", "Aceite de oliva", "Papa cocida"]
+ },
+ {
+  "nombre": "Avena con fruta",
+  "frase": "¡Tu platillo es avena con fruta!",
+  "nota": "Avena con fruta fresca y semillas.",
+  "foto": "https://www.arise-app.com/images/dishes/es/avena-con-platano-y-fresas-eh2ab.webp",
+  "base": ["Avena cocida", ["Plátano", "Fresas", "Manzana", "Mango", "Piña", "Guayaba"]],
+  "extra": ["Nueces", "Almendras", "Chía", "Kiwi"]
+ }
+];

@@ -10,6 +10,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/juegos.css">
+  <style>
+    /* Platillo reconocido: una sola foto del platillo completo (no las fotos separadas). */
+    .dish-plate.dish-single-mode { border-radius: 18px; aspect-ratio: auto; width: min(520px, 94vw); overflow: hidden; }
+    .dish-single img { width: 100%; height: min(340px, 72vw); object-fit: cover; display: block; margin: 0; }
+    .dish-single-name { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 1.45rem; color: #B83684; margin: 12px 14px 2px; text-align: center; }
+    .dish-single-note { color: #5C6B5E; font-size: 0.95rem; margin: 0 14px 14px; text-align: center; }
+    @media print { .dish-single img { height: 300px; } }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -218,6 +226,7 @@
       mexicano: { nota: "Lo rico y económico de siempre: tortilla, frijoles, huevo, nopal y fruta de temporada.", ocultar: ["Salmón", "Atún en agua", "Atún fresco", "Camarón cocido", "Quinua cocida", "Espagueti cocido", "Pan de caja integral", "Bolillo", "Amaranto", "Palomitas naturales", "Tostadas horneadas", "Almendras", "Nueces", "Chía", "Crema de cacahuate", "Pistaches", "Jamón de pavo", "Pechuga de pavo", "Bistec de res", "Queso cottage"] }
     };
     var modoActual = "libre";
+    var platilloActual = null; // platillo reconocido en el resultado (o null si no hay match).
     var ORDEN_PLATO = ["verdura", "proteina", "carbohidrato", "grasa", "fruta"];
     var sel = new Set();
     var porc = {}; // porciones por alimento (índice -> 1..4). 1 porción = 1 equivalente.
@@ -452,6 +461,31 @@
     pintarSonidoPlato();
     $("btn-sonido-plato").addEventListener("click", function () { Sonido.toggle(); pintarSonidoPlato(); });
 
+    // Reconoce el platillo que armó la jugadora a partir de los ingredientes.
+    // Cada platillo pide sus ingredientes "base" (todos deben estar; una
+    // entrada puede ser una lista de alternativas, de la que basta una) y
+    // suma puntos por los "extra" que también estén. Gana el de mayor
+    // puntaje; en empate, el primero de la lista.
+    function detectarPlatillo(nombres) {
+      var set = {};
+      nombres.forEach(function (n) { set[n] = true; });
+      function cumple(req) {
+        if (Array.isArray(req)) { return req.some(function (n) { return set[n]; }); }
+        return !!set[req];
+      }
+      var mejor = null, mejorPuntaje = 0;
+      (typeof PLATILLOS !== "undefined" ? PLATILLOS : []).forEach(function (p) {
+        var baseOk = true, baseN = 0;
+        p.base.forEach(function (req) { if (cumple(req)) { baseN++; } else { baseOk = false; } });
+        if (!baseOk) return;
+        var extraN = 0;
+        (p.extra || []).forEach(function (n) { if (set[n]) extraN++; });
+        var puntaje = baseN + extraN * 0.5;
+        if (puntaje > mejorPuntaje) { mejorPuntaje = puntaje; mejor = p; }
+      });
+      return mejor;
+    }
+
     function mostrarPlato() {
       var lista = seleccionados();
       var nombre = ($("nombre-plato").value || "").trim() || "Mi plato";
@@ -467,12 +501,26 @@
         return '<span class="dish-item"><img src="' + esc(f.foto) + '" alt="' + esc(f.n) + '">' + (n > 1 ? '<span class="dish-x">×' + n + '</span>' : '') + '</span>';
       }
       var circulo = $("plato-circulo");
-      circulo.innerHTML =
-        '<div class="dish-zone dish-zone--verdura">' + (porGrupoSel.verdura || []).map(itemHtml).join("") + '</div>' +
-        '<div class="dish-zone dish-zone--proteina">' + (porGrupoSel.proteina || []).map(itemHtml).join("") + '</div>' +
-        '<div class="dish-zone dish-zone--carbohidrato">' + (porGrupoSel.carbohidrato || []).map(itemHtml).join("") + '</div>' +
-        '<div class="dish-zone dish-zone--grasa">' + (porGrupoSel.grasa || []).map(itemHtml).join("") + '</div>';
-      circulo.querySelectorAll("img").forEach(function (im) { im.onerror = function () { im.style.display = "none"; }; });
+      function pintarZonas() {
+        circulo.innerHTML =
+          '<div class="dish-zone dish-zone--verdura">' + (porGrupoSel.verdura || []).map(itemHtml).join("") + '</div>' +
+          '<div class="dish-zone dish-zone--proteina">' + (porGrupoSel.proteina || []).map(itemHtml).join("") + '</div>' +
+          '<div class="dish-zone dish-zone--carbohidrato">' + (porGrupoSel.carbohidrato || []).map(itemHtml).join("") + '</div>' +
+          '<div class="dish-zone dish-zone--grasa">' + (porGrupoSel.grasa || []).map(itemHtml).join("") + '</div>';
+        circulo.querySelectorAll("img").forEach(function (im) { im.onerror = function () { im.style.display = "none"; }; });
+      }
+      // Si los ingredientes forman un platillo conocido, se muestra UNA SOLA
+      // foto de ese platillo completo; si no, el platillo compuesto de siempre.
+      platilloActual = detectarPlatillo(ordenados.map(function (f) { return f.n; }));
+      if (platilloActual) {
+        circulo.classList.add("dish-single-mode");
+        circulo.innerHTML = '<div class="dish-single"><img src="' + esc(platilloActual.foto) + '" alt="' + esc(platilloActual.nombre) + '"><p class="dish-single-name">' + esc(platilloActual.frase) + '</p><p class="dish-single-note">' + esc(platilloActual.nota) + '</p></div>';
+        var imgPlato = circulo.querySelector("img");
+        if (imgPlato) { imgPlato.onerror = function () { circulo.classList.remove("dish-single-mode"); pintarZonas(); }; }
+      } else {
+        circulo.classList.remove("dish-single-mode");
+        pintarZonas();
+      }
       // Postre (la fruta), aparte, como se sirve al final de la comida.
       var postre = $("plato-postre");
       if (postre) {
@@ -519,7 +567,8 @@
       if (tot.hcEq >= 6) tip = "Tu plato trae bastantes carbohidratos. No es malo: son energía. Si los cuentas por tu glucosa, fíjate en la porción de cada uno.";
       else if (porGrupoSel.fruta) tip = "La fruta de postre es una gran idea: dulzor natural con fibra. Mejor entera que en jugo.";
       $("plato-tip").textContent = tip;
-      var textoWa = "Mi plato: " + nombre + " — " + ordenados.map(function (f) { var n = porcionesDe(PLATO_ALIMENTOS.indexOf(f)); return f.n + " ×" + n + " (" + (f.prot * n) + " g proteína)"; }).join(", ") +
+      var fraseWa = platilloActual ? platilloActual.frase.replace("Tu platillo es", "Mi platillo es").replace("Tu platillo son", "Mi platillo son") + " " : "";
+      var textoWa = fraseWa + "Mi plato: " + nombre + " — " + ordenados.map(function (f) { var n = porcionesDe(PLATO_ALIMENTOS.indexOf(f)); return f.n + " ×" + n + " (" + (f.prot * n) + " g proteína)"; }).join(", ") +
         ". " + tot.kcal + " kcal, " + tot.prot + " g de proteína, " + tot.hc + " g de carbohidratos (" + tot.hcEq + " equivalentes). Lo armé jugando en Juegos de salud y nutrición.";
       $("btn-wa").href = "https://wa.me/?text=" + encodeURIComponent(textoWa);
       $("plato-descarga").textContent = "";
@@ -570,7 +619,10 @@
       var porGrupoSel = {};
       lista.forEach(function (f) { (porGrupoSel[f.g] = porGrupoSel[f.g] || []).push(f); });
       var cargas = lista.map(function (f) { return cargarImg(f.foto); });
-      Promise.all(cargas).then(function (imgs) {
+      var cargaPlato = platilloActual ? cargarImg(platilloActual.foto) : Promise.resolve(null);
+      Promise.all(cargas.concat([cargaPlato])).then(function (todos) {
+        var imgs = todos.slice(0, lista.length);
+        var imgPlato = todos[lista.length];
         var porImg = {};
         lista.forEach(function (f, k) { porImg[f.n] = imgs[k]; });
         var cv = document.createElement("canvas");
@@ -622,11 +674,22 @@
             dibujarX(x, y, tam, porcionesDe(PLATO_ALIMENTOS.indexOf(f)));
           });
         }
-        // Verduras arriba, proteína abajo a la izquierda, carbohidratos abajo a la derecha, grasa al centro.
-        zona("verdura", cx - 200, cy - 235, 400, 165, 150);
-        zona("proteina", cx - 205, cy + 30, 190, 175, 140);
-        zona("carbohidrato", cx + 15, cy + 30, 190, 175, 140);
-        zona("grasa", cx - 55, cy - 62, 110, 110, 100);
+        if (platilloActual && imgPlato) {
+          // Una sola foto del platillo completo, dentro del círculo del plato.
+          c.save();
+          c.beginPath(); c.arc(cx, cy, R - 4, 0, Math.PI * 2); c.clip();
+          var sP = Math.max(imgPlato.width / (2 * (R - 4)), imgPlato.height / (2 * (R - 4)));
+          c.drawImage(imgPlato, (imgPlato.width - 2 * (R - 4) * sP) / 2, (imgPlato.height - 2 * (R - 4) * sP) / 2, 2 * (R - 4) * sP, 2 * (R - 4) * sP, cx - (R - 4), cy - (R - 4), 2 * (R - 4), 2 * (R - 4));
+          c.restore();
+          c.fillStyle = "#B83684"; c.font = "700 34px Poppins, sans-serif"; c.textAlign = "center";
+          c.fillText(platilloActual.frase, 540, 745);
+        } else {
+          // Verduras arriba, proteína abajo a la izquierda, carbohidratos abajo a la derecha, grasa al centro.
+          zona("verdura", cx - 200, cy - 235, 400, 165, 150);
+          zona("proteina", cx - 205, cy + 30, 190, 175, 140);
+          zona("carbohidrato", cx + 15, cy + 30, 190, 175, 140);
+          zona("grasa", cx - 55, cy - 62, 110, 110, 100);
+        }
         // Postre (la fruta), aparte, como se sirve al final.
         var frutas = porGrupoSel.fruta || [];
         if (frutas.length) {
