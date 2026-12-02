@@ -35,6 +35,148 @@
       margin: 0;
       color: var(--muted);
     }
+    /* Secciones de consulta */
+    .consulta-sec {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin: 22px 0;
+    }
+    .consulta-sec h2 {
+      margin: 0 0 14px;
+      font-size: 1.3rem;
+      line-height: 1.25;
+    }
+    .consulta-sec h2 .consulta-title-band {
+      display: inline-block;
+      background: var(--pink);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+    .consulta-sec ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .consulta-sec li {
+      margin: 7px 0;
+      line-height: 1.5;
+    }
+    .consulta-sec li::marker {
+      color: var(--pink);
+    }
+    .consulta-sec p {
+      line-height: 1.55;
+    }
+    .consulta-mas {
+      text-align: center;
+      font-weight: 700;
+      color: var(--sage);
+      margin: 12px 0 0;
+    }
+    .pasos-agendar {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      counter-reset: paso;
+    }
+    .pasos-agendar > li {
+      counter-increment: paso;
+      margin: 16px 0;
+      padding-left: 54px;
+      position: relative;
+    }
+    .pasos-agendar > li::before {
+      content: counter(paso);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--sage-light);
+      border: 2px solid var(--sage);
+      color: var(--sage);
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pasos-agendar h3 {
+      color: var(--pink);
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+    .pasos-agendar p {
+      margin: 4px 0;
+    }
+    .pago-datos {
+      background: var(--sage-pale);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+    }
+    .precios-sub {
+      color: var(--sage);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin: 18px 0 6px;
+      font-size: 1rem;
+    }
+    .precios-sub:first-of-type {
+      margin-top: 0;
+    }
+    .precios-tabla {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.98rem;
+    }
+    .precios-tabla td {
+      padding: 8px 4px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    .precios-tabla tr:last-child td {
+      border-bottom: none;
+    }
+    .precios-tabla .precio {
+      text-align: right;
+      font-weight: 700;
+      white-space: nowrap;
+      padding-left: 12px;
+    }
+    .precios-tabla .paquete {
+      font-weight: 700;
+    }
+    .precios-nota {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-top: 14px;
+    }
+    .cedula-linea {
+      text-align: center;
+      color: var(--sage);
+      font-weight: 600;
+      margin: 14px 0 0;
+    }
+    .lema-final {
+      text-align: center;
+      background: var(--pink);
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      margin: 26px 0 16px;
+      line-height: 1.4;
+    }
+    .agenda-final {
+      text-align: center;
+      margin: 8px 0 4px;
+    }
   </style>
 </head>
 <body>
@@ -106,6 +248,89 @@
             <li class="area-embarazo"><span class="area-ico" aria-hidden="true">🤰</span><span><strong>Embarazo</strong></span></li>
           </ul>
         </div>
+
+        <section class="consulta-sec" id="que-incluye">
+          <h2><span class="consulta-title-band">Qué incluye mi consulta</span></h2>
+          <ul>
+            <li>Marcas recomendadas</li>
+            <li>Plan nutricional personalizado</li>
+            <li>Lista de intercambio de equivalentes</li>
+            <li>Recomendación de suplementación</li>
+            <li>Recomendación de rutinas de ejercicio</li>
+            <li>Educación nutricional</li>
+            <li>Grupo de motivación para ejercicio</li>
+          </ul>
+          <p class="consulta-mas">y muchos más</p>
+        </section>
+
+        <section class="consulta-sec" id="consultas-en-linea">
+          <h2><span class="consulta-title-band">¿Cómo son mis consultas en línea?</span></h2>
+          <ul>
+            <li>Videollamada por WhatsApp o Zoom para educación nutricional</li>
+            <li>Duración de consulta 50 a 60 minutos</li>
+            <li>Platicamos de tu historia, tus estudios y tus hábitos</li>
+            <li>Armo un plan personalizado</li>
+            <li>Te envío guía de medida</li>
+          </ul>
+        </section>
+
+        <section class="consulta-sec" id="como-agendar">
+          <h2><span class="consulta-title-band">Cómo agendar</span></h2>
+          <ol class="pasos-agendar">
+            <li>
+              <h3>Elige tu paquete</h3>
+              <p>Seguimiento de 2 a 4 semanas <strong>$500</strong></p>
+              <p>2 Consultas <strong>$750</strong></p>
+            </li>
+            <li>
+              <h3>Realiza el pago correspondiente</h3>
+              <div class="pago-datos">
+                <p>Beneficiario: <strong>Dulce Carolina Abarca Martinez</strong></p>
+                <p>CLABE: <strong>722969020130752669</strong></p>
+                <p>Institución: <strong>Mercado Pago W</strong></p>
+              </div>
+            </li>
+            <li>
+              <h3>Envía tu comprobante</h3>
+              <p>Para confirmar tu asistencia.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="consulta-sec" id="que-necesitas">
+          <h2><span class="consulta-title-band">Qué necesitas</span></h2>
+          <ul>
+            <li>Tu celular o computadora con internet</li>
+            <li>Un lugar tranquilo</li>
+            <li>Tus estudios recientes, si los tienes</li>
+            <li>Estatura y peso más reciente (opcional)</li>
+            <li>Cinta para mediciones (opcional)</li>
+          </ul>
+        </section>
+
+        <section class="consulta-sec" id="precios">
+          <h2><span class="consulta-title-band">Precios</span></h2>
+          <p class="precios-sub">CONSULTA PRESENCIAL</p>
+          <table class="precios-tabla">
+            <tr><td>Consulta de primera vez</td><td class="precio">$550</td></tr>
+            <tr><td>Consulta de seguimiento</td><td class="precio">$500</td></tr>
+            <tr><td class="paquete">Paquete de 2 consultas quincenales</td><td class="precio">$800</td></tr>
+          </table>
+          <p class="precios-sub">CONSULTA ONLINE</p>
+          <table class="precios-tabla">
+            <tr><td>Consulta de primera vez</td><td class="precio">$500</td></tr>
+            <tr><td>Consulta de seguimiento</td><td class="precio">$450</td></tr>
+            <tr><td class="paquete">Paquete de 2 consultas quincenales</td><td class="precio">$700</td></tr>
+          </table>
+          <p class="precios-nota">La duración de cada consulta es de 50 a 60 minutos para brindar una atención de calidad y respetar el horario de todos los pacientes.</p>
+          <p class="cedula-linea">Céd. Prof. 1342535</p>
+        </section>
+
+        <p class="lema-final">APRENDE A COMER. MEJORA TU SALUD. TRANSFORMA TU VIDA</p>
+        <p class="agenda-final">
+          <a class="btn btn-whatsapp" href="https://wa.me/5219982691057?text=Hola%2C%20quiero%20agendar%20una%20consulta">Agenda tu consulta por WhatsApp</a>
+        </p>
+
         <p><a href="index.html">← Volver al inicio</a></p>
       </section>
     </div>
