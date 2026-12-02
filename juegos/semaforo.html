@@ -7,7 +7,7 @@
   <meta name="description" content="El semáforo de los alimentos: acomoda cada alimento en verde (seguido), amarillo (a veces) o rojo (de vez en cuando), con su foto real y un tip amable.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Caveat:wght@600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/juegos.css">
   <style>
@@ -56,6 +56,52 @@
       .sema-hud .snd-txt { display: none; }
       .sema-hud .mini-light i { width: 13px; height: 13px; }
     }
+
+    /* Lema del juego original, en letra cursiva. */
+    .sema-motto {
+      font-family: "Caveat", "Segoe Script", "Brush Script MT", cursive;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--pink);
+      margin: 12px auto 0;
+      line-height: 1.15;
+    }
+    /* Leyenda: qué significa cada color. */
+    .sema-leyenda {
+      background: #fff;
+      border: 1px solid var(--border, #f0e6da);
+      border-radius: 16px;
+      padding: 16px 18px 14px;
+      margin: 18px 0 0;
+      text-align: left;
+    }
+    .sema-leyenda h2 {
+      font-size: 1.05rem;
+      text-align: center;
+      margin: 0 0 10px;
+    }
+    .sema-leyenda ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .sema-leyenda li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.95rem; line-height: 1.45; }
+    .sema-leyenda .dot {
+      flex: 0 0 auto;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      margin-top: 2px;
+      box-shadow: inset 0 0 0 2px rgba(255,255,255,.65);
+    }
+    .sema-leyenda .dot--verde { background: #4CAF50; }
+    .sema-leyenda .dot--amarillo { background: #FFC107; }
+    .sema-leyenda .dot--rojo { background: #E53935; }
+    .sema-leyenda .leyenda-cierre {
+      text-align: center;
+      font-weight: 700;
+      color: var(--pink);
+      margin: 12px 0 0;
+      font-size: 0.95rem;
+    }
+    @media (max-width: 719px) {
+      .sema-motto { font-size: 1.45rem; }
+    }
   </style>
 </head>
 <body>
@@ -88,6 +134,7 @@
       <div class="page-head" style="text-align:center">
         <h1>El semáforo de los alimentos</h1>
         <p style="margin:0 auto;max-width:560px">Un alimento a la vez, una decisión a la vez. Van apareciendo alimentos con su foto real. Tú decides cada cuándo van mejor en tu semana: seguido, a veces o de vez en cuando. Sin culpa, sin prohibidos — solo frecuencia.</p>
+        <p class="sema-motto">sin prohibido, sin culpas, sin prohibiciones</p>
       </div>
       <div class="traffic-light" aria-hidden="true">
         <span class="light on-red"></span><span class="light on-yellow"></span><span class="light on-green"></span>
@@ -109,6 +156,15 @@
           <p class="ce-name">🔴 Rojo</p>
           <p class="ce-desc">De vez en cuando · antojo</p>
         </div>
+      </div>
+      <div class="sema-leyenda">
+        <h2>¿Qué significa cada color?</h2>
+        <ul>
+          <li><span class="dot dot--verde" aria-hidden="true"></span><span><strong>Verde — para disfrutar todos los días, con confianza.</strong><br>Son los alimentos de todos los días: van seguido, casi diario, sin pensarlo dos veces.</span></li>
+          <li><span class="dot dot--amarillo" aria-hidden="true"></span><span><strong>Amarillo — con medida, de vez en cuando.</strong><br>Van a veces, cuidando la porción. No son malos, solo van menos seguido que los verdes.</span></li>
+          <li><span class="dot dot--rojo" aria-hidden="true"></span><span><strong>Rojo — solo de vez en cuando, para momentos especiales.</strong><br>Son los antojos: se disfrutan de vez en cuando, con calma y sin culpa.</span></li>
+        </ul>
+        <p class="leyenda-cierre">Ningún color significa prohibido: el semáforo solo ordena la frecuencia.</p>
       </div>
       <div class="tip-box">
         <strong>Sin regaños:</strong> ningún alimento está prohibido. El semáforo solo te ayuda a ver con qué frecuencia conviene cada uno, y cada respuesta viene con su tip amable.
