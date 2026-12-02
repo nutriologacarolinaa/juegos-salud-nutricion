@@ -231,32 +231,86 @@
     var sel = new Set();
     var porc = {}; // porciones por alimento (índice -> 1..4). 1 porción = 1 equivalente.
     var retoActivo = false, retoMeta = 0;
+    // Qué grupos estaban completos en la revisión anterior (para que el
+    // sonido de grupo completado suene solo al pasar de incompleto a
+    // completo, no cada vez que se agrega algo a un grupo ya completo).
+    var gruposCompletosAntes = {};
+    // true durante "Plato sorpresa": completa varios grupos de un jalón y
+    // no debe sonar el arpegio por cada uno (ya suena el pop de agregar).
+    var suprimirSonidoGrupo = false;
 
-    // Sonidos suaves (Web Audio API, sin archivos). Se crean solo cuando la jugadora toca algo.
+    // Sonidos (Web Audio API, sin archivos). Por qué no sonaba antes: el
+    // sonido era una onda senoidal de volumen 0.12 durante 0.12 s, casi
+    // inaudible en el altavoz del celular, y el AudioContext solo se creaba
+    // dentro de nota(), sin desbloqueo previo. En iOS/Safari el contexto
+    // debe crearse y reanudarse dentro de un gesto del usuario, así que
+    // ahora se desbloquea con el primer toque en cualquier parte de la
+    // página y cada nota se programa un poco en el futuro. Onda triangular
+    // (con más armónicos, se escucha mejor en bocinas pequeñas) y volumen
+    // 0.35-0.4, con notas más largas. La preferencia guardada usa una clave
+    // nueva ("plato-sonido-v2") para que el sonido empiece encendido, por
+    // si la versión anterior había quedado apagada en este celular.
     var Sonido = (function () {
-      var ctx = null, activo = true;
-      try { activo = localStorage.getItem("plato-sonido") !== "off"; } catch (e) {}
-      function ac() {
+      var ctx = null, activo = true, desbloqueado = false;
+      try { activo = localStorage.getItem("plato-sonido-v2") !== "off"; } catch (e) {}
+      function crear() {
         if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
-        if (ctx && ctx.state === "suspended") { ctx.resume(); }
         return ctx;
       }
-      function nota(freq, t0, dur, vol) {
+      function ac() {
+        var c = crear();
+        if (!c) return null;
+        if (c.state === "suspended") { c.resume(); }
+        return c;
+      }
+      // Desbloqueo en el primer gesto: crear y reanudar el contexto dentro
+      // del toque es lo que iOS/Safari exige para que suene.
+      function desbloquear() {
+        if (desbloqueado) return;
+        desbloqueado = true;
+        ac();
+      }
+      if (typeof document !== "undefined") {
+        document.addEventListener("pointerdown", desbloquear, { once: true, passive: true });
+        document.addEventListener("touchstart", desbloquear, { once: true, passive: true });
+      }
+      function nota(freq, t0, dur, vol, tipo) {
         var c = ac(); if (!c || !activo) return;
         var o = c.createOscillator(), g = c.createGain();
-        o.type = "sine"; o.frequency.value = freq;
-        var t = c.currentTime + t0;
+        o.type = tipo || "triangle"; o.frequency.value = freq;
+        var t = c.currentTime + 0.03 + t0;
         g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.02);
+        g.gain.exponentialRampToValueAtTime(vol || 0.35, t + 0.02);
         g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
         o.connect(g); g.connect(c.destination);
         o.start(t); o.stop(t + dur + 0.05);
       }
+      // Bases del arpegio de grupo completado: la base sube conforme se
+      // completan más grupos (1er grupo = más grave, 5º = más agudo), para
+      // que se sienta el avance. Do5, re5, mi5, fa5, sol5.
+      var BASES_GRUPO = [523.25, 587.33, 659.25, 698.46, 783.99];
       return {
-        agregar: function () { nota(660, 0, 0.12); nota(880, 0.07, 0.14); },
-        quitar: function () { nota(520, 0, 0.12); nota(392, 0.07, 0.14); },
+        agregar: function () { nota(784, 0, 0.22, 0.35); nota(1046.5, 0.09, 0.25, 0.35); },
+        quitar: function () { nota(392, 0, 0.18, 0.28); nota(329.63, 0.08, 0.2, 0.28); },
+        // Sonido de grupo completado: arpegio mayor ascendente (tónica,
+        // tercera, quinta y octava), inconfundible y distinto del pop de
+        // agregar/quitar. nCompletados = cuántos grupos van completos.
+        grupo: function (nCompletados) {
+          var base = BASES_GRUPO[Math.max(0, Math.min(4, (nCompletados || 1) - 1))];
+          nota(base, 0, 0.22, 0.4);
+          nota(base * 1.25, 0.12, 0.22, 0.4);
+          nota(base * 1.5, 0.24, 0.22, 0.4);
+          nota(base * 2, 0.36, 0.45, 0.4);
+        },
+        // Fanfarria cuando el plato queda completo (los 5 grupos).
+        platoCompleto: function () {
+          var notas = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+          notas.forEach(function (f, i) { nota(f, i * 0.13, 0.25, 0.4); });
+          nota(1567.98, 0.68, 0.6, 0.4);
+        },
+        desbloquear: desbloquear,
         estaActivo: function () { return activo; },
-        toggle: function () { activo = !activo; try { localStorage.setItem("plato-sonido", activo ? "on" : "off"); } catch (e) {} return activo; }
+        toggle: function () { activo = !activo; try { localStorage.setItem("plato-sonido-v2", activo ? "on" : "off"); } catch (e) {} return activo; }
       };
     })();
     function pintarSonidoPlato() {
@@ -318,6 +372,23 @@
       marca("reto-proteina", nProt >= 1); marca("reto-carbo", nCarbo >= 1); marca("reto-grasa", nGrasa >= 1);
       marca("reto-verdura", nVerd >= 2); marca("reto-fruta", nFruta >= 1);
       marca("reto-completo", nProt >= 1 && nCarbo >= 1 && nGrasa >= 1 && nVerd >= 1 && nFruta >= 1);
+      // Sonido de grupo completado: suena solo cuando un grupo pasa de
+      // incompleto a completo (proteína 1/1, carbohidratos 1/1, grasa 1/1,
+      // verduras 2/2, fruta 1/1). La base del arpegio sube conforme se
+      // completan más grupos, para que se sienta el avance. Si con este
+      // cambio el plato quedó completo (los 5 grupos), suena la fanfarria
+      // en vez del arpegio.
+      var completosAhora = { proteina: nProt >= 1, carbohidrato: nCarbo >= 1, grasa: nGrasa >= 1, verdura: nVerd >= 2, fruta: nFruta >= 1 };
+      var recienCompletos = 0;
+      ["proteina", "carbohidrato", "grasa", "verdura", "fruta"].forEach(function (g) {
+        if (completosAhora[g] && !gruposCompletosAntes[g]) recienCompletos++;
+        gruposCompletosAntes[g] = completosAhora[g];
+      });
+      if (recienCompletos > 0 && !suprimirSonidoGrupo) {
+        var totalCompletos = ["proteina", "carbohidrato", "grasa", "verdura", "fruta"].filter(function (g) { return completosAhora[g]; }).length;
+        if (totalCompletos >= 5) Sonido.platoCompleto();
+        else Sonido.grupo(totalCompletos);
+      }
       function cnt(id, n, meta) { var el = $(id); if (el) { el.innerHTML = el.textContent.replace(/\s\d+\/\d+$/, "") + " <strong>" + n + "/" + meta + "</strong>"; el.classList.toggle("done", n >= meta); } }
       cnt("cnt-proteina", cuentaPorc("proteina"), 1); cnt("cnt-carbo", cuentaPorc("carbohidrato"), 1); cnt("cnt-grasa", cuentaPorc("grasa"), 1);
       cnt("cnt-verdura", cuentaPorc("verdura"), 2); cnt("cnt-fruta", cuentaPorc("fruta"), 1);
@@ -404,6 +475,9 @@
     });
 
     $("btn-sorpresa").addEventListener("click", function () {
+      // Completa varios grupos de un jalón: que no suene el arpegio por
+      // cada uno (ya suena el pop de agregar).
+      suprimirSonidoGrupo = true;
       ["proteina", "carbohidrato", "grasa", "verdura"].forEach(function (g) {
         var visibles = porGrupo(g).filter(function (o) { return MODOS[modoActual].ocultar.indexOf(o.f.n) === -1; });
         if (!visibles.length) return;
@@ -417,6 +491,7 @@
       });
       Sonido.agregar();
       actualizarReto();
+      suprimirSonidoGrupo = false;
       document.getElementById("plato-grupos").scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
@@ -486,9 +561,101 @@
       return mejor;
     }
 
+    // Quita acentos y pasa a minúsculas para comparar el nombre que escribió
+    // la jugadora con las claves de cada platillo ("Tacos", "ceviche"...).
+    function normalizarTexto(s) {
+      return (s || "").toLowerCase()
+        .replace(/[áàä]/g, "a").replace(/[éèë]/g, "e").replace(/[íìï]/g, "i")
+        .replace(/[óòö]/g, "o").replace(/[úùü]/g, "u").replace(/ñ/g, "n")
+        .replace(/\s+/g, " ").trim();
+    }
+
+    // Busca un platillo por el nombre que escribió la jugadora. Gana el
+    // primero de la lista cuya clave aparezca dentro del nombre escrito
+    // ("tacos de pollo" contiene "taco"; "pollo con arroz" contiene
+    // "pollo con arroz"). Si no escribió nada, o no coincide con ningún
+    // platillo, devuelve null y se usa el reconocimiento por ingredientes.
+    function buscarPlatilloPorNombre(texto) {
+      var t = normalizarTexto(texto);
+      if (!t) return null;
+      var encontrado = null;
+      (typeof PLATILLOS !== "undefined" ? PLATILLOS : []).forEach(function (p) {
+        if (encontrado) return;
+        (p.claves || []).forEach(function (c) {
+          if (t.indexOf(normalizarTexto(c)) !== -1) encontrado = p;
+        });
+      });
+      return encontrado;
+    }
+
+    // ¿La foto de este platillo muestra el carbohidrato elegido? fotoCarb
+    // es el carbohidrato que se ve en la foto (un texto, una lista cuando
+    // la foto muestra varios, o null cuando la foto no muestra ninguno).
+    function fotoMuestraCarb(p, carbNombre) {
+      var fc = p.fotoCarb;
+      if (!fc) return false;
+      if (Array.isArray(fc)) return fc.indexOf(carbNombre) !== -1;
+      return fc === carbNombre;
+    }
+
+    // Respaldo por (proteína + carbohidrato): una sola foto que SIEMPRE
+    // muestra el carbohidrato elegido. Si hay una foto con la proteína
+    // elegida, se usa esa; si no, la foto genérica de ese carbohidrato.
+    function respaldoPorCarb(carbNombre, famProt) {
+      var r = (typeof RESPALDO_CARBO !== "undefined") ? RESPALDO_CARBO[carbNombre] : null;
+      if (!r) return null;
+      if (famProt && r.porProteina && r.porProteina[famProt]) {
+        var esp = r.porProteina[famProt];
+        return { nombre: esp.nombre, frase: esp.frase, nota: esp.nota, foto: esp.foto };
+      }
+      return { nombre: r.nombre, frase: r.frase, nota: r.nota, foto: r.foto };
+    }
+
+    // ¿El nombre de una foto coincide con el nombre que escribió la
+    // jugadora? Basta con que uno contenga al otro ("tacos de res"
+    // contiene "tacos"; "tacos" está dentro de "tacos de res").
+    function nombresCoinciden(a, b) {
+      var na = normalizarTexto(a), nb = normalizarTexto(b);
+      return !!na && !!nb && (na.indexOf(nb) !== -1 || nb.indexOf(na) !== -1);
+    }
+
+    // Elige LA foto única del platillo finalizado, en este orden:
+    // 1) El nombre que escribió la jugadora (si coincide con un platillo).
+    // 2) Si no escribió nombre, el reconocimiento por ingredientes.
+    // 3) La foto debe mostrar el carbohidrato elegido: si el platillo
+    //    reconocido muestra otro carbohidrato (o ninguno), gana el
+    //    carbohidrato y se usa el respaldo por (proteína + carbohidrato).
+    // 4) Si el nombre que escribió coincide mejor con la foto del
+    //    respaldo por (proteína + carbohidrato) —por ejemplo, escribió
+    //    "tacos de res" y el respaldo tiene justo "Tacos de res"—, esa
+    //    foto es más fiel a lo que escribió que la foto genérica del
+    //    platillo, así que se usa esa.
+    // 5) Si no hay carbohidrato elegido, null (se muestra el platillo
+    //    compuesto de siempre).
+    function elegirFotoPlatillo(ordenados, nombreEscrito) {
+      var carb = null, prot = null;
+      ordenados.forEach(function (f) {
+        if (!carb && f.g === "carbohidrato") carb = f;
+        if (!prot && f.g === "proteina") prot = f;
+      });
+      if (!carb) return null;
+      var famProt = prot ? ((typeof FAMILIA_PROTEINA !== "undefined" ? FAMILIA_PROTEINA[prot.n] : null) || null) : null;
+      var porNombre = buscarPlatilloPorNombre(nombreEscrito);
+      var candidato = porNombre || detectarPlatillo(ordenados.map(function (f) { return f.n; }));
+      if (candidato && fotoMuestraCarb(candidato, carb.n)) {
+        if (porNombre) {
+          var respaldoNombre = respaldoPorCarb(carb.n, famProt);
+          if (respaldoNombre && nombresCoinciden(respaldoNombre.nombre, nombreEscrito)) return respaldoNombre;
+        }
+        return candidato;
+      }
+      return respaldoPorCarb(carb.n, famProt);
+    }
+
     function mostrarPlato() {
       var lista = seleccionados();
       var nombre = ($("nombre-plato").value || "").trim() || "Mi plato";
+      var nombreEscrito = ($("nombre-plato").value || "").trim();
       $("plato-nombre").textContent = nombre;
       var porGrupoSel = {};
       lista.forEach(function (f) { (porGrupoSel[f.g] = porGrupoSel[f.g] || []).push(f); });
@@ -509,9 +676,14 @@
           '<div class="dish-zone dish-zone--grasa">' + (porGrupoSel.grasa || []).map(itemHtml).join("") + '</div>';
         circulo.querySelectorAll("img").forEach(function (im) { im.onerror = function () { im.style.display = "none"; }; });
       }
-      // Si los ingredientes forman un platillo conocido, se muestra UNA SOLA
-      // foto de ese platillo completo; si no, el platillo compuesto de siempre.
-      platilloActual = detectarPlatillo(ordenados.map(function (f) { return f.n; }));
+      // Una sola foto del platillo completo. Primero manda el nombre que
+      // escribió la jugadora; si no escribió nombre, los ingredientes. Y la
+      // foto siempre debe mostrar el carbohidrato elegido: si el platillo
+      // reconocido muestra otro carbohidrato (o ninguno), gana el
+      // carbohidrato y se usa el respaldo por (proteína + carbohidrato).
+      // Solo si no hay carbohidrato elegido se muestra el platillo
+      // compuesto de siempre.
+      platilloActual = elegirFotoPlatillo(ordenados, nombreEscrito);
       if (platilloActual) {
         circulo.classList.add("dish-single-mode");
         circulo.innerHTML = '<div class="dish-single"><img src="' + esc(platilloActual.foto) + '" alt="' + esc(platilloActual.nombre) + '"><p class="dish-single-name">' + esc(platilloActual.frase) + '</p><p class="dish-single-note">' + esc(platilloActual.nota) + '</p></div>';

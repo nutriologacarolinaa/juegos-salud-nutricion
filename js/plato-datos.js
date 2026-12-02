@@ -926,6 +926,8 @@ const PLATILLOS = [
   "frase": "¡Tu platillo es un ceviche!",
   "nota": "Pescado con pepino, jitomate, cebolla, aguacate y tostadas. ¡Qué fresco!",
   "foto": "https://cookiguide.com/wp-content/uploads/2026/08/serving-ceviche-on-crisp-tostadas.webp",
+  "fotoCarb": "Tostadas horneadas",
+  "claves": ["ceviche"],
   "base": [["Pescado blanco", "Atún en agua", "Atún fresco", "Camarón cocido", "Salmón"], "Pepino", "Jitomate", "Cebolla"],
   "extra": ["Aguacate", "Tostadas horneadas"]
  },
@@ -934,6 +936,8 @@ const PLATILLOS = [
   "frase": "¡Tu platillo son unos tacos!",
   "nota": "Tortilla, proteína, cebolla y verduras frescas.",
   "foto": "https://tastingtable.com/img/gallery/15-types-of-tacos-explained/tacos-de-pollo-1670427057.jpg",
+  "fotoCarb": "Tortilla de maíz",
+  "claves": ["taco", "tacos"],
   "base": ["Tortilla de maíz", ["Pechuga de pollo", "Bistec de res", "Pescado blanco", "Pierna de pollo", "Muslo de pollo"], "Cebolla"],
   "extra": ["Jitomate", "Aguacate", "Lechuga", "Pimiento morrón"]
  },
@@ -942,6 +946,8 @@ const PLATILLOS = [
   "frase": "¡Tu platillo es una ensalada con pollo!",
   "nota": "Lechuga, jitomate, pepino y pollo. Frescura total.",
   "foto": "https://i.blogs.es/9f5353/ensalada-pollo1/1366_2000.jpg",
+  "fotoCarb": null,
+  "claves": ["ensalada con pollo", "ensalada de pollo"],
   "base": ["Lechuga", "Jitomate", "Pepino", ["Pechuga de pollo", "Huevo entero"]],
   "extra": ["Zanahoria", "Aguacate", "Aceite de oliva", "Pimiento morrón", "Cebolla"]
  },
@@ -950,6 +956,8 @@ const PLATILLOS = [
   "frase": "¡Tu platillo es pollo con arroz y verduras!",
   "nota": "Pollo, arroz y verduras: un clásico completo.",
   "foto": "https://quehagodecomer.com/wp-content/uploads/sites/22/2025/11/QueHagoDeComer_Arroz_Pollo_Verduras.jpg",
+  "fotoCarb": "Arroz cocido",
+  "claves": ["pollo con arroz", "arroz con pollo"],
   "base": ["Pechuga de pollo", "Arroz cocido", ["Brócoli cocido", "Zanahoria", "Calabacita cocida", "Ejotes cocidos", "Coliflor cocida"]],
   "extra": ["Champiñones", "Pimiento morrón", "Aceite de oliva", "Elote cocido"]
  },
@@ -958,6 +966,8 @@ const PLATILLOS = [
   "frase": "¡Tu platillo es pescado con arroz!",
   "nota": "Pescado, arroz y ensalada fresca.",
   "foto": "https://www.arise-app.com/images/dishes/es/pescado-con-arroz-y-ensalada-oairi8.webp",
+  "fotoCarb": "Arroz cocido",
+  "claves": ["pescado con arroz", "arroz con pescado"],
   "base": [["Pescado blanco", "Salmón"], "Arroz cocido", ["Lechuga", "Jitomate", "Pepino"]],
   "extra": ["Aguacate", "Aceite de oliva", "Brócoli cocido", "Cebolla"]
  },
@@ -966,6 +976,8 @@ const PLATILLOS = [
   "frase": "¡Tu platillo son huevos con nopales!",
   "nota": "Huevo, nopal asado y jitomate. ¡Qué desayuno!",
   "foto": "https://www.arise-app.com/images/dishes/es/huevos-a-la-mexicana-con-nopal-asado-1lp2le.webp",
+  "fotoCarb": "Tortilla de maíz",
+  "claves": ["huevos con nopales", "huevo con nopal", "huevos a la mexicana"],
   "base": ["Huevo entero", "Nopal cocido", "Jitomate"],
   "extra": ["Cebolla", "Pimiento morrón", "Tortilla de maíz", "Aguacate"]
  },
@@ -974,6 +986,8 @@ const PLATILLOS = [
   "frase": "¡Tu platillo son frijoles con arroz!",
   "nota": "Frijoles y arroz: proteína vegetal completa.",
   "foto": "https://teresasrecipes.com/images/88307bda-83ad-4a37-b5b0-6b61fbf0e223.jpg",
+  "fotoCarb": ["Arroz cocido", "Frijoles"],
+  "claves": ["frijoles con arroz", "arroz con frijoles"],
   "base": ["Frijoles", "Arroz cocido"],
   "extra": ["Jitomate", "Cebolla", "Aguacate", "Tortilla de maíz"]
  },
@@ -982,6 +996,8 @@ const PLATILLOS = [
   "frase": "¡Tu platillo es una sopa de lentejas!",
   "nota": "Lentejas con jitomate, cebolla y verduras.",
   "foto": "https://recetas.encolombia.com/wp-content/uploads/2026/02/sopa-de-lentejas-casera.jpg",
+  "fotoCarb": "Lentejas",
+  "claves": ["sopa de lentejas", "lentejas"],
   "base": ["Lentejas", "Jitomate", "Cebolla"],
   "extra": ["Zanahoria", "Espinaca cocida", "Papa cocida", "Acelga cocida"]
  },
@@ -990,6 +1006,8 @@ const PLATILLOS = [
   "frase": "¡Tu platillo es un sándwich integral!",
   "nota": "Pan integral, pavo, lechuga, jitomate y aguacate.",
   "foto": "https://media.transformbypaula.com/wp-content/uploads/2024/05/pan-integral-con-pechuga-de-pavo-tomate-lechuga-y-aguacate--600x600.jpg",
+  "fotoCarb": "Pan de caja integral",
+  "claves": ["sandwich", "sandwich integral"],
   "base": ["Pan de caja integral", ["Pechuga de pavo", "Jamón de pavo", "Queso panela"], "Lechuga"],
   "extra": ["Jitomate", "Aguacate", "Pepino"]
  },
@@ -998,6 +1016,8 @@ const PLATILLOS = [
   "frase": "¡Tu platillo es pasta con verduras!",
   "nota": "Espagueti con champiñones y verduras.",
   "foto": "https://d36fw6y2wq3bat.cloudfront.net/recipes/espaguetis-con-champinones-y-esparragos/900/espaguetis-con-champinones-y-esparragos.jpg",
+  "fotoCarb": "Espagueti cocido",
+  "claves": ["pasta", "espagueti", "spaghetti"],
   "base": ["Espagueti cocido", ["Champiñones", "Brócoli cocido", "Pimiento morrón", "Calabacita cocida", "Espárragos"]],
   "extra": ["Aceite de oliva", "Jitomate", "Espinaca cocida"]
  },
@@ -1006,6 +1026,8 @@ const PLATILLOS = [
   "frase": "¡Tu platillo son tostadas de atún!",
   "nota": "Tostadas con atún, guacamole, jitomate y cebolla.",
   "foto": "https://www.arise-app.com/images/dishes/es/tostadas-de-atun-y-guacamol-it3gso.webp",
+  "fotoCarb": "Tostadas horneadas",
+  "claves": ["tostadas de atun", "tostada de atun"],
   "base": ["Tostadas horneadas", "Atún en agua", "Jitomate", "Cebolla"],
   "extra": ["Aguacate", "Pepino", "Lechuga"]
  },
@@ -1014,6 +1036,8 @@ const PLATILLOS = [
   "frase": "¡Tu platillo es una ensalada de nopales!",
   "nota": "Nopal, jitomate y cebolla, bien fresca.",
   "foto": "https://thaicaliente.com/wp-content/uploads/2021/03/Nopales-3.webp",
+  "fotoCarb": null,
+  "claves": ["ensalada de nopales", "ensalada de nopal", "nopales"],
   "base": ["Nopal cocido", "Jitomate", "Cebolla"],
   "extra": ["Aguacate", "Queso panela", "Pepino"]
  },
@@ -1022,6 +1046,8 @@ const PLATILLOS = [
   "frase": "¡Tu platillo es pollo con verduras!",
   "nota": "Pollo a la plancha con verduras.",
   "foto": "https://www.consum.es/sites/default/files/styles/ancho_contenido_1140_/public/images/hoycomemos/20225verduras-salt.jpg?itok=G-scK_kP",
+  "fotoCarb": null,
+  "claves": ["pollo con verduras", "pollo con verdura"],
   "base": ["Pechuga de pollo", ["Brócoli cocido", "Zanahoria", "Calabacita cocida", "Ejotes cocidos", "Coliflor cocida", "Espárragos"]],
   "extra": ["Champiñones", "Pimiento morrón", "Aceite de oliva", "Papa cocida"]
  },
@@ -1030,7 +1056,166 @@ const PLATILLOS = [
   "frase": "¡Tu platillo es avena con fruta!",
   "nota": "Avena con fruta fresca y semillas.",
   "foto": "https://www.arise-app.com/images/dishes/es/avena-con-platano-y-fresas-eh2ab.webp",
+  "fotoCarb": "Avena cocida",
+  "claves": ["avena", "avena con fruta"],
   "base": ["Avena cocida", ["Plátano", "Fresas", "Manzana", "Mango", "Piña", "Guayaba"]],
   "extra": ["Nueces", "Almendras", "Chía", "Kiwi"]
  }
 ];
+
+// Familia de cada proteína del catálogo. Sirve para elegir la foto del
+// respaldo por (proteína + carbohidrato): varias proteínas comparten la
+// misma foto (por ejemplo, todas las de pollo usan tacos de pollo).
+const FAMILIA_PROTEINA = {
+ "Pechuga de pollo": "pollo", "Pierna de pollo": "pollo", "Muslo de pollo": "pollo",
+ "Pescado blanco": "pescado", "Salmón": "pescado",
+ "Atún en agua": "atún", "Atún fresco": "atún",
+ "Huevo entero": "huevo", "Claras de huevo": "huevo",
+ "Camarón cocido": "camarón",
+ "Bistec de res": "res",
+ "Pechuga de pavo": "pavo", "Jamón de pavo": "pavo",
+ "Queso panela": "queso", "Queso cottage": "queso", "Requesón": "queso",
+ "Sardina en jitomate": "sardina"
+};
+
+// RESPALDO POR (PROTEÍNA + CARBOHIDRATO)
+// Regla de oro: la foto del platillo finalizado SIEMPRE debe mostrar el
+// carbohidrato que la jugadora eligió. Cuando los ingredientes no forman un
+// platillo conocido —o el platillo reconocido muestra otro carbohidrato (o
+// ninguno)—, se usa esta tabla: una sola foto por carbohidrato, y si hay una
+// foto con la proteína elegida (porProteina), se usa esa. Así casi ningún
+// plato cae en las fotos separadas por partes.
+// Cada entrada tiene foto, nombre, frase y nota; porProteina es opcional y
+// usa las mismas claves de FAMILIA_PROTEINA. Todas las fotos son reales y
+// fueron descargadas y revisadas antes de elegirse.
+const RESPALDO_CARBO = {
+ "Tortilla de maíz": {
+  "foto": "https://tastingtable.com/img/gallery/15-types-of-tacos-explained/tacos-de-pollo-1670427057.jpg",
+  "nombre": "Tacos de pollo",
+  "frase": "¡Tu platillo son tacos de pollo!",
+  "nota": "Tortilla de maíz con pollo, cebolla y cilantro.",
+  "porProteina": {
+   "res": { "foto": "https://live.staticflickr.com/3229/3046924268_a89692b679_b.jpg", "nombre": "Tacos de res", "frase": "¡Tu platillo son tacos de res!", "nota": "Tortilla de maíz con res, cebolla y cilantro." },
+   "pescado": { "foto": "https://live.staticflickr.com/6152/6197787036_31795018dc_b.jpg", "nombre": "Tacos de pescado", "frase": "¡Tu platillo son tacos de pescado!", "nota": "Tortilla de maíz con pescado, repollo y pico de gallo." },
+   "huevo": { "foto": "https://upload.wikimedia.org/wikipedia/commons/3/32/Ela_huevos_rancheros.jpg", "nombre": "Huevos rancheros", "frase": "¡Tu platillo son huevos rancheros!", "nota": "Huevo con tortilla, salsa, arroz y frijoles." },
+   "queso": { "foto": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Quesadilla_de_queso_con_salsa_verde.jpg", "nombre": "Quesadilla de queso", "frase": "¡Tu platillo es una quesadilla de queso!", "nota": "Tortilla de maíz con queso y salsa verde." }
+  }
+ },
+ "Arroz cocido": {
+  "foto": "https://quehagodecomer.com/wp-content/uploads/sites/22/2025/11/QueHagoDeComer_Arroz_Pollo_Verduras.jpg",
+  "nombre": "Pollo con arroz",
+  "frase": "¡Tu platillo es pollo con arroz!",
+  "nota": "Pollo, arroz y verduras: un clásico completo.",
+  "porProteina": {
+   "pescado": { "foto": "https://www.arise-app.com/images/dishes/es/pescado-con-arroz-y-ensalada-oairi8.webp", "nombre": "Pescado con arroz", "frase": "¡Tu platillo es pescado con arroz!", "nota": "Pescado, arroz y ensalada fresca." },
+   "res": { "foto": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Peru_Bistec_con_arroz.jpg", "nombre": "Bistec con arroz", "frase": "¡Tu platillo es bistec con arroz!", "nota": "Res con arroz, huevo y plátano: un clásico con todo." },
+   "huevo": { "foto": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Arroz_con_huevo.jpg", "nombre": "Arroz con huevo", "frase": "¡Tu platillo es arroz con huevo!", "nota": "Arroz con huevo estrellado, sencillo y completo." },
+   "camarón": { "foto": "https://live.staticflickr.com/1287/833253490_27119953c3_b.jpg", "nombre": "Arroz con camarones", "frase": "¡Tu platillo es arroz con camarones!", "nota": "Arroz con camarones, jitomate y queso." },
+   "atún": { "foto": "https://live.staticflickr.com/1904/43619902070_35f97310b2_b.jpg", "nombre": "Arroz con atún", "frase": "¡Tu platillo es arroz con atún!", "nota": "Arroz con atún, chícharos y cebollín." }
+  }
+ },
+ "Avena cocida": {
+  "foto": "https://www.arise-app.com/images/dishes/es/avena-con-platano-y-fresas-eh2ab.webp",
+  "nombre": "Avena con fruta",
+  "frase": "¡Tu platillo es avena con fruta!",
+  "nota": "Avena con fruta fresca y semillas."
+ },
+ "Papa cocida": {
+  "foto": "https://live.staticflickr.com/65535/54465807056_da5e92a910_b.jpg",
+  "nombre": "Pollo asado con papas",
+  "frase": "¡Tu platillo es pollo asado con papas!",
+  "nota": "Pollo asado con papas y verduras.",
+  "porProteina": {
+   "pescado": { "foto": "https://live.staticflickr.com/7047/6996457500_287e1f2cc0_b.jpg", "nombre": "Pescado con papas", "frase": "¡Tu platillo es pescado con papas!", "nota": "Pescado con papas y zanahorias." },
+   "res": { "foto": "https://live.staticflickr.com/89/227295117_f4317e8ad3_b.jpg", "nombre": "Bistec con papa", "frase": "¡Tu platillo es bistec con papa!", "nota": "Res con papa horneada y elote." }
+  }
+ },
+ "Elote cocido": {
+  "foto": "https://live.staticflickr.com/8614/15627628683_541372560b.jpg",
+  "nombre": "Elotes asados",
+  "frase": "¡Tu platillo son elotes asados!",
+  "nota": "Elote asado, directo del comal."
+ },
+ "Espagueti cocido": {
+  "foto": "https://d36fw6y2wq3bat.cloudfront.net/recipes/espaguetis-con-champinones-y-esparragos/900/espaguetis-con-champinones-y-esparragos.jpg",
+  "nombre": "Pasta con verduras",
+  "frase": "¡Tu platillo es pasta con verduras!",
+  "nota": "Espagueti con champiñones y verduras.",
+  "porProteina": {
+   "pollo": { "foto": "https://live.staticflickr.com/4252/35407435755_74247a3e88_b.jpg", "nombre": "Pasta con pollo", "frase": "¡Tu platillo es pasta con pollo!", "nota": "Pasta con pollo y nueces." }
+  }
+ },
+ "Pan de caja integral": {
+  "foto": "https://media.transformbypaula.com/wp-content/uploads/2024/05/pan-integral-con-pechuga-de-pavo-tomate-lechuga-y-aguacate--600x600.jpg",
+  "nombre": "Sándwich integral",
+  "frase": "¡Tu platillo es un sándwich integral!",
+  "nota": "Pan integral, pavo, lechuga, jitomate y aguacate.",
+  "porProteina": {
+   "pollo": { "foto": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Sandwich_de_pollo_%28Septiembre_14%2C_2022%29.jpg", "nombre": "Sándwich de pollo", "frase": "¡Tu platillo es un sándwich de pollo!", "nota": "Pan con pollo, jamón, lechuga y jitomate." }
+  }
+ },
+ "Quinua cocida": {
+  "foto": "https://live.staticflickr.com/7256/7020835611_6c3170c120_b.jpg",
+  "nombre": "Ensalada de quinua",
+  "frase": "¡Tu platillo es una ensalada de quinua!",
+  "nota": "Quinua con germinados, zanahoria y cebolla."
+ },
+ "Camote cocido": {
+  "foto": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Camote_con_miel_de_piloncillo.jpg",
+  "nombre": "Camote con miel",
+  "frase": "¡Tu platillo es camote con miel!",
+  "nota": "Camote cocido con miel de piloncillo."
+ },
+ "Bolillo": {
+  "foto": "https://live.staticflickr.com/6027/5981211272_d59f477408.jpg",
+  "nombre": "Torta",
+  "frase": "¡Tu platillo es una torta!",
+  "nota": "Bolillo con frijoles y queso."
+ },
+ "Amaranto": {
+  "foto": "https://live.staticflickr.com/158/411886627_d10a1693d1_b.jpg",
+  "nombre": "Amaranto",
+  "frase": "¡Tu platillo es amaranto!",
+  "nota": "Amaranto reventado, crujiente y con fibra."
+ },
+ "Palomitas naturales": {
+  "foto": "https://live.staticflickr.com/7233/7103995633_deaae2b7d8.jpg",
+  "nombre": "Palomitas naturales",
+  "frase": "¡Tu platillo son palomitas naturales!",
+  "nota": "Palomitas naturales, sin mantequilla ni sal de más."
+ },
+ "Tostadas horneadas": {
+  "foto": "https://www.arise-app.com/images/dishes/es/tostadas-de-atun-y-guacamol-it3gso.webp",
+  "nombre": "Tostadas de atún",
+  "frase": "¡Tu platillo son tostadas de atún!",
+  "nota": "Tostadas con atún, guacamole, jitomate y cebolla.",
+  "porProteina": {
+   "pollo": { "foto": "https://live.staticflickr.com/6197/6023267749_a0800d5f82_b.jpg", "nombre": "Tostada de pollo", "frase": "¡Tu platillo es una tostada de pollo!", "nota": "Tostada con pollo pibil, queso y cebolla." }
+  }
+ },
+ "Frijoles": {
+  "foto": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Frijoles_de_la_olla_1.jpg",
+  "nombre": "Frijoles de la olla",
+  "frase": "¡Tu platillo son frijoles de la olla!",
+  "nota": "Frijoles con jitomate, cilantro y queso."
+ },
+ "Lentejas": {
+  "foto": "https://recetas.encolombia.com/wp-content/uploads/2026/02/sopa-de-lentejas-casera.jpg",
+  "nombre": "Sopa de lentejas",
+  "frase": "¡Tu platillo es una sopa de lentejas!",
+  "nota": "Lentejas con jitomate, cebolla y verduras."
+ },
+ "Garbanzos": {
+  "foto": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Ensalada_de_garbanzos.jpg",
+  "nombre": "Ensalada de garbanzos",
+  "frase": "¡Tu platillo es una ensalada de garbanzos!",
+  "nota": "Garbanzos con jitomate, pimiento, cebolla y elote."
+ },
+ "Habas": {
+  "foto": "https://live.staticflickr.com/3395/3301085133_4ff289dab7_b.jpg",
+  "nombre": "Habas con jamón",
+  "frase": "¡Tu platillo son habas con jamón!",
+  "nota": "Habas con jamón y huevo, bien sazonadas."
+ }
+};
+
