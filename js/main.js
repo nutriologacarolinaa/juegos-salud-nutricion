@@ -45,6 +45,7 @@
   if (!guide || !section || !bubble) return;
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var coarse = window.matchMedia("(pointer: coarse)").matches;
   var timer = null;
   var atHome = true;
 
@@ -97,6 +98,9 @@
     var size = otterSize();
     var x = (br.left - sr.left) + br.width / 2 - size / 2;
     var y = (br.top - sr.top) - size * 0.55;
+    /* En celular la tarjeta puede estar fuera de la vista: primero se
+       centra en pantalla para que el descenso de la nutria se vea. */
+    try { card.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" }); } catch (e) { card.scrollIntoView(); }
     bubble.textContent = invite;
     guide.classList.add("show-bubble");
     guide.classList.add("walking");
@@ -105,7 +109,7 @@
     if (timer) clearTimeout(timer);
     timer = setTimeout(function () {
       window.location.href = href;
-    }, reduced ? 0 : 1100);
+    }, reduced ? 0 : (coarse ? 1800 : 1100));
   }
 
   // Inicio: la nutria en su lugar, y se recoloca si cambia el tamaño
