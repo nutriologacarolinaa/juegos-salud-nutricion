@@ -550,6 +550,17 @@ p { margin: 0 0 1em; }
 .hero-fruits { position: absolute; inset: 0; pointer-events: none; }
 .hero-fruits svg { display: block; width: 100%; height: 100%; }
 
+/* Sandía del héroe: dos versiones, una por tamaño de pantalla.
+   Con preserveAspectRatio="slice" el recorte es distinto en escritorio
+   (se recorta arriba/abajo) y en móvil (se recortan los lados),
+   así que una sola posición no se ve en ambos. El corte en 959px es
+   donde la sandía de escritorio ya queda dentro del área visible. */
+.wm-movil { display: none; }
+@media (max-width: 959px) {
+  .wm-escritorio { display: none; }
+  .wm-movil { display: inline; }
+}
+
 .dots-divider { display: flex; justify-content: center; gap: 10px; padding: 4px 0 0; background: var(--cream); }
 .dots-divider span { width: 10px; height: 10px; border-radius: 50%; }
 .dots-divider span:nth-child(1) { background: var(--sage-soft); }
