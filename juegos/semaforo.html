@@ -1,24 +1,19 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-MX">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>El semáforo de los alimentos — Juegos de salud y nutrición</title>
-  <meta name="description" content="El semáforo de los alimentos: acomoda cada alimento en verde (seguido), amarillo (a veces) o rojo (de vez en cuando), con su foto real y un tip amable.">
+  <meta name="description" content="El semáforo de los alimentos: 55 alimentos con foto real, 10 segundos por alimento, puntos por rapidez y Top 10 guardado. Sin culpa, sin prohibidos — solo frecuencia.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Caveat:wght@600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/juegos.css">
   <style>
-    /* Ronda 5 (2026-12-01): HUD del semáforo en una sola línea y bloque
-       fijo (HUD + progreso + insignias) que no tapa el juego.
-       Va aquí (no en juegos.css) para no chocar con el trabajo de la nutria. */
     html { scroll-padding-top: 240px; }
 
-    /* Bloque fijo: HUD + línea de progreso + barra + insignias.
-       Al bajar, todo el bloque se queda arriba junto, y la tarjeta
-       con la foto queda debajo de él. */
+    /* Bloque fijo durante el juego: HUD + temporizador + progreso + insignias. */
     .sema-sticky {
       position: sticky;
       top: 66px;
@@ -27,7 +22,6 @@
       padding: 8px 0 10px;
       margin: 0;
     }
-    /* El HUD ya no es fijo por sí solo: lo es el bloque que lo contiene. */
     .sema-sticky .sema-hud {
       position: static;
       top: auto;
@@ -39,23 +33,100 @@
       margin: 0 auto 8px;
     }
     .sema-sticky .sema-hud .sound-btn { min-height: 34px; padding: 4px 10px; font-size: 0.82rem; white-space: nowrap; }
-    /* Más específico que el margin-top de la ronda 4, para que el
-       bloque fijo quede compacto y no crezca de más. */
     #vista-juego .sema-sticky .progress-text { margin: 0 0 6px; }
     .sema-sticky .progress { margin: 0 0 8px; }
     .sema-sticky .badges-row { margin: 0; }
-    /* Puntos y aciertos muestran el mismo número: se esconde aciertos. */
-    .sema-hud .hud-stat--aciertos { display: none; }
-
     @media (max-width: 719px) {
       .sema-sticky { padding: 6px 0 8px; }
       .sema-sticky .sema-hud { font-size: 0.8rem; gap: 5px; padding: 6px 10px; }
-      .sema-sticky .sema-hud .hud-tag,
-      .sema-sticky .sema-hud .hud-nivel { display: none; }
       .sema-sticky .sema-hud .sound-btn { min-height: 32px; padding: 4px 8px; }
-      .sema-hud .snd-txt { display: none; }
       .sema-hud .mini-light i { width: 13px; height: 13px; }
     }
+
+    /* Temporizador de 10 segundos por alimento. */
+    .sema-timer { display: flex; align-items: center; gap: 10px; max-width: 560px; margin: 0 auto 8px; }
+    .sema-timer-track { flex: 1; height: 12px; background: #EFE7D8; border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+    .sema-timer-fill { display: block; height: 100%; width: 100%; background: var(--sage-soft); border-radius: 999px; transition: width 0.1s linear; }
+    .sema-timer.low .sema-timer-fill { background: #C62828; }
+    .sema-timer-chip { flex: 0 0 auto; font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--sage); background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 2px 12px; min-width: 64px; text-align: center; }
+    .sema-timer.low .sema-timer-chip { color: #C62828; border-color: #C62828; animation: timer-pulse 0.5s ease-in-out infinite alternate; }
+    @keyframes timer-pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
+    .sema-speed { text-align: center; font-size: 0.85rem; color: var(--muted); margin: 0 0 8px; }
+    .sema-speed strong { color: var(--pink); }
+
+    /* Semáforo grande durante el juego: se sacude si la respuesta no es. */
+    .traffic-light--juego { margin: 14px auto 6px; }
+    .traffic-light--juego .light { transition: background 0.2s, box-shadow 0.2s; }
+    .traffic-light.shake { animation: tl-shake 0.45s ease; }
+    @keyframes tl-shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    /* Botones de color: acierto y error visibles. */
+    .sema-btn.correcto { box-shadow: 0 0 0 3px #2E7D32, 0 0 18px rgba(46, 125, 50, 0.45); }
+    .sema-btn.erroneo { box-shadow: 0 0 0 3px #C62828; animation: tl-shake 0.45s ease; }
+
+    /* Retroalimentación por alimento. */
+    .sema-feedback .fb-puntos { font-family: var(--font-display); font-weight: 800; color: var(--sage); font-size: 1.05rem; }
+    .sema-feedback .fb-titulo { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; margin: 0 0 4px; }
+    .sema-feedback.ok .fb-titulo { color: #2E7D32; }
+    .sema-feedback.no .fb-titulo { color: #C62828; }
+    .sema-photo-fallback {
+      display: grid;
+      place-items: center;
+      background: var(--sage-pale);
+      color: var(--sage);
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.3rem;
+      text-align: center;
+      padding: 12px;
+    }
+
+    /* Resultado. */
+    .sema-resultado { background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: 20px 18px; max-width: 640px; margin: 0 auto 16px; text-align: center; }
+    .sema-resultado h2 { margin: 0 0 4px; }
+    .res-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 14px 0; }
+    .res-stat { background: var(--sage-pale); border: 1px solid var(--line); border-radius: 14px; padding: 10px 6px; }
+    .res-stat .stat-label { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; }
+    .res-stat .stat-value { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; color: var(--sage); line-height: 1.2; }
+    .res-feedback { text-align: left; margin: 12px 0; display: grid; gap: 10px; }
+    .res-feedback .fb-box { border-radius: 14px; padding: 12px 14px; font-size: 0.93rem; line-height: 1.5; }
+    .res-feedback .fb-box h3 { font-size: 1rem; margin: 0 0 4px; }
+    .res-feedback .fb-box p { margin: 0; }
+    .fb-box--bien { background: #E8F5E9; border: 1.5px solid #A5D6A7; }
+    .fb-box--bien h3 { color: #2E7D32; }
+    .fb-box--practica { background: #FFF8E1; border: 1.5px solid #FFE082; }
+    .fb-box--practica h3 { color: #7A5B00; }
+    .fb-box--tips { background: var(--sage-pale); border: 1.5px solid var(--line); }
+    .fb-box--tips h3 { color: var(--sage); }
+    .res-mejor { font-weight: 700; color: var(--pink); margin: 10px 0 0; }
+
+    /* Top 10 (tabla de mejores puntajes). */
+    .top10-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 8px 0; }
+    .top10-table th, .top10-table td { padding: 7px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+    .top10-table th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .top10-table td.num, .top10-table th.num { text-align: right; }
+    .top10-table tr.me { background: #FFF3C4; font-weight: 700; }
+    .top10-table .pos { font-family: var(--font-display); font-weight: 800; color: var(--pink); }
+    .top10-note { text-align: center; color: var(--muted); font-size: 0.88rem; margin: 6px 0; }
+
+    /* Botones para compartir y descargar. */
+    .btn-share-ig { background: linear-gradient(45deg, #F58529, #DD2A7B, #8134AF); color: #fff; border: 0; }
+    .btn-share-wa { background: #25D366; color: #fff; border: 0; }
+    .btn-share-dl { background: var(--sage); color: #fff; border: 0; }
+
+    /* Guía: tip debajo de cada alimento. */
+    .guide-list .g-text { line-height: 1.3; min-width: 0; }
+    .guide-list .g-text strong { display: block; }
+    .guide-tip { font-size: 0.8rem; color: var(--muted); line-height: 1.35; display: block; }
+    .guide-count { font-family: var(--font-body); font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+
+    .link-btn { background: none; border: 0; color: var(--sage); font-family: var(--font-body); font-weight: 700; font-size: 0.95rem; cursor: pointer; text-decoration: underline; padding: 6px; }
 
     /* Lema del juego original, en letra cursiva. */
     .sema-motto {
@@ -101,6 +172,9 @@
     }
     @media (max-width: 719px) {
       .sema-motto { font-size: 1.45rem; }
+    }
+    @media print {
+      .sema-sticky, .share-row, .sound-btn { display: none !important; }
     }
   </style>
 </head>
@@ -171,123 +245,105 @@
       </div>
 
       <div class="game-area" id="juego-semaforo">
-        <!-- Configuración -->
-        <div id="vista-config">
-          <p class="config-label">¿Quién juega?</p>
-          <div class="config-pills">
-            <button class="pill" data-modo="ninos">👧🧒 Niñas y niños</button>
-            <button class="pill active" data-modo="adultos">🧑 Adultos</button>
-            <button class="pill" data-modo="familia">🤝 En familia</button>
+        <!-- ============ INICIO ============ -->
+        <div id="vista-inicio">
+          <p class="config-label">¿Cómo se juega?</p>
+          <p class="config-facts">12 alimentos por ronda · 10 segundos por alimento · 55 alimentos en total.<br><strong>El reto es la rapidez:</strong> mientras más rápido aciertes, más puntos sumas.<br>Tu mejor puntaje queda guardado en este dispositivo.</p>
+          <p class="top10-note" id="aviso-datos" role="status"></p>
+          <div class="share-row">
+            <button class="btn btn-start" id="btn-empezar" type="button">▶ ¡A jugar!</button>
+            <button class="sound-btn" id="btn-sonido-inicio" type="button" aria-pressed="true">🔊 Sonido: sí</button>
           </div>
-          <p class="config-label">Elige tu nivel</p>
-          <div class="config-pills">
-            <button class="pill active" data-nivel="facil">Suave<small>12 alimentos</small></button>
-            <button class="pill" data-nivel="medio">Medio<small>14 alimentos</small></button>
-            <button class="pill" data-nivel="dificil">Reto<small>15 alimentos</small></button>
-          </div>
-          <p class="config-label">¿Reto con alguien?</p>
-          <div class="config-pills">
-            <button class="pill active" data-reto="solo">Solo</button>
-            <button class="pill" data-reto="mismo">Mismo celular · 2 jugadores</button>
-            <button class="pill" data-reto="distancia">A distancia · con código</button>
-          </div>
-          <div id="caja-codigo" class="hidden">
-            <div class="field"><label for="codigo-entrada">Código de tu retador (ej. SEMA-F-2K9Q)</label>
-            <input class="input-text" id="codigo-entrada" placeholder="SEMA-" autocomplete="off"></div>
-            <p style="font-size:.9rem;color:var(--muted)">Si te retaron a distancia, escribe el código para jugar con los mismos alimentos y en el mismo orden.</p>
-          </div>
-          <div class="share-row" style="margin-top:18px">
-            <button class="btn btn-start" id="btn-empezar">▶ Empezar a jugar</button>
-            <button class="btn btn-white" id="btn-guia" type="button" aria-expanded="false">Ver guía completa</button>
-            <button class="sound-btn sound-btn-sema" id="btn-sonido-sema-config" type="button" aria-pressed="true">🔊 Sonido</button>
-          </div>
-          <p class="config-facts" id="config-facts">12 alimentos por partida · tu tiempo corre · 5 estrellas por ganar</p>
-
-          <div id="guia-completa" class="hidden" style="margin-top:18px">
-            <h3>Guía completa: los 41 alimentos</h3>
-            <p style="color:var(--muted);font-size:.92rem">Todos los alimentos del juego, ya acomodados por color. Los marcados con <strong style="color:var(--pink)">¡Tramposo!</strong> son los que más confunden.</p>
-            <div id="guia-listas"></div>
-          </div>
-
-          <h3 style="text-align:center;margin-top:26px">🏆 Top 10 que sí o sí debes dominar</h3>
-          <p style="text-align:center;color:var(--muted);font-size:.92rem">Los 10 alimentos que más confunden. Si dominas estos, dominas el semáforo.</p>
-          <ol class="top10-master" id="top10-master"></ol>
-
-          <h3 style="margin-top:26px">Top 10 de puntajes en este dispositivo</h3>
-          <ol class="top10" id="top10-lista"><li>Todavía no hay puntajes guardados. ¡Sé la primera persona en el Top 10!</li></ol>
+          <div id="top10-inicio"></div>
+          <p class="config-facts"><button class="link-btn" id="btn-guia-inicio" type="button">Ver guía completa de los 55 alimentos →</button></p>
         </div>
 
-        <!-- Juego -->
+        <!-- ============ JUEGO ============ -->
         <div id="vista-juego" class="hidden">
           <div class="sema-sticky">
-          <div class="sema-hud">
-            <span class="mini-light" id="sema-minilight" title="El semáforo se enciende en cuanto respondes"><i data-luz="rojo"></i><i data-luz="amarillo"></i><i data-luz="verde"></i></span>
-            <span class="hud-stat">⏱ <strong id="sema-tiempo">00:00</strong></span>
-            <span class="hud-stat">⭐ <strong id="sema-puntos">0</strong></span>
-            <span class="hud-stat hud-stat--aciertos">✅ <strong id="sema-aciertos">0</strong></span>
-            <span class="hud-stat">🔥 <strong id="sema-racha">0</strong></span>
-            <span class="hud-tag" id="sema-tag">Adultos · Nivel Suave</span>
-            <span class="hud-nivel" id="sema-nivel">Nivel 1 · Semilla</span>
-            <button class="sound-btn sound-btn-sema" id="btn-sonido-sema" type="button" aria-pressed="true">🔊 Sonido</button>
+            <div class="sema-hud">
+              <span class="mini-light" id="hud-luz" aria-hidden="true"><i data-luz="rojo"></i><i data-luz="amarillo"></i><i data-luz="verde"></i></span>
+              <span class="hud-stat">⭐ <strong id="hud-puntos">0</strong> pts</span>
+              <span class="hud-sep" aria-hidden="true">·</span>
+              <span class="hud-stat">🔥 racha <strong id="hud-racha">0</strong></span>
+              <span class="hud-sep" aria-hidden="true">·</span>
+              <span class="hud-stat">⏱ <strong id="hud-tiempo">10</strong>s</span>
+              <button class="sound-btn" id="btn-sonido-juego" type="button" aria-pressed="true" aria-label="Sonido">🔊</button>
+            </div>
+            <div class="sema-timer" id="timer-wrap">
+              <span class="sema-timer-track"><i class="sema-timer-fill" id="timer-fill"></i></span>
+              <span class="sema-timer-chip"><span id="timer-segundos">10</span>s</span>
+            </div>
+            <p class="progress-text" id="progreso-texto">Alimento 1 de 12</p>
+            <div class="progress"><i id="progreso-barra" style="width:0%"></i></div>
+            <p class="sema-speed">💨 <strong>¡Más rápido, más puntos!</strong> Cada segundo que te sobra vale 10 puntos.</p>
+            <div class="badges-row" id="insignias"></div>
           </div>
-          <p class="progress-text" id="sema-progreso"></p>
-          <div class="progress"><i id="sema-barra" style="width:0%"></i></div>
-          <div class="badges-row" id="sema-insignias" aria-label="Insignias por ganar">
-            <span class="badge-slot">⭐</span><span class="badge-slot">⭐</span><span class="badge-slot">⭐</span><span class="badge-slot">⭐</span><span class="badge-slot">⭐</span><span class="badge-slot">⭐</span>
+          <div class="traffic-light traffic-light--juego" id="semaforo-juego" aria-hidden="true">
+            <span class="light l-rojo"></span><span class="light l-amarillo"></span><span class="light l-verde"></span>
+            <span class="stick"></span>
           </div>
-          </div>
-          <div class="sema-stage">
-            <div class="sema-play-card">
-              <img class="sema-photo" id="sema-foto" src="" alt="">
-              <p class="sema-name" id="sema-nombre"></p>
-              <p class="sema-question">¿Cada cuándo va mejor en tu semana?</p>
-              <p id="sema-tramposo" style="color:var(--pink);font-weight:700"></p>
-              <div class="sema-btns">
-                <button class="sema-btn sema-btn--verde" data-color="verde"><span class="btn-light"></span>Verde<small>Seguido · casi diario</small></button>
-                <button class="sema-btn sema-btn--amarillo" data-color="amarillo"><span class="btn-light"></span>Amarillo<small>A veces · cuidando la porción</small></button>
-                <button class="sema-btn sema-btn--rojo" data-color="rojo"><span class="btn-light"></span>Rojo<small>De vez en cuando · antojo</small></button>
-              </div>
-              <div id="sema-feedback"></div>
+          <div class="sema-play-card" id="tarjeta-juego">
+            <img class="sema-photo" id="foto-alimento" src="" alt="">
+            <div class="sema-photo sema-photo-fallback hidden" id="foto-fallback" aria-hidden="true"></div>
+            <h2 class="sema-name" id="nombre-alimento" style="text-align:center"></h2>
+            <p class="sema-question" style="text-align:center">¿Con qué frecuencia va mejor en tu semana?</p>
+            <div class="sema-btns" id="botones-color">
+              <button class="sema-btn sema-btn--verde" type="button" data-color="verde"><span class="btn-light"></span>Verde<small>Seguido</small></button>
+              <button class="sema-btn sema-btn--amarillo" type="button" data-color="amarillo"><span class="btn-light"></span>Amarillo<small>A veces</small></button>
+              <button class="sema-btn sema-btn--rojo" type="button" data-color="rojo"><span class="btn-light"></span>Rojo<small>De vez en cuando</small></button>
+            </div>
+            <div class="sema-feedback hidden" id="feedback" role="status"></div>
+            <div class="share-row hidden" id="fila-siguiente">
+              <button class="btn btn-primary" id="btn-siguiente" type="button">Siguiente alimento →</button>
             </div>
           </div>
         </div>
 
-        <!-- Resultados -->
-        <div id="vista-resultados" class="hidden">
-          <h2 style="text-align:center" id="res-titulo">¡Muy bien!</h2>
-          <div class="stars" id="res-estrellas"></div>
-          <p style="text-align:center" id="res-puntos"></p>
-          <p style="text-align:center" id="res-tiempo"></p>
-          <div id="res-versus"></div>
-          <div class="tip-box" id="res-glucosa">
-            <strong>Reto de glucosa:</strong> 1 tortilla de maíz (1 equivalente), ¿cuántos gramos de carbohidratos tiene?
-            <div class="share-row" style="margin-top:10px">
-              <button class="pill" data-glucosa="0">0 g</button>
-              <button class="pill" data-glucosa="15">15 g</button>
-              <button class="pill" data-glucosa="30">30 g</button>
-            </div>
-            <p id="res-glucosa-fb" style="margin:8px 0 0"></p>
+        <!-- ============ RESULTADO ============ -->
+        <div id="vista-resultado" class="hidden">
+          <div class="sema-resultado" id="tarjeta-resultado">
+            <h2 id="res-titulo">¡Muy bien!</h2>
+            <div class="stars" id="res-estrellas"></div>
+            <p id="res-resumen" style="text-align:center"></p>
+            <div class="res-stats" id="res-stats"></div>
+            <div class="res-feedback" id="res-feedback"></div>
+            <div id="res-repaso"></div>
+            <p class="res-mejor" id="res-mejor"></p>
           </div>
-          <h3>Tu repaso</h3>
-          <div id="res-repaso"></div>
-          <h3>Guardar en el Top 10</h3>
-          <div class="field"><label for="res-nombre">Tu nombre o apodo</label>
-          <input class="input-text" id="res-nombre" placeholder="Ej. Caro" maxlength="20"></div>
+          <div id="res-guardar">
+            <div class="field"><label for="res-nombre">Tu nombre o apodo (para el Top 10)</label>
+            <input class="input-text" id="res-nombre" placeholder="Ej. Caro" maxlength="20"></div>
+            <button class="btn btn-primary btn-block" id="btn-guardar-top" type="button">Guardar mi puntaje en el Top 10</button>
+            <p class="top10-note" id="res-guardar-nota"></p>
+          </div>
+          <div id="top10-resultado"></div>
+          <h2 class="config-label">Comparte tu resultado</h2>
+          <p class="config-facts">Tu retroalimentación ya está en tu tarjeta: compártela o descárgala.</p>
           <div class="share-row">
-            <button class="btn btn-primary" id="btn-guardar-top">Guardar mi puntaje</button>
-            <button class="btn btn-secondary no-print" id="btn-imprimir">Imprimir / PDF</button>
+            <button class="btn btn-share-ig" id="btn-share-ig" type="button">📸 Instagram</button>
+            <button class="btn btn-share-wa" id="btn-share-wa" type="button">💬 WhatsApp</button>
+            <button class="btn btn-share-dl" id="btn-descargar" type="button">⬇ Descargar imagen</button>
           </div>
+          <p class="top10-note" id="share-nota" role="status"></p>
           <div class="share-row">
-            <button class="btn btn-primary" id="btn-otra-vez">Jugar otra vez</button>
-            <a class="btn btn-secondary" href="plato.html">Armar mi plato</a>
+            <button class="btn btn-primary" id="btn-otra-vez" type="button">↻ Jugar otra vez</button>
+            <button class="btn btn-white" id="btn-guia-resultado" type="button">Ver guía completa</button>
           </div>
-          <h3>Top 10 en este dispositivo</h3>
-          <ol class="top10" id="top10-lista-2"></ol>
+        </div>
+
+        <!-- ============ GUÍA ============ -->
+        <div id="vista-guia" class="hidden">
+          <h2 style="text-align:center">Guía completa: los 55 alimentos</h2>
+          <p class="config-facts">Cada alimento trae su tip. 🪤 = tramposo: parece de un color, pero es de otro.</p>
+          <div id="guia-grupos"></div>
+          <div class="share-row">
+            <button class="btn btn-primary" id="btn-guia-volver" type="button">← Volver</button>
+          </div>
         </div>
       </div>
 
-      <p class="game-foot">Hecho para jugar, aprender y antojar — <strong>Dulce Carolina Abarca Martínez, nutrióloga clínica</strong></p>
-      <p><a href="../index.html">← Volver al inicio</a></p>
+      <p class="game-foot">Ningún color significa prohibido: el semáforo solo ordena la frecuencia.<br><strong>Dulce Carolina Abarca Martínez · Nutrióloga clínica · Céd. Prof. 1342535</strong><br>Instagram @nutriologacarolinaa · WhatsApp 998 269 1057</p>
     </div>
   </main>
 
@@ -308,255 +364,349 @@
   <script>
   (function () {
     "use strict";
-    var TOP_KEY = "semaforo-top10-v1";
-    var modo = "adultos", nivel = "facil", reto = "solo";
-    var quien = "adultos";
-    var orden = [], idx = 0, aciertos = 0, respuestas = [], racha = 0;
-    var jugador = 1, puntosJ1 = null, tiempoJ1 = null;
-    var timerId = null, segundos = 0, seedActual = 0, codigoActual = "";
-    var respondido = false, glucosaHecha = false;
 
-    // Sonidos suaves (Web Audio API, sin archivos). Se crean solo cuando la jugadora toca algo.
-    var Sonido = (function () {
-      var ctx = null, activo = true;
-      try { activo = localStorage.getItem("semaforo-sonido") !== "off"; } catch (e) {}
-      function ac() {
-        if (!ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
-        if (ctx && ctx.state === "suspended") { ctx.resume(); }
-        return ctx;
-      }
-      function nota(freq, t0, dur, vol) {
-        var c = ac(); if (!c || !activo) return;
-        var o = c.createOscillator(), g = c.createGain();
-        o.type = "sine"; o.frequency.value = freq;
-        var t = c.currentTime + t0;
-        g.gain.setValueAtTime(0.0001, t);
-        g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-        o.connect(g); g.connect(c.destination);
-        o.start(t); o.stop(t + dur + 0.05);
-      }
-      return {
-        correcto: function () { nota(523, 0, 0.16); nota(784, 0.1, 0.22); },
-        error: function () { nota(330, 0, 0.18); nota(262, 0.12, 0.22); },
-        luz: function () { nota(988, 0, 0.09, 0.08); },
-        estaActivo: function () { return activo; },
-        toggle: function () { activo = !activo; try { localStorage.setItem("semaforo-sonido", activo ? "on" : "off"); } catch (e) {} return activo; }
-      };
-    })();
-    function pintarSonidoSema() {
-      var on = Sonido.estaActivo();
-      document.querySelectorAll(".sound-btn-sema").forEach(function (b) {
-        b.innerHTML = '<span class="snd-ico">' + (on ? "🔊" : "🔇") + '</span><span class="snd-txt">' + (on ? " Sonido" : " Sin sonido") + "</span>";
-        b.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-    }
+    var RONDA = 12;
+    var SEGUNDOS = 10;
+    var LS_TOP = "semaforoTop10V1";
+    var LS_SONIDO = "semaforoSonidoV1";
+    var LS_NOMBRE = "semaforoNombreV1";
+    var URL_JUEGO = "https://nutriologacarolinaa.github.io/juegos-salud-nutricion/juegos/semaforo.html";
 
-    var $ = function (id) { return document.getElementById(id); };
+    var COLORES = {
+      verde: { nombre: "Verde", frase: "de seguido", emoji: "🟢" },
+      amarillo: { nombre: "Amarillo", frase: "de a veces", emoji: "🟡" },
+      rojo: { nombre: "Rojo", frase: "de vez en cuando", emoji: "🔴" }
+    };
+
+    var TIPS_COLOR = {
+      verde: "Suma un verde en cada comida: una ensalada, una verdura o una fruta.",
+      amarillo: "Los amarillos van con medida: sirve la porción antes de empezar a comer.",
+      rojo: "Los rojos son para disfrutarlos de vez en cuando, con calma y sin culpa."
+    };
+
+    var INSIGNIAS = [
+      { id: "primera", emoji: "🎯", titulo: "Primera luz", desc: "Tu primer acierto" },
+      { id: "racha3", emoji: "🔥", titulo: "Racha ×3", desc: "3 aciertos seguidos" },
+      { id: "relampago", emoji: "⚡", titulo: "Relámpago", desc: "Acierto en 3 segundos o menos" },
+      { id: "tramposo", emoji: "🪤", titulo: "Cazatramposos", desc: "Acertaste un alimento tramposo" },
+      { id: "racha5", emoji: "💯", titulo: "Racha ×5", desc: "5 aciertos seguidos" },
+      { id: "perfecto", emoji: "🌟", titulo: "Semáforo perfecto", desc: "12 de 12 aciertos" }
+    ];
+
+    function $(id) { return document.getElementById(id); }
     function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-    function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-    function shuffle(arr, seed) { var r = mulberry32(seed), a = arr.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-    function nivelChar(n) { return n === "facil" ? "F" : n === "medio" ? "M" : "D"; }
-    function nivelDeChar(c) { return c === "F" ? "facil" : c === "M" ? "medio" : "dificil"; }
-    function nombreNivel(n) { return n === "facil" ? "Suave" : n === "medio" ? "Medio" : "Reto"; }
-    function nombreQuien(q) { return q === "ninos" ? "Niñas y niños" : q === "familia" ? "En familia" : "Adultos"; }
-    function nombreColor(c) { return c === "verde" ? "Verde (seguido)" : c === "amarillo" ? "Amarillo (a veces)" : "Rojo (de vez en cuando)"; }
-    function fmtTiempo(s) { var m = Math.floor(s / 60), r = s % 60; return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r; }
+    function fmtTiempo(s) { s = Math.max(0, Math.round(s)); var m = Math.floor(s / 60); var r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
+    function shuffle(a) { var x = a.slice(); for (var i = x.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = x[i]; x[i] = x[j]; x[j] = t; } return x; }
 
-    // Configuración
-    document.querySelectorAll("[data-modo]").forEach(function (b) { b.addEventListener("click", function () {
-      var m = b.getAttribute("data-modo");
-      quien = m;
-      if (m === "familia") { modo = "adultos"; reto = "mismo"; }
-      else { modo = m; }
-      document.querySelectorAll("[data-modo]").forEach(function (x) { x.classList.toggle("active", x === b); });
-      document.querySelectorAll("[data-reto]").forEach(function (x) { x.classList.toggle("active", x.getAttribute("data-reto") === reto); });
-      $("caja-codigo").classList.toggle("hidden", reto !== "distancia");
-    }); });
-    document.querySelectorAll("[data-nivel]").forEach(function (b) { b.addEventListener("click", function () { nivel = b.getAttribute("data-nivel"); document.querySelectorAll("[data-nivel]").forEach(function (x) { x.classList.toggle("active", x === b); }); pintarFacts(); }); });
-    document.querySelectorAll("[data-reto]").forEach(function (b) { b.addEventListener("click", function () { reto = b.getAttribute("data-reto"); document.querySelectorAll("[data-reto]").forEach(function (x) { x.classList.toggle("active", x === b); }); $("caja-codigo").classList.toggle("hidden", reto !== "distancia"); }); });
-
-    // La línea bajo "Empezar a jugar" dice cuántos alimentos trae el nivel elegido.
-    var NIVEL_CANTIDAD = { facil: 12, medio: 14, dificil: 15 };
-    function pintarFacts() {
-      var f = $("config-facts");
-      if (f) f.textContent = NIVEL_CANTIDAD[nivel] + " alimentos por partida · tu tiempo corre · 5 estrellas por ganar";
+    /* ---------- Sonido (Web Audio, sin archivos; se activa al primer toque) ---------- */
+    var Sonido = {
+      ctx: null,
+      on: true,
+      ensure: function () {
+        if (!this.ctx) {
+          var AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          this.ctx = new AC();
+        }
+        if (this.ctx.state === "suspended") this.ctx.resume();
+      },
+      tono: function (freq, dur, tipo, vol, cuando) {
+        if (!this.on || !this.ctx) return;
+        try {
+          var t0 = this.ctx.currentTime + (cuando || 0);
+          var o = this.ctx.createOscillator();
+          var g = this.ctx.createGain();
+          o.type = tipo || "sine";
+          o.frequency.setValueAtTime(freq, t0);
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(vol || 0.18, t0 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+          o.connect(g); g.connect(this.ctx.destination);
+          o.start(t0); o.stop(t0 + dur + 0.05);
+        } catch (e) { /* sin sonido en este navegador, el juego sigue */ }
+      },
+      bien: function () { this.tono(523.25, 0.14, "triangle", 0.22, 0); this.tono(659.25, 0.14, "triangle", 0.22, 0.09); this.tono(783.99, 0.22, "triangle", 0.22, 0.18); },
+      casi: function () { this.tono(392, 0.18, "sine", 0.16, 0); this.tono(329.63, 0.28, "sine", 0.14, 0.14); },
+      racha: function () { this.tono(880, 0.08, "triangle", 0.18, 0); this.tono(1174.66, 0.12, "triangle", 0.18, 0.07); },
+      logro: function () { var n = [523.25, 659.25, 783.99, 1046.5]; for (var i = 0; i < n.length; i++) this.tono(n[i], 0.22, "triangle", 0.22, i * 0.11); },
+      tick: function () { this.tono(1200, 0.05, "square", 0.05, 0); }
+    };
+    try { Sonido.on = localStorage.getItem(LS_SONIDO) !== "off"; } catch (e) { Sonido.on = true; }
+    function pintarSonido() {
+      var ini = $("btn-sonido-inicio");
+      if (ini) { ini.textContent = Sonido.on ? "🔊 Sonido: sí" : "🔇 Sonido: no"; ini.setAttribute("aria-pressed", Sonido.on ? "true" : "false"); }
+      var jug = $("btn-sonido-juego");
+      if (jug) { jug.textContent = Sonido.on ? "🔊" : "🔇"; jug.setAttribute("aria-pressed", Sonido.on ? "true" : "false"); }
+    }
+    function toggleSonido() {
+      Sonido.on = !Sonido.on;
+      try { localStorage.setItem(LS_SONIDO, Sonido.on ? "on" : "off"); } catch (e) {}
+      if (Sonido.on) { Sonido.ensure(); Sonido.bien(); }
+      pintarSonido();
     }
 
-    function cargarTop() { try { return JSON.parse(localStorage.getItem(TOP_KEY) || "[]"); } catch (e) { return []; } }
-    function guardarTop(list) { try { localStorage.setItem(TOP_KEY, JSON.stringify(list)); } catch (e) {} }
+    /* ---------- Estado del juego ---------- */
+    var orden = [];
+    var idx = 0;
+    var puntos = 0;
+    var aciertos = 0;
+    var racha = 0;
+    var mejorRacha = 0;
+    var respuestas = [];
+    var insigniasGanadas = [];
+    var timerId = null;
+    var segundosRestantes = SEGUNDOS;
+    var respondido = false;
+    var inicioRonda = 0;
+    var ultimoResultado = null;
+    var ultimoGuardado = null;
+    var vistaActual = "vista-inicio";
+    var vistaAntesDeGuia = "vista-inicio";
+    var nombreGuardado = "";
+    try { nombreGuardado = localStorage.getItem(LS_NOMBRE) || ""; } catch (e) {}
+
+    /* ---------- Top 10 (guardado en el dispositivo) ---------- */
+    function cargarTop() {
+      try { var l = JSON.parse(localStorage.getItem(LS_TOP) || "[]"); return Array.isArray(l) ? l : []; } catch (e) { return []; }
+    }
+    function guardarTop(list) { try { localStorage.setItem(LS_TOP, JSON.stringify(list)); } catch (e) {} }
+    function calificaTop(p) {
+      var list = cargarTop();
+      if (list.length < 10) return p > 0;
+      return p > 0 && p > list[list.length - 1].puntos;
+    }
     function pintarTop() {
       var list = cargarTop();
-      var html = list.length ? "" : "<li>Todavía no hay puntajes guardados. ¡Sé la primera persona en el Top 10!</li>";
-      list.forEach(function (it, i) {
-        html += "<li><span>" + (i + 1) + ". " + esc(it.nombre) + " · " + esc(it.nivel) + "</span><span>" + it.puntos + " aciertos · " + esc(it.tiempo) + "</span></li>";
-      });
-      $("top10-lista").innerHTML = html;
-      var l2 = $("top10-lista-2"); if (l2) l2.innerHTML = html;
+      var html;
+      if (!list.length) {
+        html = '<p class="top10-note">Aún no hay puntajes guardados en este dispositivo. ¡Sé la primera persona en el Top 10!</p>';
+      } else {
+        html = '<table class="top10-table"><thead><tr><th>#</th><th>Nombre</th><th class="num">Aciertos</th><th class="num">Puntos</th><th class="num">Tiempo</th></tr></thead><tbody>' +
+          list.map(function (e, i) {
+            var esYo = ultimoGuardado && e.nombre === ultimoGuardado.nombre && e.puntos === ultimoGuardado.puntos && e.segundos === ultimoGuardado.segundos;
+            return '<tr' + (esYo ? ' class="me"' : "") + '><td class="pos">' + (i + 1) + '</td><td>' + esc(e.nombre) + '</td><td class="num">' + (e.aciertos || 0) + '/' + (e.total || 12) + '</td><td class="num">' + e.puntos + '</td><td class="num">' + esc(e.tiempo || fmtTiempo(e.segundos || 0)) + '</td></tr>';
+          }).join("") + '</tbody></table>';
+      }
+      $("top10-inicio").innerHTML = '<h2 class="config-label">🏆 Top 10 de mejores puntajes</h2>' + html + '<p class="top10-note">Guardado solo en este dispositivo.</p>';
+      $("top10-resultado").innerHTML = '<h2 class="config-label">🏆 Top 10 de mejores puntajes</h2>' + html;
     }
-    pintarTop();
-    pintarFacts();
 
-    // Top 10 que sí o sí debes dominar (los que más confunden, con su porqué).
-    var TOP10_MAESTRO = [
-      { n: "Jugo de naranja", por: "Parece sano, pero sin la fibra de la fruta es casi como el refresco: rojo." },
-      { n: "Barrita de granola", por: "Dice “saludable” en la caja, pero muchas traen mucha azúcar: amarillo." },
-      { n: "Yogur con fruta", por: "El de sabor trae azúcar añadida: amarillo, no verde." },
-      { n: "Palomitas de cine", por: "Con mantequilla y sal se van a rojo; las naturales, sin nada, son amarillo." },
-      { n: "Jugo de caja", por: "Azúcar sin fibra: rojo, aunque diga “100% jugo”." },
-      { n: "Cereal azucarado", por: "El desayuno dulce de todos los días no es verde: rojo." },
-      { n: "Galletas maría", por: "Se ven inocentes, pero son azúcar con harina: amarillo." },
-      { n: "Refresco light", por: "Sin azúcar, pero sigue siendo refresco: amarillo, no verde." },
-      { n: "Yogur natural sin azúcar", por: "Verde: proteína y calcio sin azúcar añadida." },
-      { n: "Avena natural", por: "Verde: fibra que llena y energía tranquila." }
-    ];
-    (function pintarTop10Maestro() {
-      var html = "";
-      TOP10_MAESTRO.forEach(function (it, i) {
-        var f = null;
-        SEMAFORO_ALIMENTOS.forEach(function (x) { if (x.n === it.n) f = x; });
-        if (!f) return;
-        html += '<li><span class="rank">' + (i + 1) + '</span>' +
-          '<img src="' + esc(f.foto) + '" alt="" loading="lazy">' +
-          '<div><span class="tm-name">' + esc(f.n) + ' <span class="dot dot--' + f.color + '"></span>' + nombreColor(f.color) + '</span>' +
-          '<span class="tm-why">' + esc(it.por) + '</span></div></li>';
+    /* ---------- Vistas ---------- */
+    function mostrarVista(id) {
+      ["vista-inicio", "vista-juego", "vista-resultado", "vista-guia"].forEach(function (v) {
+        $(v).classList.toggle("hidden", v !== id);
       });
-      $("top10-master").innerHTML = html;
-    })();
+      vistaActual = id;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
 
-    // Guía completa: los 41 alimentos por color.
-    (function pintarGuia() {
-      var grupos = { verde: [], amarillo: [], rojo: [] };
-      SEMAFORO_ALIMENTOS.forEach(function (f) { grupos[f.color].push(f); });
-      var titulos = { verde: "🟢 Verde · Seguido, casi diario", amarillo: "🟡 Amarillo · A veces, cuidando la porción", rojo: "🔴 Rojo · De vez en cuando, antojo" };
-      var html = "";
-      ["verde", "amarillo", "rojo"].forEach(function (c) {
-        html += '<div class="guide-group"><h4>' + titulos[c] + ' (' + grupos[c].length + ')</h4><ul class="guide-list">';
-        grupos[c].forEach(function (f) {
-          html += '<li><img src="' + esc(f.foto) + '" alt="" loading="lazy"><span>' + esc(f.n) + (f.tramposo ? ' <span class="tramposo-tag">¡Tramposo!</span>' : '') + '</span></li>';
-        });
-        html += "</ul></div>";
-      });
-      $("guia-listas").innerHTML = html;
-    })();
+    /* ---------- Semáforo dibujado ---------- */
+    function pintarLuz(color) {
+      var luces = document.querySelectorAll("#semaforo-juego .light");
+      for (var i = 0; i < luces.length; i++) {
+        var el = luces[i];
+        el.classList.remove("on-red", "on-yellow", "on-green");
+        if (color === "rojo" && el.classList.contains("l-rojo")) el.classList.add("on-red");
+        if (color === "amarillo" && el.classList.contains("l-amarillo")) el.classList.add("on-yellow");
+        if (color === "verde" && el.classList.contains("l-verde")) el.classList.add("on-green");
+      }
+      var minis = document.querySelectorAll("#hud-luz i");
+      for (var j = 0; j < minis.length; j++) {
+        var m = minis[j];
+        m.classList.remove("on-r", "on-y", "on-g");
+        var d = m.getAttribute("data-luz");
+        if (color === d) m.classList.add(d === "rojo" ? "on-r" : d === "amarillo" ? "on-y" : "on-g");
+      }
+    }
+    function sacudirSemaforo() {
+      var t = $("semaforo-juego");
+      t.classList.remove("shake");
+      void t.offsetWidth;
+      t.classList.add("shake");
+      setTimeout(function () { t.classList.remove("shake"); }, 500);
+    }
 
-    $("btn-guia").addEventListener("click", function () {
-      var g = $("guia-completa");
-      var abierto = g.classList.toggle("hidden") === false;
-      this.setAttribute("aria-expanded", abierto ? "true" : "false");
-      this.textContent = abierto ? "Ocultar guía" : "Ver guía completa";
-      if (abierto) g.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-
-    function nombreNivelInsig(n) {
-      return n <= 2 ? "Nivel 1 · Semilla" : n <= 5 ? "Nivel 2 · Brote" : n <= 8 ? "Nivel 3 · Hoja" : n <= 11 ? "Nivel 4 · Flor" : "Nivel 5 · Árbol";
+    /* ---------- Insignias ---------- */
+    function ganarInsignia(id) {
+      if (insigniasGanadas.indexOf(id) === -1) { insigniasGanadas.push(id); pintarInsignias(); }
     }
     function pintarInsignias() {
-      var ganadas = Math.min(6, Math.floor(aciertos / 2));
-      var slots = document.querySelectorAll("#sema-insignias .badge-slot");
-      slots.forEach(function (s, i) { s.classList.toggle("won", i < ganadas); });
+      $("insignias").innerHTML = INSIGNIAS.map(function (b) {
+        var won = insigniasGanadas.indexOf(b.id) !== -1;
+        return '<span class="badge-slot' + (won ? " won" : "") + '" title="' + esc(b.titulo + ": " + b.desc) + '">' + (won ? b.emoji : "") + '</span>';
+      }).join("");
     }
-    function pintarMiniLuz(color) {
-      document.querySelectorAll("#sema-minilight i").forEach(function (el) {
-        var c = el.getAttribute("data-luz");
-        el.className = color === c ? "on-" + (c === "rojo" ? "r" : c === "amarillo" ? "y" : "g") : "";
-      });
-      if (color) Sonido.luz();
+
+    /* ---------- Temporizador (10 s por alimento) ---------- */
+    function actualizarTimer(restante) {
+      segundosRestantes = restante;
+      $("hud-tiempo").textContent = Math.ceil(restante);
+      $("timer-segundos").textContent = Math.ceil(restante);
+      $("timer-fill").style.width = Math.max(0, restante / SEGUNDOS * 100) + "%";
+      $("timer-wrap").classList.toggle("low", restante <= 3);
     }
-    function empezar() {
-      var alimentos = SEMAFORO_ALIMENTOS.filter(function (f) { return f.nivel === nivel; });
-      var codigoIngresado = ($("codigo-entrada").value || "").trim();
-      if (reto === "distancia" && codigoIngresado) {
-        var parsed = /^SEMA-([FMD])-([0-9A-Z]{4})$/.exec(codigoIngresado.toUpperCase());
-        if (!parsed) { alert("Ese código no se reconoce. Revisa que sea como SEMA-F-2K9Q."); return; }
-        nivel = nivelDeChar(parsed[1]);
-        seedActual = parseInt(parsed[2], 36);
-        codigoActual = codigoIngresado.toUpperCase();
-      } else {
-        seedActual = Math.floor(Math.random() * 36 * 36 * 36 * 36);
-        codigoActual = reto === "distancia" ? ("SEMA-" + nivelChar(nivel) + "-" + seedActual.toString(36).toUpperCase().padStart(4, "0")) : "";
-      }
-      alimentos = SEMAFORO_ALIMENTOS.filter(function (f) { return f.nivel === nivel; });
-      orden = shuffle(alimentos, seedActual);
-      idx = 0; aciertos = 0; respuestas = []; segundos = 0; jugador = 1; puntosJ1 = null; tiempoJ1 = null; glucosaHecha = false; racha = 0;
-      $("res-glucosa-fb").textContent = "";
-      document.querySelectorAll("[data-glucosa]").forEach(function (b) { b.classList.remove("active"); b.disabled = false; });
-      $("vista-config").classList.add("hidden");
-      $("vista-resultados").classList.add("hidden");
-      $("vista-juego").classList.remove("hidden");
-      if (codigoActual) {
-        var aviso = document.createElement("div");
-        aviso.className = "code-box";
-        aviso.textContent = "Tu código de reto: " + codigoActual + " — pásaselo a tu retador para que juegue con los mismos alimentos.";
-        $("vista-juego").insertBefore(aviso, $("vista-juego").firstChild);
-      }
+    function iniciarTemporizador() {
       clearInterval(timerId);
-      timerId = setInterval(function () { segundos++; $("sema-tiempo").textContent = fmtTiempo(segundos); }, 1000);
+      var inicio = Date.now();
+      var ultimoSegundo = SEGUNDOS;
+      actualizarTimer(SEGUNDOS);
+      timerId = setInterval(function () {
+        var restante = SEGUNDOS - (Date.now() - inicio) / 1000;
+        if (restante <= 0) { clearInterval(timerId); actualizarTimer(0); tiempoAgotado(); return; }
+        var entero = Math.ceil(restante);
+        if (entero <= 3 && entero !== ultimoSegundo) Sonido.tick();
+        ultimoSegundo = entero;
+        actualizarTimer(restante);
+      }, 100);
+    }
+
+    /* ---------- Flujo del juego ---------- */
+    function empezar() {
+      Sonido.ensure();
+      orden = shuffle(SEMAFORO_ALIMENTOS).slice(0, RONDA);
+      idx = 0; puntos = 0; aciertos = 0; racha = 0; mejorRacha = 0;
+      respuestas = []; insigniasGanadas = [];
+      inicioRonda = Date.now();
+      ultimoGuardado = null;
+      $("res-guardar-nota").textContent = "";
+      $("share-nota").textContent = "";
+      pintarInsignias();
+      mostrarVista("vista-juego");
       renderComida();
     }
 
     function renderComida() {
       respondido = false;
       var f = orden[idx];
-      $("sema-progreso").textContent = (reto === "mismo" ? "Jugador " + jugador + " · " : "") + "Alimento " + (idx + 1) + " de " + orden.length + " · " + Math.round(idx / orden.length * 100) + "% del camino";
-      $("sema-barra").style.width = Math.round(idx / orden.length * 100) + "%";
-      $("sema-aciertos").textContent = aciertos;
-      $("sema-puntos").textContent = aciertos;
-      $("sema-racha").textContent = racha;
-      $("sema-nivel").textContent = nombreNivelInsig(aciertos);
-      $("sema-tag").textContent = "Nivel " + nombreNivel(nivel);
-      $("sema-tiempo").textContent = fmtTiempo(segundos);
-      pintarInsignias();
-      pintarMiniLuz(null);
-      var img = $("sema-foto");
-      img.style.display = "none";
-      img.removeAttribute("src");
-      img.alt = "";
-      var pre = new Image();
-      pre.onload = function () { img.src = f.foto; img.alt = f.n; img.style.display = "block"; };
-      pre.onerror = function () { img.style.display = "none"; };
-      pre.src = f.foto;
-      $("sema-nombre").textContent = f.n;
-      $("sema-tramposo").textContent = "";
-      $("sema-feedback").innerHTML = "";
-      document.querySelectorAll(".sema-btn").forEach(function (b) { b.disabled = false; });
-      // Que la tarjeta con la foto quede completa debajo del bloque fijo.
-      var tarjeta = document.querySelector(".sema-play-card");
-      if (tarjeta) tarjeta.scrollIntoView({ behavior: "smooth", block: "start" });
+      var img = $("foto-alimento");
+      var fb = $("foto-fallback");
+      fb.classList.add("hidden");
+      fb.textContent = f.n;
+      img.classList.remove("hidden");
+      img.onerror = function () { img.classList.add("hidden"); fb.classList.remove("hidden"); };
+      img.src = f.foto;
+      img.alt = "Foto de " + f.n;
+      $("nombre-alimento").textContent = f.n;
+      var botones = document.querySelectorAll("#botones-color .sema-btn");
+      for (var i = 0; i < botones.length; i++) {
+        botones[i].disabled = false;
+        botones[i].classList.remove("correcto", "erroneo");
+      }
+      $("feedback").classList.add("hidden");
+      $("fila-siguiente").classList.add("hidden");
+      pintarLuz(null);
+      $("progreso-texto").textContent = "Alimento " + (idx + 1) + " de " + orden.length + " · " + puntos + " puntos";
+      $("progreso-barra").style.width = Math.round((idx / orden.length) * 100) + "%";
+      $("hud-puntos").textContent = puntos;
+      $("hud-racha").textContent = racha;
+      iniciarTemporizador();
     }
 
-    document.querySelectorAll(".sema-btn").forEach(function (b) {
-      b.addEventListener("click", function () {
-        if (respondido) return;
-        respondido = true;
-        var f = orden[idx];
-        var elegido = b.getAttribute("data-color");
-        var ok = elegido === f.color;
-        if (ok) { aciertos++; racha++; Sonido.correcto(); } else { racha = 0; Sonido.error(); }
-        pintarMiniLuz(f.color);
-        $("sema-puntos").textContent = aciertos;
-        $("sema-racha").textContent = racha;
-        $("sema-nivel").textContent = nombreNivelInsig(aciertos);
-        pintarInsignias();
-        respuestas.push({ f: f, elegido: elegido, ok: ok });
-        document.querySelectorAll(".sema-btn").forEach(function (x) { x.disabled = true; });
-        var fb = $("sema-feedback");
-        var titulo = ok ? (modo === "ninos" ? "¡Muy bien!" : "¡Correcto!") : (modo === "ninos" ? "Casi, casi." : "No pasa nada, así se aprende.");
-        var cuerpo = ok ? f.tip : ("Este alimento es <strong>" + nombreColor(f.color) + "</strong>. " + f.tip);
-        var dato = (modo === "adultos" && f.dato) ? '<p class="dato">' + esc(f.dato) + '</p>' : "";
-        var sig = idx + 1 < orden.length ? "Siguiente alimento" : "Ver mis resultados";
-        fb.innerHTML = '<div class="sema-feedback ' + (ok ? "ok" : "no") + '"><p><strong>' + titulo + '</strong></p><p>' + cuerpo + '</p>' + dato +
-          '<div class="share-row"><button class="btn btn-primary" id="btn-siguiente">' + sig + '</button></div></div>';
-        $("sema-aciertos").textContent = aciertos;
-        $("btn-siguiente").addEventListener("click", function () {
-          idx++;
-          if (idx >= orden.length) terminar(); else renderComida();
-        });
-      });
-    });
+    function mostrarSiguiente() {
+      $("btn-siguiente").textContent = (idx + 1 >= orden.length) ? "Ver mi resultado →" : "Siguiente alimento →";
+      $("fila-siguiente").classList.remove("hidden");
+      $("btn-siguiente").focus();
+    }
 
-    function estrellas(n, total) {
-      var pct = total ? n / total : 0;
+    function responder(colorElegido) {
+      if (respondido) return;
+      respondido = true;
+      clearInterval(timerId);
+      var f = orden[idx];
+      var usados = SEGUNDOS - segundosRestantes;
+      var ok = colorElegido === f.color;
+      var ganados = 0;
+      var desglose = "";
+      if (ok) {
+        aciertos++;
+        racha++;
+        if (racha > mejorRacha) mejorRacha = racha;
+        var base = 100;
+        var rapidez = Math.round(segundosRestantes) * 10;
+        var bonusRacha = (racha - 1) * 10;
+        var bonusTrampa = f.tramposo ? 50 : 0;
+        ganados = base + rapidez + bonusRacha + bonusTrampa;
+        puntos += ganados;
+        desglose = "+" + base + " por acertar" +
+          (rapidez > 0 ? " · +" + rapidez + " por rapidez" : "") +
+          (bonusRacha > 0 ? " · +" + bonusRacha + " por racha ×" + racha : "") +
+          (bonusTrampa ? " · +50 ¡tramposo!" : "") +
+          " = +" + ganados + " puntos";
+        if (aciertos === 1) ganarInsignia("primera");
+        if (racha === 3) ganarInsignia("racha3");
+        if (racha === 5) ganarInsignia("racha5");
+        if (segundosRestantes >= 7) { ganarInsignia("relampago"); Sonido.racha(); }
+        if (f.tramposo) ganarInsignia("tramposo");
+        Sonido.bien();
+      } else {
+        racha = 0;
+        Sonido.casi();
+      }
+      respuestas.push({ f: f, ok: ok, elegido: colorElegido, usados: usados, ganados: ganados, tiempoAgotado: false });
+      pintarLuz(f.color);
+      var botones = document.querySelectorAll("#botones-color .sema-btn");
+      for (var i = 0; i < botones.length; i++) {
+        var b = botones[i];
+        b.disabled = true;
+        if (b.getAttribute("data-color") === f.color) b.classList.add("correcto");
+        if (!ok && b.getAttribute("data-color") === colorElegido) b.classList.add("erroneo");
+      }
+      if (!ok) sacudirSemaforo();
+      var fbEl = $("feedback");
+      fbEl.classList.remove("hidden", "ok", "no");
+      if (ok) {
+        fbEl.classList.add("ok");
+        fbEl.innerHTML = '<p class="fb-titulo">¡Correcto! Era ' + COLORES[f.color].nombre + ' ' + COLORES[f.color].emoji + '</p>' +
+          '<p class="fb-puntos">' + desglose + '</p>' +
+          '<p>' + esc(f.tip) + '</p>' +
+          (f.dato ? '<p class="dato">' + esc(f.dato) + '</p>' : "") +
+          (usados <= 3 ? '<p>⚡ ¡Rapidísimo! Contestaste en ' + usados.toFixed(1) + ' segundos.</p>' : "");
+      } else {
+        fbEl.classList.add("no");
+        fbEl.innerHTML = '<p class="fb-titulo">¡Casi! Era ' + COLORES[f.color].nombre + ' ' + COLORES[f.color].emoji + '</p>' +
+          '<p>Elegiste ' + COLORES[colorElegido].nombre + '. ' + esc(f.tip) + '</p>' +
+          (f.dato ? '<p class="dato">' + esc(f.dato) + '</p>' : "");
+      }
+      $("hud-puntos").textContent = puntos;
+      $("hud-racha").textContent = racha;
+      $("progreso-texto").textContent = "Alimento " + (idx + 1) + " de " + orden.length + " · " + puntos + " puntos";
+      mostrarSiguiente();
+    }
+
+    function tiempoAgotado() {
+      if (respondido) return;
+      respondido = true;
+      var f = orden[idx];
+      racha = 0;
+      Sonido.casi();
+      respuestas.push({ f: f, ok: false, elegido: null, usados: SEGUNDOS, ganados: 0, tiempoAgotado: true });
+      pintarLuz(f.color);
+      var botones = document.querySelectorAll("#botones-color .sema-btn");
+      for (var i = 0; i < botones.length; i++) {
+        var b = botones[i];
+        b.disabled = true;
+        if (b.getAttribute("data-color") === f.color) b.classList.add("correcto");
+      }
+      sacudirSemaforo();
+      var fbEl = $("feedback");
+      fbEl.classList.remove("hidden", "ok", "no");
+      fbEl.classList.add("no");
+      fbEl.innerHTML = '<p class="fb-titulo">¡Se acabó el tiempo! Era ' + COLORES[f.color].nombre + ' ' + COLORES[f.color].emoji + '</p>' +
+        '<p>' + esc(f.tip) + '</p>' +
+        (f.dato ? '<p class="dato">' + esc(f.dato) + '</p>' : "");
+      $("hud-racha").textContent = racha;
+      mostrarSiguiente();
+    }
+
+    function siguiente() {
+      idx++;
+      if (idx >= orden.length) { terminar(); return; }
+      renderComida();
+      $("tarjeta-juego").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function estrellas(a, total) {
+      var pct = total ? a / total : 0;
       var num = pct >= 0.9 ? 5 : pct >= 0.75 ? 4 : pct >= 0.6 ? 3 : pct >= 0.4 ? 2 : 1;
       var s = "";
       for (var i = 1; i <= 5; i++) s += '<span class="' + (i <= num ? "" : "off") + '">★</span>';
@@ -565,83 +715,295 @@
 
     function terminar() {
       clearInterval(timerId);
-      $("vista-juego").classList.add("hidden");
-      $("vista-resultados").classList.remove("hidden");
       var total = orden.length;
+      var segundosTotales = Math.round((Date.now() - inicioRonda) / 1000);
       var est = estrellas(aciertos, total);
+      var titulo = aciertos === total ? "¡Semáforo de 10!" :
+        aciertos >= 10 ? "¡Muy buen ojo!" :
+        aciertos >= 8 ? "¡Buen ritmo!" :
+        aciertos >= 6 ? "¡Vas bien!" : "¡Buen comienzo!";
+      ultimoResultado = { aciertos: aciertos, total: total, puntos: puntos, racha: mejorRacha, segundos: segundosTotales, titulo: titulo, estrellas: est.num };
+      if (aciertos === total) ganarInsignia("perfecto");
+
+      var porColor = { verde: { bien: 0, total: 0 }, amarillo: { bien: 0, total: 0 }, rojo: { bien: 0, total: 0 } };
+      respuestas.forEach(function (r) { porColor[r.f.color].total++; if (r.ok) porColor[r.f.color].bien++; });
+      var fallados = respuestas.filter(function (r) { return !r.ok; });
+
+      $("res-titulo").textContent = titulo;
       $("res-estrellas").innerHTML = est.html;
-      $("res-puntos").textContent = aciertos + " de " + total + " aciertos · Nivel " + nombreNivel(nivel);
-      $("res-tiempo").textContent = "Tiempo: " + fmtTiempo(segundos) + " (segundos reales)";
-      $("res-titulo").textContent = aciertos === total ? "¡Perfecto! ¡Todas bien!" : aciertos >= total * 0.75 ? "¡Muy bien!" : aciertos >= total * 0.5 ? "¡Buen intento!" : "¡Buen comienzo! A seguir practicando.";
-      var repaso = respuestas.map(function (r) {
+      $("res-resumen").textContent = aciertos + " de " + total + " aciertos · " + puntos + " puntos · " + fmtTiempo(segundosTotales);
+      $("res-stats").innerHTML =
+        '<div class="res-stat"><div class="stat-label">Aciertos</div><div class="stat-value">' + aciertos + ' / ' + total + '</div></div>' +
+        '<div class="res-stat"><div class="stat-label">Puntos</div><div class="stat-value">' + puntos + '</div></div>' +
+        '<div class="res-stat"><div class="stat-label">Mejor racha</div><div class="stat-value">🔥 ' + mejorRacha + '</div></div>' +
+        '<div class="res-stat"><div class="stat-label">Tiempo total</div><div class="stat-value">' + fmtTiempo(segundosTotales) + '</div></div>';
+
+      var lineaColor = function (c) {
+        var p = porColor[c];
+        var extra = p.total > 0 && p.bien === p.total ? " ¡Todos!" : "";
+        return COLORES[c].emoji + " " + COLORES[c].nombre + ": " + p.bien + " de " + p.total + extra;
+      };
+      var bienHtml = "<p>" + lineaColor("verde") + "<br>" + lineaColor("amarillo") + "<br>" + lineaColor("rojo") + "</p>" +
+        (mejorRacha >= 3 ? "<p>Tu mejor racha fue de " + mejorRacha + " aciertos seguidos. 🔥</p>" : "");
+      var practicaHtml = fallados.length
+        ? "<p>Te fallaron " + fallados.length + ": " + fallados.map(function (r) { return esc(r.f.n) + " (" + COLORES[r.f.color].nombre + ")"; }).join(", ") + ". Míralos en el repaso de abajo y en la guía.</p>"
+        : "<p>¡No fallaste ninguno! 🎉</p>";
+      var tipsHtml = "<p>🟢 " + TIPS_COLOR.verde + "<br>🟡 " + TIPS_COLOR.amarillo + "<br>🔴 " + TIPS_COLOR.rojo + "</p>";
+      $("res-feedback").innerHTML =
+        '<div class="fb-box fb-box--bien"><h3>Lo que salió bien</h3>' + bienHtml + '</div>' +
+        '<div class="fb-box fb-box--practica"><h3>A practicar</h3>' + practicaHtml + '</div>' +
+        '<div class="fb-box fb-box--tips"><h3>Un tip para tu semana</h3>' + tipsHtml + '</div>';
+
+      $("res-repaso").innerHTML = respuestas.map(function (r) {
         return '<div class="review-item"><span class="mark ' + (r.ok ? "ok" : "no") + '">' + (r.ok ? "✓" : "✕") + '</span>' +
           '<img src="' + esc(r.f.foto) + '" alt="" loading="lazy">' +
           '<div class="r-body"><strong>' + esc(r.f.n) + '</strong>' +
-          '<span><span class="dot dot--' + r.f.color + '"></span>' + nombreColor(r.f.color) + (r.f.tramposo ? ' · <strong style="color:var(--pink)">¡Tramposo!</strong>' : '') + '</span><br>' +
+          '<span><span class="dot dot--' + r.f.color + '"></span>' + COLORES[r.f.color].nombre + " " + COLORES[r.f.color].frase +
+          (r.f.tramposo ? ' · <strong style="color:var(--pink)">¡Tramposo!</strong>' : "") +
+          (r.ok && r.ganados ? ' · +' + r.ganados + ' pts' : "") +
+          (r.tiempoAgotado ? ' · se acabó el tiempo' : "") + '</span><br>' +
           '<span>' + esc(r.f.tip) + '</span></div></div>';
       }).join("");
-      $("res-repaso").innerHTML = repaso;
-      var versus = $("res-versus");
-      if (reto === "mismo" && jugador === 1) {
-        puntosJ1 = aciertos; tiempoJ1 = segundos;
-        versus.innerHTML = '<div class="tip-box"><strong>Turno del Jugador 2:</strong> el Jugador 1 hizo ' + puntosJ1 + ' aciertos en ' + fmtTiempo(tiempoJ1) + '. Ahora juega el Jugador 2 con los mismos alimentos.</div>' +
-          '<div class="share-row"><button class="btn btn-primary" id="btn-j2">Jugar como Jugador 2</button></div>';
-        $("btn-j2").addEventListener("click", function () {
-          jugador = 2; idx = 0; aciertos = 0; respuestas = []; segundos = 0; racha = 0;
-          $("vista-resultados").classList.add("hidden");
-          $("vista-juego").classList.remove("hidden");
-          clearInterval(timerId);
-          timerId = setInterval(function () { segundos++; $("sema-tiempo").textContent = fmtTiempo(segundos); }, 1000);
-          renderComida();
-        });
-      } else if (reto === "mismo" && jugador === 2) {
-        var ganador = aciertos > puntosJ1 ? "Jugador 2" : aciertos < puntosJ1 ? "Jugador 1" : "¡Empate!";
-        versus.innerHTML = '<div class="tip-box"><strong>Resultado del reto:</strong> Jugador 1: ' + puntosJ1 + ' aciertos en ' + fmtTiempo(tiempoJ1) + ' · Jugador 2: ' + aciertos + ' aciertos en ' + fmtTiempo(segundos) + '. <strong>' + ganador + '</strong></div>';
-      } else if (reto === "distancia" && codigoActual) {
-        versus.innerHTML = '<div class="tip-box"><strong>Reto a distancia:</strong> tu código fue ' + esc(codigoActual) + '. Pásale tu puntaje (' + aciertos + ' aciertos en ' + fmtTiempo(segundos) + ') a tu retador por WhatsApp para comparar.</div>';
-      } else { versus.innerHTML = ""; }
+
+      var top = cargarTop();
+      var mejorPrevio = top.length ? top[0].puntos : 0;
+      var esRecord = puntos > 0 && puntos > mejorPrevio;
+      $("res-mejor").textContent = esRecord
+        ? "🎉 ¡Nuevo récord personal!" + (top.length ? " Antes tu mejor era " + mejorPrevio + " puntos." : "")
+        : (top.length ? "Tu mejor puntaje guardado: " + mejorPrevio + " puntos." : "");
+
+      var califica = calificaTop(puntos);
+      $("res-guardar").classList.toggle("hidden", !califica);
+      if (califica) {
+        $("res-nombre").value = nombreGuardado;
+        $("btn-guardar-top").disabled = false;
+        $("btn-guardar-top").textContent = "Guardar mi puntaje en el Top 10";
+      }
       pintarTop();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      Sonido.logro();
+      mostrarVista("vista-resultado");
     }
 
-    document.querySelectorAll("[data-glucosa]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        if (glucosaHecha) return;
-        glucosaHecha = true;
-        var ok = b.getAttribute("data-glucosa") === "15";
-        b.classList.add("active");
-        document.querySelectorAll("[data-glucosa]").forEach(function (x) { x.disabled = true; });
-        $("res-glucosa-fb").textContent = ok
-          ? "¡Exacto! 1 tortilla de maíz (1 equivalente) = 15 g de carbohidratos. ¡Te ganaste una estrella extra!"
-          : "Casi: 1 tortilla de maíz (1 equivalente) = 15 g de carbohidratos. El de 30 g serían 2 tortillas.";
-        if (ok) $("res-estrellas").innerHTML += ' <span title="Estrella extra del reto de glucosa">★</span>';
-      });
-    });
+    /* ---------- Guía completa ---------- */
+    function renderGuia() {
+      var grupos = [["verde", "Verde — de seguido"], ["amarillo", "Amarillo — de a veces"], ["rojo", "Rojo — de vez en cuando"]];
+      $("guia-grupos").innerHTML = grupos.map(function (g) {
+        var color = g[0], titulo = g[1];
+        var lista = SEMAFORO_ALIMENTOS.filter(function (a) { return a.color === color; });
+        var items = lista.map(function (a) {
+          return '<li><img src="' + esc(a.foto) + '" alt="" loading="lazy"><span class="g-text"><strong>' + esc(a.n) +
+            (a.tramposo ? ' <span class="tramposo-tag">🪤 tramposo</span>' : "") +
+            '</strong><span class="guide-tip">' + esc(a.tip) + '</span></span></li>';
+        }).join("");
+        return '<div class="guide-group"><h4><span class="dot dot--' + color + '"></span>' + titulo + ' <span class="guide-count">(' + lista.length + ')</span></h4><ul class="guide-list">' + items + '</ul></div>';
+      }).join("");
+    }
+    function abrirGuia() { vistaAntesDeGuia = vistaActual; renderGuia(); mostrarVista("vista-guia"); }
 
+
+    /* ---------- Tarjeta de resultado en canvas (sin fotos externas: no se contamina) ---------- */
+    function envolverTexto(c, texto, x, y, maxAncho, altoLinea) {
+      var palabras = String(texto).split(" ");
+      var linea = "";
+      var yy = y;
+      for (var i = 0; i < palabras.length; i++) {
+        var prueba = linea ? linea + " " + palabras[i] : palabras[i];
+        if (c.measureText(prueba).width > maxAncho && linea) {
+          c.fillText(linea, x, yy);
+          linea = palabras[i];
+          yy += altoLinea;
+        } else {
+          linea = prueba;
+        }
+      }
+      if (linea) c.fillText(linea, x, yy);
+      return yy + altoLinea;
+    }
+
+    function dibujarTarjeta() {
+      var W = 1080, H = 1350;
+      var cv = document.createElement("canvas");
+      cv.width = W; cv.height = H;
+      var c = cv.getContext("2d");
+      var r = ultimoResultado;
+      c.fillStyle = "#FDF6E9"; c.fillRect(0, 0, W, H);
+      c.fillStyle = "#2F5240"; c.fillRect(0, 0, W, 150);
+      c.fillStyle = "#FFFFFF";
+      c.font = "800 44px 'Baloo 2', 'Poppins', sans-serif";
+      c.textAlign = "center";
+      c.fillText("El semáforo de los alimentos", W / 2, 92);
+      c.fillStyle = "#C2185B";
+      c.font = "700 54px Caveat, cursive";
+      c.fillText("sin prohibido, sin culpas, sin prohibiciones", W / 2, 232);
+      // Semáforo dibujado (los 3 colores encendidos, como el logo del juego)
+      var cx = W / 2, top = 268, ancho = 190, alto = 300;
+      c.fillStyle = "#263238";
+      c.beginPath();
+      if (c.roundRect) { c.roundRect(cx - ancho / 2, top, ancho, alto, 60); } else { c.rect(cx - ancho / 2, top, ancho, alto); }
+      c.fill();
+      var coloresLuz = ["#E53935", "#FDD835", "#43A047"];
+      for (var i = 0; i < 3; i++) {
+        var cy = top + 62 + i * 88;
+        c.save();
+        c.shadowColor = coloresLuz[i]; c.shadowBlur = 26;
+        c.fillStyle = coloresLuz[i];
+        c.beginPath(); c.arc(cx, cy, 44, 0, Math.PI * 2); c.fill();
+        c.restore();
+        c.fillStyle = "rgba(255,255,255,0.55)";
+        c.beginPath(); c.arc(cx - 14, cy - 14, 11, 0, Math.PI * 2); c.fill();
+      }
+      c.fillStyle = "#C9A227";
+      c.font = "64px sans-serif";
+      var estrellasTxt = "";
+      for (var s = 0; s < 5; s++) estrellasTxt += (s < r.estrellas) ? "★" : "☆";
+      c.fillText(estrellasTxt, W / 2, 668);
+      c.fillStyle = "#2F5240";
+      c.font = "800 56px 'Baloo 2', 'Poppins', sans-serif";
+      c.fillText(r.titulo, W / 2, 748);
+      c.fillStyle = "#3F5E46";
+      c.font = "600 38px Poppins, sans-serif";
+      c.fillText(r.aciertos + " de " + r.total + " aciertos  ·  " + r.puntos + " puntos", W / 2, 812);
+      c.fillText("Mejor racha: " + r.racha + "  ·  Tiempo: " + fmtTiempo(r.segundos), W / 2, 864);
+      // Caja de retroalimentación
+      c.fillStyle = "#FFFFFF";
+      c.strokeStyle = "#E5DCC0";
+      c.lineWidth = 2;
+      var cajaY = 908, cajaH = 220;
+      c.beginPath();
+      if (c.roundRect) { c.roundRect(70, cajaY, W - 140, cajaH, 26); } else { c.rect(70, cajaY, W - 140, cajaH); }
+      c.fill(); c.stroke();
+      c.fillStyle = "#2F5240";
+      c.font = "700 32px Poppins, sans-serif";
+      c.textAlign = "left";
+      c.fillText("Lo que salió bien:", 100, cajaY + 46);
+      c.fillStyle = "#3F5E46";
+      c.font = "400 29px Poppins, sans-serif";
+      var porColor = { verde: { bien: 0, total: 0 }, amarillo: { bien: 0, total: 0 }, rojo: { bien: 0, total: 0 } };
+      respuestas.forEach(function (x) { porColor[x.f.color].total++; if (x.ok) porColor[x.f.color].bien++; });
+      var lineaBien = "🟢 Verdes " + porColor.verde.bien + "/" + porColor.verde.total +
+        "   🟡 Amarillos " + porColor.amarillo.bien + "/" + porColor.amarillo.total +
+        "   🔴 Rojos " + porColor.rojo.bien + "/" + porColor.rojo.total;
+      var y = envolverTexto(c, lineaBien, 100, cajaY + 88, W - 200, 40);
+      c.fillStyle = "#2F5240";
+      c.font = "700 32px Poppins, sans-serif";
+      c.fillText("Un tip:", 100, y + 14);
+      c.fillStyle = "#3F5E46";
+      c.font = "400 29px Poppins, sans-serif";
+      var fallados = respuestas.filter(function (x) { return !x.ok; });
+      var tipTxt = fallados.length ? TIPS_COLOR[fallados[0].f.color] : TIPS_COLOR.verde;
+      envolverTexto(c, tipTxt, 100, y + 54, W - 200, 40);
+      // Pie con los datos de Carolina
+      c.fillStyle = "#2F5240"; c.fillRect(0, H - 168, W, 168);
+      c.fillStyle = "#FFFFFF";
+      c.textAlign = "center";
+      c.font = "700 34px Poppins, sans-serif";
+      c.fillText("Dulce Carolina Abarca Martínez", W / 2, H - 108);
+      c.font = "400 30px Poppins, sans-serif";
+      c.fillText("Nutrióloga clínica · Céd. Prof. 1342535", W / 2, H - 62);
+      c.fillText("@nutriologacarolinaa · WhatsApp 998 269 1057", W / 2, H - 18);
+      return cv;
+    }
+
+    function tarjetaBlob(cb) {
+      var hacer = function () {
+        try { dibujarTarjeta().toBlob(function (blob) { cb(blob); }, "image/png"); }
+        catch (e) { cb(null); }
+      };
+      if (document.fonts && document.fonts.ready) { document.fonts.ready.then(hacer, hacer); }
+      else { hacer(); }
+    }
+
+    function descargarImagen() {
+      $("share-nota").textContent = "Preparando tu imagen…";
+      tarjetaBlob(function (blob) {
+        if (!blob) { $("share-nota").textContent = "No se pudo crear la imagen en este navegador. Inténtalo de nuevo."; return; }
+        var a = document.createElement("a");
+        var url = URL.createObjectURL(blob);
+        a.href = url;
+        a.download = "semaforo-mi-resultado.png";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+        $("share-nota").textContent = "Imagen descargada. ¡Compártela donde quieras!";
+      });
+    }
+
+    function compartirInstagram() {
+      $("share-nota").textContent = "Preparando tu imagen…";
+      tarjetaBlob(function (blob) {
+        if (!blob) { $("share-nota").textContent = "No se pudo crear la imagen en este navegador."; return; }
+        var file = new File([blob], "semaforo-mi-resultado.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], title: "El semáforo de los alimentos", text: "Mi resultado en El semáforo de los alimentos 🟢🟡🔴" })
+            .then(function () { $("share-nota").textContent = "¡Compartido! Elige Instagram en el menú."; })
+            .catch(function () { $("share-nota").textContent = "Se canceló el compartir. Puedes descargar la imagen y subirla a Instagram."; });
+        } else {
+          var a = document.createElement("a");
+          var url = URL.createObjectURL(blob);
+          a.href = url;
+          a.download = "semaforo-mi-resultado.png";
+          document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+          $("share-nota").textContent = "Imagen descargada: súbela a tu historia o publicación de Instagram.";
+        }
+      });
+    }
+
+    function compartirWhatsApp() {
+      var texto = "Jugué El semáforo de los alimentos con Nutrióloga Carolina Abarca 🟢🟡🔴: " +
+        ultimoResultado.aciertos + " de " + ultimoResultado.total + " aciertos, " +
+        ultimoResultado.puntos + " puntos. ¿Te animas? " + URL_JUEGO;
+      window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank");
+    }
+
+    /* ---------- Conexiones ---------- */
+    $("btn-empezar").addEventListener("click", empezar);
+    $("btn-siguiente").addEventListener("click", siguiente);
+    $("btn-otra-vez").addEventListener("click", empezar);
+    var botonesColor = document.querySelectorAll("#botones-color .sema-btn");
+    for (var i = 0; i < botonesColor.length; i++) {
+      botonesColor[i].addEventListener("click", function () { responder(this.getAttribute("data-color")); });
+    }
+    $("btn-sonido-inicio").addEventListener("click", toggleSonido);
+    $("btn-sonido-juego").addEventListener("click", toggleSonido);
+    $("btn-guia-inicio").addEventListener("click", abrirGuia);
+    $("btn-guia-resultado").addEventListener("click", abrirGuia);
+    $("btn-guia-volver").addEventListener("click", function () { mostrarVista(vistaAntesDeGuia); });
+    $("btn-share-wa").addEventListener("click", compartirWhatsApp);
+    $("btn-share-ig").addEventListener("click", compartirInstagram);
+    $("btn-descargar").addEventListener("click", descargarImagen);
     $("btn-guardar-top").addEventListener("click", function () {
       var nombre = ($("res-nombre").value || "").trim() || "Jugador";
+      nombreGuardado = nombre;
+      try { localStorage.setItem(LS_NOMBRE, nombre); } catch (e) {}
       var list = cargarTop();
-      list.push({ nombre: nombre, puntos: aciertos, tiempo: fmtTiempo(segundos), nivel: nombreNivel(nivel), fecha: new Date().toISOString().slice(0, 10) });
-      list.sort(function (a, b) { return b.puntos - a.puntos || a.tiempo.localeCompare(b.tiempo); });
+      var entry = { nombre: nombre, puntos: puntos, aciertos: aciertos, total: orden.length, segundos: ultimoResultado.segundos, tiempo: fmtTiempo(ultimoResultado.segundos), fecha: new Date().toISOString().slice(0, 10) };
+      list.push(entry);
+      list.sort(function (a, b) {
+        if (b.puntos !== a.puntos) return b.puntos - a.puntos;
+        if ((b.aciertos || 0) !== (a.aciertos || 0)) return (b.aciertos || 0) - (a.aciertos || 0);
+        var sa = (a.segundos == null ? 99999 : a.segundos);
+        var sb = (b.segundos == null ? 99999 : b.segundos);
+        return sa - sb;
+      });
       list = list.slice(0, 10);
       guardarTop(list);
+      ultimoGuardado = entry;
+      var pos = -1;
+      for (var j = 0; j < list.length; j++) { if (list[j] === entry) { pos = j + 1; break; } }
       pintarTop();
       $("btn-guardar-top").disabled = true;
       $("btn-guardar-top").textContent = "Guardado en el Top 10";
+      $("res-guardar-nota").textContent = pos > 0 ? "¡Guardado! Quedaste en el lugar #" + pos + " del Top 10. 🎉" : "¡Guardado en el Top 10! 🎉";
     });
-    $("btn-imprimir").addEventListener("click", function () { window.print(); });
-    $("btn-otra-vez").addEventListener("click", function () {
-      $("vista-resultados").classList.add("hidden");
-      $("vista-config").classList.remove("hidden");
-      $("btn-guardar-top").disabled = false;
-      $("btn-guardar-top").textContent = "Guardar mi puntaje";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-    pintarSonidoSema();
-    document.querySelectorAll(".sound-btn-sema").forEach(function (b) {
-      b.addEventListener("click", function () { Sonido.toggle(); pintarSonidoSema(); });
-    });
-    $("btn-empezar").addEventListener("click", empezar);
+
+    /* ---------- Inicio ---------- */
+    if (typeof SEMAFORO_ALIMENTOS === "undefined" || !SEMAFORO_ALIMENTOS.length) {
+      $("btn-empezar").disabled = true;
+      $("aviso-datos").textContent = "No se pudieron cargar los alimentos. Revisa tu conexión y recarga la página.";
+    }
+    pintarSonido();
+    pintarTop();
+    pintarInsignias();
   })();
   </script>
 </body>
