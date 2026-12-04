@@ -54,9 +54,21 @@
     .sema-speed { text-align: center; font-size: 0.85rem; color: var(--muted); margin: 0 0 8px; }
     .sema-speed strong { color: var(--pink); }
 
-    /* Semáforo grande durante el juego: se sacude si la respuesta no es. */
-    .traffic-light--juego { margin: 14px auto 6px; }
-    .traffic-light--juego .light { transition: background 0.2s, box-shadow 0.2s; }
+    /* Semáforo grande durante el juego: horizontal y dentro del bloque fijo
+       superior, para que se vea completo (las 3 luces + carcasa) mientras se
+       juega, sin que lo tape el bloque fijo ni la tarjeta. Se sacude si la respuesta no es. */
+    .traffic-light--juego {
+      flex-direction: row;
+      width: fit-content;
+      max-width: 100%;
+      margin: 10px auto 2px;
+      padding: 10px 16px;
+      gap: 14px;
+      border-radius: 999px;
+    }
+    .traffic-light--juego .light { width: 38px; height: 38px; transition: background 0.2s, box-shadow 0.2s; }
+    .traffic-light--juego .light::after { width: 11px; height: 11px; top: 6px; left: 8px; }
+    .traffic-light--juego .stick { display: none; }
     .traffic-light.shake { animation: tl-shake 0.45s ease; }
     @keyframes tl-shake {
       0%, 100% { transform: translateX(0); }
@@ -120,7 +132,15 @@
     .btn-share-wa { background: #25D366; color: #fff; border: 0; }
     .btn-share-dl { background: var(--sage); color: #fff; border: 0; }
 
-    /* Guía: tip debajo de cada alimento. */
+    /* Guía: tip debajo de cada alimento. Cada grupo lleva su color en el borde
+       y en un punto junto a cada alimento, para que no se confunda de grupo. */
+    .guide-group--verde { border-left: 5px solid #43A047; background: #F1F8F1; padding: 10px 12px; border-radius: 12px; }
+    .guide-group--amarillo { border-left: 5px solid #FFC107; background: #FFFDF3; padding: 10px 12px; border-radius: 12px; }
+    .guide-group--rojo { border-left: 5px solid #E53935; background: #FDF1F1; padding: 10px 12px; border-radius: 12px; }
+    .guide-list .g-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+    .guide-list .g-dot--verde { background: #43A047; }
+    .guide-list .g-dot--amarillo { background: #FFC107; }
+    .guide-list .g-dot--rojo { background: #E53935; }
     .guide-list .g-text { line-height: 1.3; min-width: 0; }
     .guide-list .g-text strong { display: block; }
     .guide-tip { font-size: 0.8rem; color: var(--muted); line-height: 1.35; display: block; }
@@ -128,12 +148,13 @@
 
     .link-btn { background: none; border: 0; color: var(--sage); font-family: var(--font-body); font-weight: 700; font-size: 0.95rem; cursor: pointer; text-decoration: underline; padding: 6px; }
 
-    /* Lema del juego original, en letra cursiva. */
-    .sema-motto {
+    /* Lema del juego original, en letra cursiva rosa. El selector lleva
+       .page-head p para ganarle a .page-head p (css/style.css) que lo ponía verde. */
+    .page-head p.sema-motto {
       font-family: "Caveat", "Segoe Script", "Brush Script MT", cursive;
       font-size: 1.7rem;
       font-weight: 700;
-      color: var(--pink);
+      color: var(--pink, #B83684);
       margin: 12px auto 0;
       line-height: 1.15;
     }
@@ -211,7 +232,7 @@
         <p class="sema-motto">sin prohibido, sin culpas, sin prohibiciones</p>
       </div>
       <div class="traffic-light" aria-hidden="true">
-        <span class="light on-red"></span><span class="light on-yellow"></span><span class="light on-green"></span>
+        <span class="light"></span><span class="light"></span><span class="light"></span>
         <span class="stick"></span>
       </div>
       <div class="color-examples">
@@ -278,10 +299,9 @@
             <div class="progress"><i id="progreso-barra" style="width:0%"></i></div>
             <p class="sema-speed">💨 <strong>¡Más rápido, más puntos!</strong> Cada segundo que te sobra vale 10 puntos.</p>
             <div class="badges-row" id="insignias"></div>
-          </div>
-          <div class="traffic-light traffic-light--juego" id="semaforo-juego" aria-hidden="true">
-            <span class="light l-rojo"></span><span class="light l-amarillo"></span><span class="light l-verde"></span>
-            <span class="stick"></span>
+            <div class="traffic-light traffic-light--juego" id="semaforo-juego" aria-hidden="true">
+              <span class="light l-rojo"></span><span class="light l-amarillo"></span><span class="light l-verde"></span>
+            </div>
           </div>
           <div class="sema-play-card" id="tarjeta-juego">
             <img class="sema-photo" id="foto-alimento" src="" alt="">
@@ -791,11 +811,11 @@
         var color = g[0], titulo = g[1];
         var lista = SEMAFORO_ALIMENTOS.filter(function (a) { return a.color === color; });
         var items = lista.map(function (a) {
-          return '<li><img src="' + esc(a.foto) + '" alt="" loading="lazy"><span class="g-text"><strong>' + esc(a.n) +
+          return '<li><img src="' + esc(a.foto) + '" alt="" loading="lazy"><span class="g-text"><strong><span class="g-dot g-dot--' + color + '" aria-hidden="true"></span>' + esc(a.n) +
             (a.tramposo ? ' <span class="tramposo-tag">🪤 tramposo</span>' : "") +
             '</strong><span class="guide-tip">' + esc(a.tip) + '</span></span></li>';
         }).join("");
-        return '<div class="guide-group"><h4><span class="dot dot--' + color + '"></span>' + titulo + ' <span class="guide-count">(' + lista.length + ')</span></h4><ul class="guide-list">' + items + '</ul></div>';
+        return '<div class="guide-group guide-group--' + color + '"><h4><span class="dot dot--' + color + '"></span>' + titulo + ' <span class="guide-count">(' + lista.length + ')</span></h4><ul class="guide-list">' + items + '</ul></div>';
       }).join("");
     }
     function abrirGuia() { vistaAntesDeGuia = vistaActual; renderGuia(); mostrarVista("vista-guia"); }
