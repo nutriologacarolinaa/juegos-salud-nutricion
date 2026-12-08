@@ -68,14 +68,14 @@ h1,h2,h3{font-family:Fredoka,Poppins,sans-serif;font-weight:600;line-height:1.12
 .plate-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:26px 24px;box-shadow:var(--shadow);position:sticky;top:16px}
 @media(max-width:980px){.plate-panel{position:relative;top:0}}
 @media(max-width:560px){.plate-panel{padding:20px 14px}}
-.plate-scene{display:flex;gap:20px;justify-content:center;align-items:flex-end;flex-wrap:wrap;padding:12px 0 2px}
-.plate{width:430px;height:430px;flex:0 0 430px;border-radius:50%;background:radial-gradient(circle at 50% 42%, #fff 0 58%, #F3ECDC 59% 72%, #E6D9BF 73% 100%);border:6px solid #E9DEC9;position:relative;box-shadow:inset 0 6px 18px rgba(84,66,28,.07), 0 16px 30px rgba(84,66,28,.12);overflow:hidden}
+.plate-scene{display:flex;gap:20px;justify-content:center;align-items:flex-end;flex-wrap:wrap;padding:16px 10px;border-radius:18px;background:repeating-linear-gradient(90deg,#D81E7B 0 26px,#E85A9B 26px 40px,#F2A24B 40px 50px,#F2C94C 50px 58px,#8E44AD 58px 70px,#F6DCAE 70px 86px,#E84393 86px 104px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 4px 14px rgba(60,45,15,.18)}
+.plate{width:430px;height:430px;flex:0 0 430px;border-radius:50%;background-image:radial-gradient(circle at 50% 42%, #fff 0 58%, #F3ECDC 59% 72%, #E6D9BF 73% 100%),radial-gradient(rgba(90,80,70,.18) 1.3px, transparent 1.4px),radial-gradient(rgba(140,120,100,.16) 1px, transparent 1.2px);background-size:100% 100%,24px 28px,32px 26px;border:6px solid #E9DEC9;position:relative;box-shadow:inset 0 6px 18px rgba(84,66,28,.07), 0 16px 30px rgba(84,66,28,.12);overflow:hidden}
 @media (prefers-color-scheme: dark){.plate{background:radial-gradient(circle at 50% 42%, #2E332A 0 58%, #3A4033 59% 72%, #23281F 73% 100%);border-color:#3A4033}}
 .zone{position:absolute;overflow:hidden}
-.zone-veg{top:0;left:0;width:100%;height:52%;background:rgba(62,143,76,.13);border-bottom:2px dashed rgba(90,80,40,.22)}
-.zone-prot{bottom:0;left:0;width:50%;height:48%;background:rgba(194,73,104,.11);border-right:2px dashed rgba(90,80,40,.22)}
-.zone-carb{bottom:0;right:0;width:50%;height:48%;background:rgba(192,127,36,.13)}
-.zone-fat{top:50%;left:50%;transform:translate(-50%,-52%);width:37%;height:37%;border-radius:50%;background:rgba(140,170,80,.18);border:2px dashed rgba(86,112,58,.45);z-index:2}
+.zone-veg{top:0;left:0;width:100%;height:52%}
+.zone-prot{bottom:0;left:0;width:50%;height:48%}
+.zone-carb{bottom:0;right:0;width:50%;height:48%}
+.zone-fat{top:50%;left:50%;transform:translate(-50%,-52%);width:37%;height:37%;z-index:2}
 .zone-label{position:absolute;font-size:.75rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);z-index:3;white-space:nowrap;background:rgba(255,254,250,.88);padding:3px 9px;border-radius:999px;box-shadow:0 1px 4px rgba(84,66,28,.10)}
 @media (prefers-color-scheme: dark){.zone-label{background:rgba(36,40,30,.88)}}
 .zone-veg .zone-label{top:8px;left:50%;transform:translateX(-50%)}
@@ -84,7 +84,7 @@ h1,h2,h3{font-family:Fredoka,Poppins,sans-serif;font-weight:600;line-height:1.12
 .zone-fat .zone-label{top:6px;left:50%;transform:translateX(-50%);font-size:.75rem}
 .zone-items{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:5px;padding:20px 10px 8px}
 .zone-veg .zone-items{padding-top:34px}
-.zone-items img{width:104px;height:104px;border-radius:14px;object-fit:cover;border:2.5px solid #fff;box-shadow:0 4px 12px rgba(60,45,15,.22);animation:pop .55s cubic-bezier(.34,1.45,.64,1);background:#fff;margin:-7px}
+.zone-items img{width:104px;height:104px;object-fit:cover;border-radius:48% 52% 55% 45%/52% 46% 54% 48%;border:0;box-shadow:0 8px 16px rgba(60,35,10,.35),0 2px 5px rgba(60,35,10,.25);animation:pop .55s cubic-bezier(.34,1.45,.64,1);background:transparent;margin:-11px}
 .zone-items img:nth-child(odd){transform:rotate(-3deg)}
 .zone-items img:nth-child(even){transform:rotate(2.5deg)}
 .zone-prot .zone-items img,.zone-carb .zone-items img{width:102px;height:102px}
@@ -121,6 +121,27 @@ h1,h2,h3{font-family:Fredoka,Poppins,sans-serif;font-weight:600;line-height:1.12
 .dessert-label{display:block;margin-top:10px;font-size:.8rem;font-weight:600;color:var(--pink-dark);line-height:1.4}
 @media (prefers-color-scheme: dark){.dessert-label{color:var(--pink-soft)}}
 .plate-guide{font-size:.81rem;color:var(--muted);text-align:center;margin:14px 0 0;line-height:1.6}
+/* Foto en vivo del plato mientras se arma: la misma foto del platillo
+   finalizado (mantel rosa tejido, plato de cerámica, vaso de agua), que se
+   actualiza cada vez que se agrega un alimento, no solo al evaluar. */
+.live-dish{margin:16px 0 0;text-align:center}
+.live-dish .dish-title{font-weight:800;color:var(--pink-dark);margin:0 0 8px;font-size:1rem}
+.live-dish img{width:100%;max-width:520px;border-radius:16px;box-shadow:0 6px 18px rgba(60,35,10,.28);display:none}
+.live-dish figcaption{font-size:.85rem;color:var(--muted);line-height:1.55;margin-top:8px}
+.live-numbers{font-size:.88rem;font-weight:700;color:var(--ink);background:var(--sage-light);border-radius:12px;padding:9px 12px;margin:10px 0 0;line-height:1.6}
+.water-glass{text-align:center;align-self:flex-end}
+.water-glass svg{width:74px;height:96px;filter:drop-shadow(0 4px 8px rgba(60,35,10,.25))}
+.water-glass span{display:block;font-size:.72rem;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(60,10,40,.6);margin-top:2px}
+/* Números del platillo completo: gramos por alimento, calorías totales y
+   distribución de macronutrientes (gramos y % de las calorías). */
+.numbers-card{background:#FFFDF6;border:2px solid #EFD9A7;border-radius:16px;padding:16px 18px;margin-top:18px;text-align:left}
+.numbers-card h3{margin:0 0 10px;font-size:1.05rem;color:#8A5A00}
+.numbers-card ul{list-style:none;margin:0 0 10px;padding:0;line-height:1.7;font-size:.92rem}
+.numbers-total{font-size:1rem;margin:6px 0 12px}
+.macro-row{margin:8px 0;font-size:.9rem}
+.macro-bar{height:12px;background:#F0EAD8;border-radius:6px;overflow:hidden;margin-top:4px}
+.macro-bar div{height:100%;border-radius:6px}
+.numbers-note{font-size:.8rem;color:var(--muted);line-height:1.55;margin:10px 0 0}
 .progress{display:grid;gap:9px;margin-top:16px}
 .prog-row{display:flex;align-items:center;gap:10px;font-size:.88rem;font-weight:600}
 .prog-dot{width:13px;height:13px;border-radius:50%;flex:0 0 13px;border:2.5px solid var(--line);background:var(--card);transition:background .35s ease,border-color .35s ease,transform .35s ease}
@@ -189,7 +210,7 @@ h1,h2,h3{font-family:Fredoka,Poppins,sans-serif;font-weight:600;line-height:1.12
 .rewards{margin:14px auto 0;max-width:560px;background:var(--sage-light);border:1px solid var(--sage-mid);border-radius:var(--radius-sm);padding:11px 15px;text-align:center;font-size:.9rem;font-weight:600;line-height:1.6}
 .rewards .new-badge{display:block;color:var(--pink-dark);margin-top:3px}
 @media (prefers-color-scheme: dark){.rewards .new-badge{color:var(--pink-soft)}}
-.fly-img{position:fixed;z-index:80;border-radius:14px;object-fit:cover;pointer-events:none;box-shadow:0 10px 24px rgba(60,45,15,.3);border:2.5px solid #fff}
+.fly-img{position:fixed;z-index:80;border-radius:48% 52% 55% 45%/52% 46% 54% 48%;object-fit:cover;pointer-events:none;box-shadow:0 10px 24px rgba(60,45,15,.3);border:0}
 .cat-section{margin-bottom:38px}
 .cat-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:4px}
 .cat-icon{width:76px;height:76px;border-radius:var(--radius);object-fit:cover;flex:0 0 76px;border:1px solid var(--line);box-shadow:var(--shadow-sm)}
@@ -477,7 +498,9 @@ footer b{color:var(--ink)}
           </div>
           <span class="dessert-label">Postre opcional:<br>la fruta, al final<br>de la comida 🍓</span>
         </div>
+        <div class="water-glass" aria-hidden="true"><svg viewBox="0 0 80 100" role="img" aria-label="Vaso de agua con hielos y limón"><ellipse cx="40" cy="94" rx="30" ry="5" fill="rgba(60,10,40,.25)"/><path d="M12 8h56l-6 82a8 8 0 0 1-8 7H26a8 8 0 0 1-8-7z" fill="#D9EDF7" stroke="#fff" stroke-width="3"/><path d="M14 22h52l-2 26H16z" fill="#A9D3E8"/><rect x="24" y="30" width="18" height="18" rx="3" fill="#fff" opacity=".85" transform="rotate(12 33 39)"/><rect x="46" y="34" width="16" height="16" rx="3" fill="#fff" opacity=".85" transform="rotate(-10 54 42)"/><circle cx="60" cy="12" r="13" fill="#CDE86B" stroke="#7CB342" stroke-width="3"/><circle cx="60" cy="12" r="8" fill="#F4F9C8"/></svg><span>Vaso de agua</span></div>
       </div>
+      <figure class="live-dish" id="liveDishFig"><p class="dish-title">📸 Así va quedando tu plato</p><img id="liveDishImg" alt="Foto de tu plato con los alimentos que vas eligiendo, servidos como un platillo real"><p class="live-numbers" id="liveNumbers" hidden></p><figcaption id="liveDishCap">Toca un alimento y aquí verás cómo queda servido en el plato, como en la foto final.</figcaption></figure>
       <div class="coach" id="coachMsg" aria-live="polite"><span class="coach-ico">💚</span><span>¡Hola! Toca un alimento para agregarlo a tu plato: cada elección suma puntos. Sin prisa, a tu ritmo.</span></div>
       <button class="btn primary next-group-btn" id="nextGroupBtn" type="button" hidden>Siguiente grupo ↓</button>
       <div class="iron-tip" id="ironTip" aria-live="polite"></div>
@@ -1190,6 +1213,7 @@ function render(){
   });
   renderIronTip(list);
   renderGroupNav();
+  updateLiveDish(list);
   // Plato por zonas: verduras arriba (½), proteína y carbohidratos abajo (¼ c/u), grasa al centro, fruta en el platito de postre
   document.getElementById('plateEmpty').style.display=list.length?'none':'grid';
   document.getElementById('zoneVerdura').innerHTML=list.filter(function(f){return f.z==='verdura'}).map(imgTag).join('');
@@ -1282,6 +1306,46 @@ function recipeSteps(list){
   return steps;
 }
 
+/* Distribución de macronutrientes: calorías de cada macro con los valores
+   SMAE que ya trae el juego (proteína y carbohidratos × 4 kcal/g, grasas × 9
+   kcal/g). Los porcentajes son de esas calorías de macronutrientes. */
+function macroShare(t){
+  var pk=t.prot*4, hk=t.hc*4, fk=t.fat*9, tot=pk+hk+fk;
+  if(!tot) return {pk:0,hk:0,fk:0,tot:0,pp:0,hp:0,fp:0};
+  return {pk:pk,hk:hk,fk:fk,tot:tot,pp:Math.round(pk/tot*100),hp:Math.round(hk/tot*100),fp:Math.round(fk/tot*100)};
+}
+function macroRow(name,g,pct,color){
+  return '<div class="macro-row"><span>'+name+': <b>'+g+' g</b> · '+pct+'% de las calorías</span><div class="macro-bar"><div style="width:'+pct+'%;background:'+color+'"></div></div></div>';
+}
+/* Foto en vivo del plato mientras se arma: cada vez que se agrega un alimento
+   se vuelve a componer la foto del platillo (mantel rosa tejido, plato de
+   cerámica, vaso de agua) con lo elegido hasta ahora, como en el mockup. El
+   número de secuencia evita que una foto vieja tape a una más reciente. */
+var liveDishSeq=0;
+function updateLiveDish(list){
+  var img=document.getElementById('liveDishImg'), cap=document.getElementById('liveDishCap'), num=document.getElementById('liveNumbers');
+  if(!img) return;
+  var t=totals(list), ms=macroShare(t);
+  if(num){
+    if(!list.length){ num.hidden=true; }
+    else{
+      num.hidden=false;
+      num.textContent=list.length+' equivalente'+(list.length===1?'':'s')+' · '+t.kcal+' kcal aprox. · Proteína '+t.prot+' g ('+ms.pp+'%) · Carbohidratos '+t.hc+' g ('+ms.hp+'%) · Grasas '+t.fat+' g ('+ms.fp+'%)';
+    }
+  }
+  if(!list.length){
+    img.style.display='none';
+    if(cap) cap.textContent='Toca un alimento y aquí verás cómo queda servido en el plato, como en la foto final.';
+    return;
+  }
+  var seq=++liveDishSeq;
+  buildDishPhoto(list).then(function(url){
+    if(seq!==liveDishSeq||!url) return;
+    img.src=url; img.style.display='block';
+    if(cap) cap.textContent='Así va quedando: '+groupList(list).map(function(g){ return g.f.n+(g.n>1?' ×'+g.n:''); }).join(', ')+'.';
+  }).catch(function(){});
+}
+
 function findCombos(list){
   var combos=[];
   var iron=list.filter(function(f){return f.tags.indexOf('hierro')>=0});
@@ -1341,20 +1405,41 @@ function roundRectPath(ctx,x,y,w,h,r){
   ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r);
   ctx.closePath();
 }
-/* Dibuja el alimento YA SERVIDO: recorte orgánico (elipse suave), sin marco ni
-   tarjeta, traslapado con sus vecinos para que se lea como comida montada en
+/* Contorno de pieza de comida: forma orgánica irregular (como un trozo
+   servido de verdad), NUNCA un círculo ni una elipse: Carolina pidió que el
+   plato no se vea como circulitos pegados con imágenes. La semilla hace que
+   cada pieza tenga siempre la misma forma. */
+function blobPath(ctx,x,y,w,h,seed){
+  var pts=[], n=10, sd=(seed||1)*7919+13;
+  function rnd(){ sd=(sd*1103515245+12345)%2147483648; return sd/2147483648; }
+  var i, a, r;
+  for(i=0;i<n;i++){
+    a=i/n*Math.PI*2;
+    r=0.5*(0.80+rnd()*0.38);
+    pts.push([x+Math.cos(a)*w*r, y+Math.sin(a)*h*r]);
+  }
+  ctx.beginPath();
+  ctx.moveTo((pts[0][0]+pts[n-1][0])/2,(pts[0][1]+pts[n-1][1])/2);
+  for(i=0;i<n;i++){
+    var p0=pts[i], p1=pts[(i+1)%n];
+    ctx.quadraticCurveTo(p0[0],p0[1],(p0[0]+p1[0])/2,(p0[1]+p1[1])/2);
+  }
+  ctx.closePath();
+}
+/* Dibuja el alimento YA SERVIDO: pieza con forma orgánica, sin marco ni
+   tarjeta, traslapada con sus vecinos para que se lea como comida montada en
    el plato y no como ingredientes sueltos uno por uno. */
-function drawServed(ctx,im,x,y,w,h,rot){
+function drawServed(ctx,im,x,y,w,h,rot,seed){
   if(!im) return;
   // Sombra suave bajo la porción, como el relieve de la comida sobre el plato
   ctx.save();
   ctx.translate(x,y+7); ctx.rotate(rot||0);
   ctx.beginPath(); ctx.ellipse(0,0,w/2,h/2,0,0,Math.PI*2);
-  ctx.fillStyle='rgba(80,55,20,.20)'; ctx.fill();
+  ctx.fillStyle='rgba(80,55,20,.18)'; ctx.fill();
   ctx.restore();
   ctx.save();
   ctx.translate(x,y); ctx.rotate(rot||0);
-  ctx.beginPath(); ctx.ellipse(0,0,w/2,h/2,0,0,Math.PI*2); ctx.clip();
+  blobPath(ctx,0,0,w,h,seed||1); ctx.clip();
   var s=Math.max(w/im.width,h/im.height);
   ctx.drawImage(im,-im.width*s/2,-im.height*s/2,im.width*s,im.height*s);
   // Brillo tenue en el borde superior para dar volumen de porción servida
@@ -1380,7 +1465,7 @@ function serveZone(ctx,map,items,zx,zy,zoneW,zoneH,maxSize){
     var x=zx-rowW/2+cellW*(col+0.5);
     var y=zy-zoneH/2+cellH*(row+0.5);
     var rot=((i%2)?1:-1)*0.05;
-    drawServed(ctx,map[f.id],x,y,size,size*0.86,rot);
+    drawServed(ctx,map[f.id],x,y,size,size*0.86,rot,Math.round(x)+Math.round(y)*3+i*17+1);
   });
 }
 /* Compone UNA sola foto del platillo YA FINALIZADO: todos los alimentos servidos
@@ -1541,8 +1626,8 @@ function buildLabelledDishImage(list, plateName){
         var ry=y+i*rowH;
         ctx.fillStyle=i%2?'#FBF6EC':'#FFFFFF'; ctx.fillRect(24,ry,W-48,rowH-8);
         if(thumb){
-          ctx.save(); ctx.beginPath(); ctx.arc(62,ry+(rowH-8)/2,24,0,Math.PI*2); ctx.clip();
-          var ts=Math.max(48/thumb.width,48/thumb.height);
+          ctx.save(); blobPath(ctx,62,ry+(rowH-8)/2,52,52,i*13+5); ctx.clip();
+          var ts=Math.max(56/thumb.width,56/thumb.height);
           ctx.drawImage(thumb,62-thumb.width*ts/2,ry+(rowH-8)/2-thumb.height*ts/2,thumb.width*ts,thumb.height*ts);
           ctx.restore();
         }
@@ -1633,6 +1718,16 @@ function evaluate(){
       +(newBadges.length?'<span class="new-badge">🏅 ¡Nueva insignia: '+newBadges.join(' · ')+'!</span>':'')+'</div>'
     : '<div class="rewards">Este plato ya lo evaluaste: cambia algún alimento o prueba otro reto para seguir sumando puntos e insignias. 💚</div>';
   var combosOk=combos.filter(function(c){return c.ok});
+  /* Los números del platillo completo: gramos por alimento, calorías totales
+     y distribución de macronutrientes, con los valores SMAE del juego. */
+  var ms=macroShare(t);
+  var numbersHtml='<div class="numbers-card"><h3>🔢 Los números de tu platillo completo</h3><ul>'
+    +groupList(list).map(function(g){ var gt=gramsTotal(g.f,g.n); return '<li><b>'+g.f.n+' ('+labelOf(g.f)+')</b>'+(g.n>1?' ×'+g.n:'')+(gt===null?'':' · '+gt+' g')+' · '+(g.f.k*g.n)+' kcal</li>'; }).join('')
+    +'</ul><p class="numbers-total"><b>Total: '+t.kcal+' kcal aprox.</b></p>'
+    +macroRow('Proteína',t.prot,ms.pp,'#C24968')
+    +macroRow('Carbohidratos',t.hc,ms.hp,'#C08A2D')
+    +macroRow('Grasas',t.fat,ms.fp,'#8FAA3E')
+    +'<p class="numbers-note">Valores promedio por equivalente del SMAE 5ª ed. Los porcentajes son de las calorías que aportan los macronutrientes (proteína y carbohidratos × 4 kcal/g, grasas × 9 kcal/g).</p></div>';
   var r=document.getElementById('result');
   r.innerHTML='<div class="stars">'+stars+'</div><h2>'+verdict+'</h2>'
     +'<p class="verdict">Completaste '+passed+' de '+ch.checks.length+' condiciones del reto</p>'
@@ -1641,7 +1736,7 @@ function evaluate(){
     +'<figure class="dish-figure"><p class="dish-title">🍽️ Tu platillo ya finalizado</p><img id="dishImg" alt="Tu platillo ya finalizado con todos los alimentos combinados en un solo plato"><figcaption>Así quedó tu creación: todo junto y combinado en un solo plato, con la fruta en su platito de postre 💚<br>Esta misma foto grande va en tu PDF.</figcaption></figure>'
     +'<figure class="dish-label-figure"><p class="dish-title"><span class="mini-chef">'+CHEF_SVG+'</span> Tu platillo con sus alimentos</p><img id="dishLabelImg" alt="Tu platillo con cada alimento etiquetado con su grupo"><figcaption>Cada alimento con su grupo entre paréntesis, como en mis fotos de platillos 💚</figcaption><ul class="dish-label-list">'+groupList(list).map(function(g){return '<li><img src="'+imgSrc(g.f.img)+'" alt="" onerror="this.style.display=\'none\'"><span><span class="dl-name">'+g.f.n+' ('+labelOf(g.f)+')</span>'+(g.n>1?' ×'+g.n:'')+'<br><span class="dl-por">1 equivalente: '+g.f.por+'</span></span></li>'}).join('')+'</ul></figure>'
     +'<div class="recipe-card"><p class="rc-stickers">'+CHEF_SVG+'</p><p class="rc-head">Tu receta: “'+plateName+'”</p><h3>Ingredientes</h3><ul>'+groupList(list).map(function(g){return '<li><b>'+g.f.n+' ('+labelOf(g.f)+')</b>'+(g.n>1?' ×'+g.n:'')+gramsShort(g.f,g.n)+' — 1 equivalente: '+g.f.por+'</li>'}).join('')+'</ul><h3>Procedimiento</h3><ol>'+recipeSteps(list).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></div>'
-    +'<div class="result-grid"><div class="result-col"><h3>✅ Lo que hiciste muy bien</h3><ul>'+good.map(function(g){return '<li>'+g+'</li>'}).join('')+'</ul></div>'
+    +numbersHtml+'<div class="result-grid"><div class="result-col"><h3>✅ Lo que hiciste muy bien</h3><ul>'+good.map(function(g){return '<li>'+g+'</li>'}).join('')+'</ul></div>'
     +(improve.length?'<div class="result-col"><h3>💡 Para subir de nivel</h3><ul>'+improve.map(function(g){return '<li>'+g+'</li>'}).join('')+'</ul></div>':'<div class="result-col"><h3>💡 Siguiente nivel</h3><ul><li>Prueba otro reto: cambia el modo de juego arriba y arma un plato distinto.</li></ul></div>')
     +'</div>'
     +(combosOk.length?'<div class="combos"><h3>🔗 Combinaciones que suman en tu plato</h3><ul>'+combosOk.map(function(c){return '<li>'+c.txt+'</li>'}).join('')+'</ul></div>':'')
@@ -2114,6 +2209,17 @@ function downloadPDF(){
       });
       y+=2;
     });
+    /* Los números del platillo completo también en el PDF: gramos por
+       alimento (ya vienen en Ingredientes), calorías totales y distribución
+       de macronutrientes con los valores SMAE del juego. */
+    var ms=macroShare(R.t);
+    heading('LOS NÚMEROS DE TU PLATILLO',SAGE,SAGEL);
+    para('Total: '+R.t.kcal+' kcal aprox.',11.5,'bold',2,INK);
+    para('Proteína: '+R.t.prot+' g · '+ms.pp+'% de las calorías',11,'normal',1.5);
+    para('Carbohidratos: '+R.t.hc+' g · '+ms.hp+'% de las calorías',11,'normal',1.5);
+    para('Grasas: '+R.t.fat+' g · '+ms.fp+'% de las calorías',11,'normal',1.5);
+    para('Valores promedio por equivalente del SMAE 5ª ed. Los porcentajes son de las calorías que aportan los macronutrientes (proteína y carbohidratos × 4 kcal/g, grasas × 9 kcal/g).',9.5,'italic',4,MUT);
+    y+=2;
     var ck=R.combos.filter(function(c){return c.ok});
     if(ck.length){ heading('Combinaciones que suman',SAGE,SAGEL); ck.forEach(function(c){ para('• '+c.txt,11,'normal',1.5); }); y+=2; }
     /* Procedimiento de la receta, con gorro de cocina y utensilios dibujados
