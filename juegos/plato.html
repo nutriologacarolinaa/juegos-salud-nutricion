@@ -137,6 +137,10 @@ h1,h2,h3{font-family:Fredoka,Poppins,sans-serif;font-weight:600;line-height:1.12
 .chip button:hover{background:var(--pink-dark)}
 .chip .count-badge{background:var(--pink);color:#fff;border-radius:999px;padding:3px 9px;font-size:.8rem;font-weight:700}
 .chip .plus-btn{background:var(--sage-dark)}
+.chip .chip-grams{font-weight:700;color:var(--sage-dark);font-size:.8rem;white-space:nowrap}
+.chip button:disabled{opacity:.35;cursor:default}
+.next-group-btn{display:none;margin:10px auto 0}
+.next-group-btn.show{display:block}
 .chip .plus-btn:hover{background:var(--sage)}
 .chip .minus-btn{background:var(--pink)}
 .chip .minus-btn:hover{background:var(--pink-dark)}
@@ -302,13 +306,14 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;line-height:1.65;ma
 @media(max-width:360px){.group-nav button{font-size:.66rem;min-height:40px}.group-nav button .gn-count{font-size:.64rem}}
 @media(min-width:981px){.group-nav{top:16px;grid-template-columns:repeat(6,1fr)}.group-nav button{flex-direction:row;gap:6px;font-size:.85rem;min-height:48px;padding:10px 8px}.group-nav button .gn-count{margin-left:2px}}
 /* 3. Porciones en la propia tarjeta: botones grandes para el pulgar */
-.food .stepper{display:none;gap:10px;align-items:center;justify-content:center;margin-top:10px}
+.food .stepper{display:none;gap:10px;align-items:center;justify-content:center;margin-top:10px;flex-wrap:wrap}
 .food.sel .stepper{display:flex}
 .food .stepper button{width:48px;height:48px;min-height:48px;border-radius:50%;border:none;font-size:1.5rem;font-weight:700;line-height:1;color:#fff;box-shadow:var(--shadow-sm)}
 .food .stepper .step-minus{background:var(--pink)}
 .food .stepper .step-plus{background:var(--sage-dark)}
-.food .stepper .step-count{font-weight:700;font-size:1.05rem;min-width:44px;text-align:center}
-@media(max-width:560px){.food .stepper{gap:8px}.food .stepper button{width:44px;height:44px;min-height:44px;font-size:1.35rem}.food .stepper .step-count{min-width:36px;font-size:.98rem}}
+.food .stepper .step-count{font-weight:700;font-size:1.05rem;min-width:64px;text-align:center}
+.food .stepper button:disabled{opacity:.35;cursor:default;box-shadow:none}
+@media(max-width:560px){.food .stepper{gap:8px}.food .stepper button{width:44px;height:44px;min-height:44px;font-size:1.35rem}.food .stepper .step-count{min-width:56px;font-size:.92rem}}
 .food .step-hint{display:none;font-size:.72rem;font-weight:600;color:var(--sage-dark);margin-top:6px}
 .food.sel .step-hint{display:block}
 @media (prefers-color-scheme: dark){.food .step-hint{color:var(--olive)}}
@@ -474,6 +479,7 @@ footer b{color:var(--ink)}
         </div>
       </div>
       <div class="coach" id="coachMsg" aria-live="polite"><span class="coach-ico">💚</span><span>¡Hola! Toca un alimento para agregarlo a tu plato: cada elección suma puntos. Sin prisa, a tu ritmo.</span></div>
+      <button class="btn primary next-group-btn" id="nextGroupBtn" type="button" hidden>Siguiente grupo ↓</button>
       <div class="iron-tip" id="ironTip" aria-live="polite"></div>
       <p class="plate-guide">Así se reparte un plato saludable: la mitad de verduras arriba, un cuarto de proteína, un cuarto de carbohidratos y la grasa al centro o como aderezo. La fruta es opcional y va aparte, como postre. Cada alimento que agregas vale 1 equivalente del SMAE — y si necesitas más porciones de proteína, grasa o carbohidratos, toca ＋ en tu lista de alimentos para repetirlo.</p>
       <div class="score-bar"><div class="score-fill" id="scoreFill"></div></div>
@@ -833,7 +839,19 @@ var CHALLENGES = {
    proteína, grasa o carbohidratos, o cualquier otro grupo. */
 var selected = new Map();
 function portionsOf(id){ return selected.get(id)||0; }
-function addPortion(id){ selected.set(id, portionsOf(id)+1); }
+/* Máximo de porciones por alimento: 5 (lo pidió Carolina). El botón + se
+   desactiva al llegar a 5. */
+var MAX_PORTIONS=5;
+function addPortion(id){ var n=portionsOf(id); if(n>=MAX_PORTIONS) return false; selected.set(id,n+1); return true; }
+/* Gramos por porción, sacados de la medida casera (por) de cada alimento:
+   "30 g cocida · ¼ de taza" -> 30 g por porción; ×3 = 90 g. Si la porción
+   no trae gramos (18 alimentos: "1 pieza", "1 taza", "5 ml"...), no se
+   inventa ningún número: gramsPerPortion devuelve null y solo se muestra ×N. */
+function gramsPerPortion(f){ var m=/(\d+(?:[.,]\d+)?)\s*g\b/.exec(f.por||''); if(!m) return null; return parseFloat(m[1].replace(',','.')); }
+function gramsTotal(f,n){ var g=gramsPerPortion(f); return g===null?null:g*n; }
+function gramsShort(f,n){ var t=gramsTotal(f,n); return t===null?'':(' · '+t+' g'); }
+function portionLabel(f,n){ var t=gramsTotal(f,n); return t===null?('×'+n+' porciones'):('×'+n+' · '+t+' g'); }
+function gramsTotalText(f,n){ var t=gramsTotal(f,n); return (t===null||n<=1)?'':(' · '+n+' porciones = '+t+' g'); }
 function removePortion(id){ var n=portionsOf(id)-1; if(n<=0) selected.delete(id); else selected.set(id,n); }
 /* Agrupa una lista expandida por alimento, en orden de aparición: [{f, n}] */
 function groupList(list){
@@ -875,6 +893,12 @@ var game={points:0,plates:0,streak:0,bestStreak:0,badges:{},seen:{},lastEvalKey:
 var ZONE_SHORT={verdura:'las verduras',proteina:'la proteína',carbo:'los cereales',grasa:'la grasa saludable',fruta:'el postre de fruta'};
 /* Nombre del grupo para las etiquetas "Alimento (Grupo)": nunca con guion. */
 var GROUP_LABEL={verdura:'Verduras',proteina:'Proteína',carbo:'Cereales y tubérculos',grasa:'Aceites y grasas',fruta:'Frutas'};
+/* Etiqueta por categoría, no por zona: la leguminosa se etiqueta como
+   'Leguminosas' (proteína vegetal), nunca como proteína animal. La zona
+   'proteina' agrupa ambas solo para completar el plato, pero las etiquetas
+   y los contadores no las mezclan. */
+var CAT_LABEL={verdura:'Verduras',aoa:'Proteína',leguminosa:'Leguminosas',cereal:'Cereales y tubérculos',aceite:'Aceites y grasas',fruta:'Frutas'};
+function labelOf(f){ return CAT_LABEL[f.c]||GROUP_LABEL[f.z]||''; }
 var IRON_TIP='Tip: la vitamina C ayuda a absorber mejor el hierro. Acompaña con limón, naranja, jitomate o pimiento.';
 var IRON_TIP_OK='¡Combinación campeona! La vitamina C de tu plato ayuda a absorber mejor el hierro. 🍋';
 var ZONE_EL={verdura:'zoneVerdura',proteina:'zoneProteina',carbo:'zoneCarbo',grasa:'zoneGrasa',fruta:'zoneFruta'};
@@ -1029,9 +1053,11 @@ function toggleFood(btn){
   }else if(zoneDone){
     sfx('complete');
     coach('🎉 ¡Completaste '+ZONE_SHORT[zoneDone.id]+'! +15 puntos extra por cerrar ese grupo. '+nextHint(),'🌟');
-    /* En el celular, al completar un grupo se baja suave al siguiente grupo
-       que falta, para seguir eligiendo sin volver arriba. */
-    setTimeout(function(){ scrollToNextGroup(zoneDone.id); }, 650);
+    /* Ya NO se baja solo al completar un grupo: Carolina pidió quedarse
+       donde está para ajustar las porciones con calma. El avance es solo
+       cuando ella toca "Siguiente grupo" o un grupo del selector. */
+    var nb=document.getElementById('nextGroupBtn');
+    if(nb){ nb.hidden=false; nb.classList.add('show'); nb.dataset.zone=zoneDone.id; }
   }else{
     sfx('add');
     coach(pick(PRAISE)+' '+f.n+' ya está en tu plato (+5 puntos). '+nextHint(),'💚');
@@ -1080,7 +1106,7 @@ function buildCatalog(){
       if(stepBtn){
         ev.stopPropagation();
         var id=+btn.dataset.id, d=+stepBtn.dataset.step;
-        if(d>0){ addPortion(id); sfx('add'); }
+        if(d>0){ if(addPortion(id)) sfx('add'); }
         else { removePortion(id); sfx('remove'); }
         render();
         return;
@@ -1113,6 +1139,15 @@ function buildGroupNav(){
     });
   });
 }
+/* Contadores independientes por categoría: la proteína animal (aoa) y las
+   leguminosas se cuentan por separado y nunca se marcan juntas. Antes el
+   contador usaba la zona compartida 'proteina' (ZONE_OF manda aoa y
+   leguminosa a la misma zona), así que al elegir pollo se marcaba también
+   la leguminosa. Ahora cada contador solo sube con su propio grupo.
+   La leguminosa es opcional en el selector, pero sigue contando como
+   proteína para completar el plato: eso se ve en la barra de progreso
+   "Proteína (AOA y leguminosas)", que no se tocó. */
+var CAT_NEED={verdura:2,aoa:1,leguminosa:0,cereal:1,aceite:1,fruta:0};
 function renderGroupNav(){
   var nav=document.getElementById('groupNav'); if(!nav) return;
   var list=selFoods();
@@ -1120,12 +1155,11 @@ function renderGroupNav(){
     var n=list.filter(function(f){return f.c===cat.id}).length;
     var btn=nav.querySelector('[data-goto="cat-'+cat.id+'"]');
     if(!btn) return;
-    var z=ZONE_OF[cat.id], need=(ZONES.filter(function(zz){return zz.id===z})[0]||{need:0}).need;
-    var have=countZ(list,z);
-    var cnt=btn.querySelector('.gn-count'); if(cnt) cnt.textContent=(need>0?have+'/'+need:String(n));
-    btn.classList.toggle('done', need>0 ? have>=need : n>0);
-    btn.classList.toggle('missing', need>0 && have<need);
-    btn.setAttribute('aria-label',(SHORT_GN[cat.id]||cat.name)+': llevas '+have+(need>0?' de '+need:'')+(need>0&&have<need?', te faltan '+(need-have):''));
+    var need=CAT_NEED[cat.id]||0;
+    var cnt=btn.querySelector('.gn-count'); if(cnt) cnt.textContent=(need>0?n+'/'+need:String(n));
+    btn.classList.toggle('done', need>0 ? n>=need : n>0);
+    btn.classList.toggle('missing', need>0 && n<need);
+    btn.setAttribute('aria-label',(SHORT_GN[cat.id]||cat.name)+': llevas '+n+(need>0?' de '+need:'')+(need>0&&n<need?', te faltan '+(need-n):'')+(cat.id==='leguminosa'?' (opcional, proteína vegetal)':''));
   });
 }
 function scrollToNextGroup(doneZoneId){
@@ -1150,7 +1184,9 @@ function render(){
     var cb=b.querySelector('.count-badge');
     if(cb){ cb.hidden=n<=1; cb.textContent=n>1?'×'+n:''; }
     var sc=b.querySelector('.step-count');
-    if(sc) sc.textContent='×'+Math.max(1,n);
+    if(sc){ var ff=FOODS[+b.dataset.id]; sc.textContent=portionLabel(ff,Math.max(1,n)); }
+    var pb=b.querySelector('.step-plus');
+    if(pb) pb.disabled=n>=MAX_PORTIONS;
   });
   renderIronTip(list);
   renderGroupNav();
@@ -1185,8 +1221,8 @@ function render(){
   // Chips: un chip por alimento, con su cantidad (×2, ×3) y botones ＋ / − para
   // poner más porciones o quitar una. Quitar la última porción saca el alimento.
   var sl=document.getElementById('selectedList');
-  sl.innerHTML=list.length? groupList(list).map(function(g){return '<span class="chip"><img src="'+imgSrc(g.f.img)+'" alt="" onerror="this.style.display=\'none\'">'+g.f.n+(g.n>1?'<span class="count-badge">×'+g.n+'</span>':'')+'<button class="plus-btn" data-add="'+g.f.id+'" aria-label="Agregar otra porción de '+g.f.n+'">＋</button><button class="minus-btn" data-remove="'+g.f.id+'" aria-label="Quitar una porción de '+g.f.n+'">−</button></span>'}).join('') : '<span style="color:var(--muted);font-size:.85rem">Nada seleccionado todavía</span>';
-  sl.querySelectorAll('[data-add]').forEach(function(b){ b.addEventListener('click',function(){ addPortion(+b.dataset.add); sfx('add'); render(); }); });
+  sl.innerHTML=list.length? groupList(list).map(function(g){return '<span class="chip"><img src="'+imgSrc(g.f.img)+'" alt="" onerror="this.style.display=\'none\'">'+g.f.n+(g.n>1?'<span class="count-badge">×'+g.n+'</span>':'')+'<span class="chip-grams">'+(gramsShort(g.f,g.n)||(g.n>1?' porciones':''))+'</span>'+'<button class="plus-btn" data-add="'+g.f.id+'"'+(g.n>=MAX_PORTIONS?' disabled':'')+' aria-label="Agregar otra porción de '+g.f.n+'">＋</button><button class="minus-btn" data-remove="'+g.f.id+'" aria-label="Quitar una porción de '+g.f.n+'">−</button></span>'}).join('') : '<span style="color:var(--muted);font-size:.85rem">Nada seleccionado todavía</span>';
+  sl.querySelectorAll('[data-add]').forEach(function(b){ b.addEventListener('click',function(){ if(addPortion(+b.dataset.add)) sfx('add'); render(); }); });
   sl.querySelectorAll('[data-remove]').forEach(function(b){ b.addEventListener('click',function(){ removePortion(+b.dataset.remove); sfx('remove'); render(); }); });
   // Checklist del reto
   var ch=CHALLENGES[mode];
@@ -1336,7 +1372,7 @@ function serveZone(ctx,map,items,zx,zy,zoneW,zoneH,maxSize){
   var cols=Math.max(1,Math.ceil(Math.sqrt(n*zoneW/zoneH)));
   var rows=Math.ceil(n/cols);
   var cellW=zoneW/cols, cellH=zoneH/rows;
-  var size=Math.min(maxSize,Math.min(cellW,cellH)*1.28);
+  var size=Math.min(maxSize,Math.min(cellW,cellH)*1.38);
   items.forEach(function(f,i){
     var col=i%cols, row=Math.floor(i/cols);
     var inRow=Math.min(cols,n-row*cols);
@@ -1350,6 +1386,55 @@ function serveZone(ctx,map,items,zx,zy,zoneW,zoneH,maxSize){
 /* Compone UNA sola foto del platillo YA FINALIZADO: todos los alimentos servidos
    y combinados en el plato (sin marcos ni tarjetas sueltas), y la fruta servida
    en su platito de postre. Ningún alimento elegido se queda fuera. */
+/* Mantel rosa tejido mexicano, como en las fotos de Carolina: franjas
+   verticales en rosa mexicano, fucsia, naranja, amarillo, morado y crema,
+   con trama de tejido (hilos horizontales y verticales) y rombos bordados. */
+function drawTablecloth(ctx,W,H){
+  ctx.fillStyle='#E84393'; ctx.fillRect(0,0,W,H);
+  var bands=[['#D81E7B',96],['#E85A9B',52],['#F2A24B',38],['#F2C94C',28],['#8E44AD',44],['#F6DCAE',58],['#F0B48A',32],['#E84393',64],['#C2185B',40],['#F7A8C9',30]];
+  var x=0, bi=0;
+  while(x<W){ var b=bands[bi%bands.length]; ctx.fillStyle=b[0]; ctx.fillRect(x,0,b[1],H); x+=b[1]; bi++; }
+  /* Trama de tejido: hilos horizontales y verticales */
+  var y;
+  for(y=0;y<H;y+=7){ ctx.fillStyle=(y/7)%2?'rgba(0,0,0,.05)':'rgba(255,255,255,.07)'; ctx.fillRect(0,y,W,3); }
+  for(x=0;x<W;x+=7){ ctx.fillStyle=(x/7)%2?'rgba(0,0,0,.04)':'rgba(255,255,255,.06)'; ctx.fillRect(x,0,3,H); }
+  /* Rombos bordados en las franjas crema y moradas */
+  ctx.strokeStyle='rgba(255,255,255,.4)'; ctx.lineWidth=3;
+  for(x=40;x<W;x+=150){
+    for(y=60;y<H;y+=180){
+      ctx.save(); ctx.translate(x,y); ctx.rotate(Math.PI/4);
+      ctx.strokeRect(-13,-13,26,26); ctx.restore();
+    }
+  }
+  /* Sombra suave que centra la vista en el plato */
+  var rg=ctx.createRadialGradient(520,430,80,520,470,760);
+  rg.addColorStop(0,'rgba(255,255,255,.28)'); rg.addColorStop(1,'rgba(60,10,40,.18)');
+  ctx.fillStyle=rg; ctx.fillRect(0,0,W,H);
+}
+/* Vaso de agua con hielos y limón, visto desde arriba, como en las fotos
+   de Carolina (arriba a la derecha del plato). */
+function drawWaterGlass(ctx,x,y,r){
+  ctx.save();
+  ctx.beginPath(); ctx.arc(x,y+5,r,0,Math.PI*2); ctx.fillStyle='rgba(60,10,40,.22)'; ctx.fill();
+  ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+  var wg=ctx.createRadialGradient(x-18,y-22,8,x,y,r);
+  wg.addColorStop(0,'#FFFFFF'); wg.addColorStop(.55,'#D9EDF7'); wg.addColorStop(1,'#A9D3E8');
+  ctx.fillStyle=wg; ctx.fill();
+  ctx.lineWidth=5; ctx.strokeStyle='rgba(255,255,255,.95)'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(x,y,r*0.62,0,Math.PI*2); ctx.fillStyle='rgba(255,255,255,.55)'; ctx.fill();
+  /* Hielos */
+  ctx.fillStyle='rgba(255,255,255,.85)';
+  [[-22,-8,26],[18,-18,24],[6,20,26]].forEach(function(c){
+    ctx.save(); ctx.translate(x+c[0],y+c[1]); ctx.rotate(c[0]*0.02);
+    ctx.fillRect(-c[2]/2,-c[2]/2,c[2],c[2]); ctx.restore();
+  });
+  /* Rodaja de limón en el borde */
+  ctx.beginPath(); ctx.arc(x+r*0.72,y-r*0.55,r*0.42,0,Math.PI*2);
+  ctx.fillStyle='#CDE86B'; ctx.fill(); ctx.lineWidth=4; ctx.strokeStyle='#7CB342'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(x+r*0.72,y-r*0.55,r*0.28,0,Math.PI*2);
+  ctx.fillStyle='#F4F9C8'; ctx.fill();
+  ctx.restore();
+}
 function buildDishPhoto(list){
   var byCat={proteina:[],carbo:[],grasa:[],verdura:[],fruta:[]};
   list.forEach(function(f){ byCat[f.z].push(f); });
@@ -1358,12 +1443,7 @@ function buildDishPhoto(list){
     var map={}; all.forEach(function(f,i){ map[f.id]=imgs[i]; });
     var cv=document.createElement('canvas'); cv.width=1280; cv.height=960;
     var ctx=cv.getContext('2d');
-    var g=ctx.createLinearGradient(0,0,0,960);
-    g.addColorStop(0,'#FDE3EA'); g.addColorStop(.45,'#FFF6E9'); g.addColorStop(1,'#E4F0D2');
-    ctx.fillStyle=g; ctx.fillRect(0,0,1280,960);
-    var rg=ctx.createRadialGradient(520,430,80,520,470,760);
-    rg.addColorStop(0,'rgba(255,255,255,.55)'); rg.addColorStop(1,'rgba(255,255,255,0)');
-    ctx.fillStyle=rg; ctx.fillRect(0,0,1280,960);
+    drawTablecloth(ctx,1280,960);
     var cx=520, cy=470;
     // Plato — más grande y protagonista
     ctx.save();
@@ -1376,12 +1456,20 @@ function buildDishPhoto(list){
     ctx.lineWidth=4; ctx.strokeStyle='#D8C6A2'; ctx.stroke();
     ctx.beginPath(); ctx.arc(cx,cy,308,0,Math.PI*2);
     ctx.lineWidth=2.5; ctx.strokeStyle='rgba(160,135,90,.35)'; ctx.stroke();
+    /* Cerámica moteada como la de las fotos: motitas grises y cafés */
+    var seed=12345; function rnd(){ seed=(seed*1103515245+12345)%2147483648; return seed/2147483648; }
+    var si; for(si=0;si<320;si++){
+      var a=rnd()*Math.PI*2, rr=Math.sqrt(rnd())*300;
+      ctx.fillStyle=rnd()>0.5?'rgba(90,80,70,.14)':'rgba(140,120,100,.12)';
+      ctx.beginPath(); ctx.arc(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,1+rnd()*2.2,0,Math.PI*2); ctx.fill();
+    }
     // Todo servido y combinado en el plato: verduras arriba (½), proteína y
     // carbohidratos abajo (¼ c/u) y la grasa al centro, ya montada encima.
     serveZone(ctx,map,byCat.verdura,cx,cy-158,580,268,235);
     serveZone(ctx,map,byCat.carbo,cx+152,cy+152,286,252,225);
     serveZone(ctx,map,byCat.proteina,cx-152,cy+152,286,252,238);
     serveZone(ctx,map,byCat.grasa,cx,cy+16,216,168,138);
+    drawWaterGlass(ctx,1105,128,82);
     // Viñeta suave sobre el plato para integrar todo como una sola foto
     var pv=ctx.createRadialGradient(cx,cy-60,120,cx,cy,392);
     pv.addColorStop(0,'rgba(255,255,255,0)'); pv.addColorStop(.82,'rgba(255,255,255,0)'); pv.addColorStop(1,'rgba(120,90,40,.14)');
@@ -1423,16 +1511,23 @@ function buildLabelledDishImage(list, plateName){
     var iron=list.some(function(f){return f.tags.indexOf('hierro')>=0});
     var vitc=list.some(function(f){return f.tags.indexOf('vitc')>=0});
     var tipH=iron?96:0;
-    var H=96+dishH+36+groups.length*rowH+tipH+64;
+    /* Título en hasta 2 líneas que se ajustan: los nombres largos del
+       platillo (p. ej. "Pechuga de pollo con tortillas de maíz, espinacas
+       y brócoli") se cortaban por los lados a 44 px fijos. */
+    var mctx=document.createElement('canvas').getContext('2d');
+    var nameFit=fitLines(mctx,plateName,W-120,44,26,'700','Fredoka, Poppins, sans-serif',2);
+    var nameLH=Math.round(nameFit.size*1.25);
+    var headH=24+nameFit.lines.length*nameLH+16;
+    var H=headH+dishH+36+groups.length*rowH+tipH+64;
     var cv=document.createElement('canvas'); cv.width=W; cv.height=H;
     var ctx=cv.getContext('2d');
     ctx.fillStyle='#FFFFFF'; ctx.fillRect(0,0,W,H);
     ctx.strokeStyle='#C24968'; ctx.lineWidth=6; ctx.strokeRect(6,6,W-12,H-12);
     ctx.textAlign='center';
-    ctx.fillStyle='#A23652'; ctx.font='700 44px Fredoka, Poppins, sans-serif';
-    ctx.fillText(plateName, W/2, 62);
+    ctx.fillStyle='#A23652'; ctx.font='700 '+nameFit.size+'px Fredoka, Poppins, sans-serif';
+    drawLines(ctx,nameFit.lines,W/2,24+nameFit.size,nameLH);
     return loadImgEl(dishURL).then(function(dishIm){
-      var y=96;
+      var y=headH;
       if(dishIm){
         var s=Math.max(W/dishIm.width,dishH/dishIm.height);
         ctx.save(); ctx.beginPath(); ctx.rect(24,y,W-48,dishH); ctx.clip();
@@ -1452,9 +1547,9 @@ function buildLabelledDishImage(list, plateName){
           ctx.restore();
         }
         ctx.fillStyle='#2C3524'; ctx.font='700 30px Poppins, sans-serif';
-        ctx.fillText(g.f.n+' ('+GROUP_LABEL[g.f.z]+')'+(g.n>1?' ×'+g.n:''), 100, ry+30);
+        ctx.fillText(g.f.n+' ('+labelOf(g.f)+')'+(g.n>1?' ×'+g.n:''), 100, ry+30);
         ctx.fillStyle='#5C6852'; ctx.font='500 24px Poppins, sans-serif';
-        ctx.fillText('1 equivalente: '+g.f.por, 100, ry+58);
+        ctx.fillText('1 equivalente: '+g.f.por+gramsTotalText(g.f,g.n), 100, ry+58);
       });
       y+=groups.length*rowH;
       if(iron){
@@ -1473,6 +1568,7 @@ function buildLabelledDishImage(list, plateName){
 }
 
 function evaluate(){
+  var nb0=document.getElementById('nextGroupBtn'); if(nb0){ nb0.hidden=true; nb0.classList.remove('show'); }
   var list=selFoods(), t=totals(list), ch=CHALLENGES[mode];
   var passed=ch.checks.filter(function(c){return c.test(list)}).length;
   var score=3; // base por plato completo
@@ -1543,8 +1639,8 @@ function evaluate(){
     +rewardsHtml
     +'<div class="plate-name"><small>'+(customName?'El nombre que tú le pusiste':'Tu creación se llama')+'</small><strong>“'+plateName+'”</strong></div>'
     +'<figure class="dish-figure"><p class="dish-title">🍽️ Tu platillo ya finalizado</p><img id="dishImg" alt="Tu platillo ya finalizado con todos los alimentos combinados en un solo plato"><figcaption>Así quedó tu creación: todo junto y combinado en un solo plato, con la fruta en su platito de postre 💚<br>Esta misma foto grande va en tu PDF.</figcaption></figure>'
-    +'<figure class="dish-label-figure"><p class="dish-title"><span class="mini-chef">'+CHEF_SVG+'</span> Tu platillo con sus alimentos</p><img id="dishLabelImg" alt="Tu platillo con cada alimento etiquetado con su grupo"><figcaption>Cada alimento con su grupo entre paréntesis, como en mis fotos de platillos 💚</figcaption><ul class="dish-label-list">'+groupList(list).map(function(g){return '<li><img src="'+imgSrc(g.f.img)+'" alt="" onerror="this.style.display=\'none\'"><span><span class="dl-name">'+g.f.n+' ('+GROUP_LABEL[g.f.z]+')</span>'+(g.n>1?' ×'+g.n:'')+'<br><span class="dl-por">1 equivalente: '+g.f.por+'</span></span></li>'}).join('')+'</ul></figure>'
-    +'<div class="recipe-card"><p class="rc-stickers">'+CHEF_SVG+'</p><p class="rc-head">Tu receta: “'+plateName+'”</p><h3>Ingredientes</h3><ul>'+groupList(list).map(function(g){return '<li><b>'+g.f.n+' ('+GROUP_LABEL[g.f.z]+')</b>'+(g.n>1?' ×'+g.n:'')+' — 1 equivalente: '+g.f.por+'</li>'}).join('')+'</ul><h3>Procedimiento</h3><ol>'+recipeSteps(list).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></div>'
+    +'<figure class="dish-label-figure"><p class="dish-title"><span class="mini-chef">'+CHEF_SVG+'</span> Tu platillo con sus alimentos</p><img id="dishLabelImg" alt="Tu platillo con cada alimento etiquetado con su grupo"><figcaption>Cada alimento con su grupo entre paréntesis, como en mis fotos de platillos 💚</figcaption><ul class="dish-label-list">'+groupList(list).map(function(g){return '<li><img src="'+imgSrc(g.f.img)+'" alt="" onerror="this.style.display=\'none\'"><span><span class="dl-name">'+g.f.n+' ('+labelOf(g.f)+')</span>'+(g.n>1?' ×'+g.n:'')+'<br><span class="dl-por">1 equivalente: '+g.f.por+'</span></span></li>'}).join('')+'</ul></figure>'
+    +'<div class="recipe-card"><p class="rc-stickers">'+CHEF_SVG+'</p><p class="rc-head">Tu receta: “'+plateName+'”</p><h3>Ingredientes</h3><ul>'+groupList(list).map(function(g){return '<li><b>'+g.f.n+' ('+labelOf(g.f)+')</b>'+(g.n>1?' ×'+g.n:'')+gramsShort(g.f,g.n)+' — 1 equivalente: '+g.f.por+'</li>'}).join('')+'</ul><h3>Procedimiento</h3><ol>'+recipeSteps(list).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></div>'
     +'<div class="result-grid"><div class="result-col"><h3>✅ Lo que hiciste muy bien</h3><ul>'+good.map(function(g){return '<li>'+g+'</li>'}).join('')+'</ul></div>'
     +(improve.length?'<div class="result-col"><h3>💡 Para subir de nivel</h3><ul>'+improve.map(function(g){return '<li>'+g+'</li>'}).join('')+'</ul></div>':'<div class="result-col"><h3>💡 Siguiente nivel</h3><ul><li>Prueba otro reto: cambia el modo de juego arriba y arma un plato distinto.</li></ul></div>')
     +'</div>'
@@ -1827,7 +1923,7 @@ function buildShareImage(format){
         shareGroups.forEach(function(g){
           ctx.fillStyle=P.sage; ctx.font='500 28px Poppins, sans-serif'; ctx.fillText('•',70,cy+28);
           ctx.fillStyle=P.ink;
-          var itemFit=fitLines(ctx,(g.n>1?'×'+g.n+' ':'')+g.f.n+' ('+GROUP_LABEL[g.f.z]+') · '+g.f.por, W-210,28,22,'500','Poppins, sans-serif',1);
+          var itemFit=fitLines(ctx,(g.n>1?'×'+g.n+' ':'')+g.f.n+' ('+labelOf(g.f)+') · '+g.f.por, W-210,28,22,'500','Poppins, sans-serif',1);
           ctx.font='500 '+itemFit.size+'px Poppins, sans-serif';
           ctx.fillText(itemFit.lines[0]||'',102,cy+28);
           cy+=40;
@@ -2011,7 +2107,7 @@ function downloadPDF(){
         doc.text('•  '+f.n+(g.n>1?'  ×'+g.n:''),M+6,y);
         y+=5.4;
         var plus=PLUS[f.img]?'  ·  '+PLUS[f.img]:'';
-        var det=g.n+(g.n>1?' equivalentes':' equivalente')+': '+f.por+'  ·  '+(f.k*g.n)+' kcal · '+(f.p*g.n)+' g de proteína · '+(f.g*g.n)+' g de grasa · '+(f.hc*g.n)+' g de carbohidratos'+plus;
+        var det=g.n+(g.n>1?' equivalentes':' equivalente')+': '+f.por+gramsTotalText(f,g.n)+'  ·  '+(f.k*g.n)+' kcal · '+(f.p*g.n)+' g de proteína · '+(f.g*g.n)+' g de grasa · '+(f.hc*g.n)+' g de carbohidratos'+plus;
         doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(MUT[0],MUT[1],MUT[2]);
         var ls=doc.splitTextToSize(det,maxW-14);
         doc.text(ls,M+14,y); y+=ls.length*4.9+3.2;
@@ -2087,6 +2183,14 @@ document.querySelectorAll('.mode-btn').forEach(function(b){
   });
 });
 document.getElementById('btnEval').addEventListener('click',evaluate);
+/* Botón "Siguiente grupo": el único avance es el que Carolina pide tocando
+   este botón (o un grupo del selector). Al tocarlo baja al siguiente grupo
+   que falta y el botón se esconde hasta que se complete otro grupo. */
+var nextGroupBtn=document.getElementById('nextGroupBtn');
+if(nextGroupBtn) nextGroupBtn.addEventListener('click',function(){
+  scrollToNextGroup(this.dataset.zone||'');
+  this.hidden=true; this.classList.remove('show');
+});
 document.getElementById('btnEvalBottom').addEventListener('click',function(){
   if(this.disabled){
     coach('Tu plato todavía no está completo: revisa la lista de arriba, te falta algo de '+nextHint().replace('Siguiente paso: suma algo de ','')+' 💚','💚');
@@ -2104,10 +2208,12 @@ document.getElementById('soundBtn').addEventListener('click',function(){
   if(soundOn) sfx('add');
 });
 document.getElementById('btnClear').addEventListener('click',function(){
+  var nbC=document.getElementById('nextGroupBtn'); if(nbC){ nbC.hidden=true; nbC.classList.remove('show'); }
   selected.clear(); render();
   coach('Plato vacío y listo para una nueva creación. Tus puntos e insignias se quedan contigo: aquí nada se pierde. 🌱','🌱');
 });
 document.getElementById('btnRandom').addEventListener('click',function(){
+  var nbR=document.getElementById('nextGroupBtn'); if(nbR){ nbR.hidden=true; nbR.classList.remove('show'); }
   selected.clear();
   ZONES.forEach(function(z){
     var pool=FOODS.filter(function(f){return f.z===z.id});
