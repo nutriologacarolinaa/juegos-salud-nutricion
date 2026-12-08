@@ -289,14 +289,18 @@ h1,h2,h3{font-family:Fredoka,Poppins,sans-serif;font-weight:600;line-height:1.12
 footer{text-align:center;color:var(--muted);font-size:.85rem;line-height:1.65;margin-top:36px}
 /* ===== Cambios 2026-12-07 (móvil primero) ===== */
 /* 1. Selector de grupos fijo en el celular: acompaña mientras se baja a elegir */
-.group-nav{position:sticky;top:64px;z-index:40;display:flex;gap:8px;overflow-x:auto;padding:10px 4px;margin:6px -4px 0;background:var(--bg);background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(6px);-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.group-nav::-webkit-scrollbar{display:none}
-.group-nav button{flex:0 0 auto;min-height:48px;padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:.86rem;box-shadow:var(--shadow-sm);white-space:nowrap}
-.group-nav button .gn-count{background:var(--sage-light);border-radius:999px;padding:2px 8px;margin-left:6px;font-size:.78rem}
+/* Selector de grupos: los 6 juntos a la vez en el celular, en 2 filas de 3, sin scroll */
+.group-nav{position:sticky;top:64px;z-index:40;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 2px;margin:6px -2px 0;background:var(--bg);background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(6px)}
+.group-nav button{min-height:42px;padding:5px 3px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:.72rem;line-height:1.2;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+.group-nav button .gn-ico{font-size:.95rem;line-height:1.1}
+.group-nav button .gn-name{white-space:nowrap}
+.group-nav button .gn-count{background:var(--sage-light);border-radius:999px;padding:1px 7px;font-size:.68rem;line-height:1.4}
+.group-nav button.missing .gn-count{background:#FBE3C8;color:#8A5A00}
 .group-nav button.done{border-color:var(--sage-dark);background:var(--sage-light)}
 .group-nav button.done .gn-count{background:var(--sage-dark);color:#fff}
 .group-nav button.active{border-color:var(--pink);background:var(--pink-light)}
-@media(min-width:981px){.group-nav{top:16px}}
+@media(max-width:360px){.group-nav button{font-size:.66rem;min-height:40px}.group-nav button .gn-count{font-size:.64rem}}
+@media(min-width:981px){.group-nav{top:16px;grid-template-columns:repeat(6,1fr)}.group-nav button{flex-direction:row;gap:6px;font-size:.85rem;min-height:48px;padding:10px 8px}.group-nav button .gn-count{margin-left:2px}}
 /* 3. Porciones en la propia tarjeta: botones grandes para el pulgar */
 .food .stepper{display:none;gap:10px;align-items:center;justify-content:center;margin-top:10px}
 .food.sel .stepper{display:flex}
@@ -323,6 +327,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;line-height:1.65;ma
 /* 6. Imagen del platillo con etiquetas (nombre + grupo entre paréntesis) */
 .dish-label-figure{margin:18px 0 0;text-align:center;background:#fff;border:1px solid var(--gold-soft);border-radius:var(--radius-lg);padding:16px 12px}
 .dish-label-figure .dish-title{font-family:Fredoka,Poppins,sans-serif;font-size:1.2rem;font-weight:600;color:var(--pink-dark);margin:0 0 10px}
+.dish-label-figure .mini-chef svg{width:44px;height:19px;vertical-align:middle}
 @media (prefers-color-scheme: dark){.dish-label-figure{background:#24281E}.dish-label-figure .dish-title{color:var(--pink-soft)}}
 .dish-label-figure img{max-width:760px;width:100%;border-radius:var(--radius);border:3px solid #fff;box-shadow:0 14px 30px rgba(84,66,28,.20);display:block;margin:0 auto}
 .dish-label-figure figcaption{font-size:.88rem;color:var(--muted);font-weight:600;margin-top:10px;line-height:1.5}
@@ -336,7 +341,9 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;line-height:1.65;ma
 @media (prefers-color-scheme: dark){.recipe-card{background:#24281E}}
 .recipe-card .rc-head{text-align:center;font-family:Fredoka,Poppins,sans-serif;font-size:1.3rem;font-weight:600;color:var(--pink-dark);margin:0 0 4px}
 @media (prefers-color-scheme: dark){.recipe-card .rc-head{color:var(--pink-soft)}}
-.recipe-card .rc-stickers{text-align:center;font-size:1.6rem;letter-spacing:.15em;margin-bottom:8px}
+.recipe-card .rc-stickers{text-align:center;margin-bottom:8px}
+.recipe-card .rc-stickers svg{width:132px;height:56px;max-width:70%}
+.recipe-card .rc-head .rc-chef-svg{width:34px;height:15px;vertical-align:middle;margin-right:4px}
 .recipe-card h3{font-size:1.02rem;margin:14px 0 8px;color:var(--sage-dark)}
 @media (prefers-color-scheme: dark){.recipe-card h3{color:var(--olive)}}
 .recipe-card ul,.recipe-card ol{margin:0;padding-left:20px;font-size:.92rem;line-height:1.65}
@@ -501,7 +508,7 @@ footer b{color:var(--ink)}
   </div>
 
   <div class="bottom-eval" id="bottomEval">
-    <h2>¿Ya llegaste hasta abajo? 👩‍🍳</h2>
+    <h2>¿Ya llegaste hasta abajo?</h2>
     <p>Si tu plato ya tiene verduras, proteína, cereal y grasa, evalúalo aquí mismo, sin volver arriba.</p>
     <button class="btn primary" id="btnEvalBottom" disabled>⭐ Evaluar mi plato</button>
   </div>
@@ -851,8 +858,8 @@ var REDUCED_MOTION = !!(window.matchMedia && window.matchMedia('(prefers-reduced
 var LEVELS=[
   {pts:0,icon:'🌱',name:'Semilla'},
   {pts:120,icon:'🌿',name:'Brote'},
-  {pts:300,icon:'🍳',name:'Cocina en marcha'},
-  {pts:550,icon:'👩‍🍳',name:'Chef saludable'},
+  {pts:300,icon:'★',name:'Cocina en marcha'},
+  {pts:550,icon:'✦',name:'Chef saludable'},
   {pts:900,icon:'⭐',name:'Estrella de la cocina'}
 ];
 var BADGES=[
@@ -1091,11 +1098,13 @@ function buildCatalog(){
 
 /* 1. Selector de grupos fijo: acompaña mientras se baja por la lista en el
    celular; toca un grupo para saltar a él y ve cuántos llevas de cada uno. */
+var SHORT_GN={verdura:'Verduras',aoa:'Proteína',leguminosa:'Leguminosas',cereal:'Cereales',aceite:'Grasas',fruta:'Frutas'};
 function buildGroupNav(){
   var nav=document.getElementById('groupNav'); if(!nav) return;
   var icons={verdura:'🥦',aoa:'🍗',leguminosa:'🫘',cereal:'🌾',aceite:'🥑',fruta:'🍓'};
+  var short={verdura:'Verduras',aoa:'Proteína',leguminosa:'Leguminosas',cereal:'Cereales',aceite:'Grasas',fruta:'Frutas'};
   nav.innerHTML=CATS.map(function(cat){
-    return '<button type="button" data-goto="cat-'+cat.id+'">'+(icons[cat.id]||'🍽️')+' '+cat.name.replace(' · el postre (opcional)','')+' <span class="gn-count" data-count="'+cat.id+'">0</span></button>';
+    return '<button type="button" data-goto="cat-'+cat.id+'" aria-label="'+(short[cat.id]||cat.name)+'"><span class="gn-ico">'+(icons[cat.id]||'🍽️')+'</span><span class="gn-name">'+(short[cat.id]||cat.name)+'</span> <span class="gn-count" data-count="'+cat.id+'">0</span></button>';
   }).join('');
   nav.querySelectorAll('[data-goto]').forEach(function(b){
     b.addEventListener('click',function(){
@@ -1111,9 +1120,12 @@ function renderGroupNav(){
     var n=list.filter(function(f){return f.c===cat.id}).length;
     var btn=nav.querySelector('[data-goto="cat-'+cat.id+'"]');
     if(!btn) return;
-    var cnt=btn.querySelector('.gn-count'); if(cnt) cnt.textContent=n;
     var z=ZONE_OF[cat.id], need=(ZONES.filter(function(zz){return zz.id===z})[0]||{need:0}).need;
-    btn.classList.toggle('done', need>0 ? countZ(list,z)>=need : n>0);
+    var have=countZ(list,z);
+    var cnt=btn.querySelector('.gn-count'); if(cnt) cnt.textContent=(need>0?have+'/'+need:String(n));
+    btn.classList.toggle('done', need>0 ? have>=need : n>0);
+    btn.classList.toggle('missing', need>0 && have<need);
+    btn.setAttribute('aria-label',(SHORT_GN[cat.id]||cat.name)+': llevas '+have+(need>0?' de '+need:'')+(need>0&&have<need?', te faltan '+(need-have):''));
   });
 }
 function scrollToNextGroup(doneZoneId){
@@ -1208,6 +1220,10 @@ function renderIronTip(list){
 
 /* Logos oficiales de redes (SVG) para el tip y los botones sociales */
 var IG_SVG='<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>';
+/* Dibujos de cocina estilo único de Carolina (vector plano, no emoji):
+   gorro de chef blanco con banda rosita y ribete azul petróleo,
+   cuchara mostaza y tenedor azul petróleo. Se usa en la tarjeta de receta. */
+var CHEF_SVG='<svg class="rc-chef-svg" viewBox="0 0 132 56" width="132" height="56" role="img" aria-label="Gorro de chef con cuchara y tenedor" xmlns="http://www.w3.org/2000/svg"><g stroke="#1F5F5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 32c-9-2-13-9-10-17 2-5 8-7 13-5 1-6 7-10 13-9 5 1 9 5 10 10 5-2 11 0 13 5 3 6-1 13-8 14-1 1-2 2-3 2z" fill="#FFFDF6"/><rect x="28" y="32" width="38" height="13" rx="6" fill="#F2C9D2"/><circle cx="38" cy="38.5" r="1.6" fill="#C24968" stroke="none"/><circle cx="48" cy="38.5" r="1.6" fill="#C24968" stroke="none"/><circle cx="58" cy="38.5" r="1.6" fill="#C24968" stroke="none"/></g><g stroke="#1F5F5B" stroke-width="2.4" stroke-linecap="round"><ellipse cx="86" cy="12" rx="6" ry="9" fill="#C08A2D"/><line x1="86" y1="21" x2="86" y2="48"/></g><g stroke="#1F5F5B" stroke-width="2.4" stroke-linecap="round"><line x1="104" y1="6" x2="104" y2="48"/><line x1="99" y1="6" x2="99" y2="16"/><line x1="109" y1="6" x2="109" y2="16"/><line x1="99" y1="16" x2="109" y2="16"/></g><circle cx="118" cy="10" r="3" fill="#C96F4A" stroke="none"/><circle cx="124" cy="20" r="2.2" fill="#C08A2D" stroke="none"/></svg>';
 var FB_SVG='<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>';
 var WA_SVG='<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>';
 
@@ -1414,7 +1430,7 @@ function buildLabelledDishImage(list, plateName){
     ctx.strokeStyle='#C24968'; ctx.lineWidth=6; ctx.strokeRect(6,6,W-12,H-12);
     ctx.textAlign='center';
     ctx.fillStyle='#A23652'; ctx.font='700 44px Fredoka, Poppins, sans-serif';
-    ctx.fillText('👩‍🍳 '+plateName, W/2, 62);
+    ctx.fillText(plateName, W/2, 62);
     return loadImgEl(dishURL).then(function(dishIm){
       var y=96;
       if(dishIm){
@@ -1527,8 +1543,8 @@ function evaluate(){
     +rewardsHtml
     +'<div class="plate-name"><small>'+(customName?'El nombre que tú le pusiste':'Tu creación se llama')+'</small><strong>“'+plateName+'”</strong></div>'
     +'<figure class="dish-figure"><p class="dish-title">🍽️ Tu platillo ya finalizado</p><img id="dishImg" alt="Tu platillo ya finalizado con todos los alimentos combinados en un solo plato"><figcaption>Así quedó tu creación: todo junto y combinado en un solo plato, con la fruta en su platito de postre 💚<br>Esta misma foto grande va en tu PDF.</figcaption></figure>'
-    +'<figure class="dish-label-figure"><p class="dish-title">👩‍🍳 Tu platillo con sus alimentos</p><img id="dishLabelImg" alt="Tu platillo con cada alimento etiquetado con su grupo"><figcaption>Cada alimento con su grupo entre paréntesis, como en mis fotos de platillos 💚</figcaption><ul class="dish-label-list">'+groupList(list).map(function(g){return '<li><img src="'+imgSrc(g.f.img)+'" alt="" onerror="this.style.display=\'none\'"><span><span class="dl-name">'+g.f.n+' ('+GROUP_LABEL[g.f.z]+')</span>'+(g.n>1?' ×'+g.n:'')+'<br><span class="dl-por">1 equivalente: '+g.f.por+'</span></span></li>'}).join('')+'</ul></figure>'
-    +'<div class="recipe-card"><p class="rc-stickers">👩‍🍳 🍳 🥄 🍴</p><p class="rc-head">Tu receta: “'+plateName+'”</p><h3>🥗 Ingredientes</h3><ul>'+groupList(list).map(function(g){return '<li><b>'+g.f.n+' ('+GROUP_LABEL[g.f.z]+')</b>'+(g.n>1?' ×'+g.n:'')+' — 1 equivalente: '+g.f.por+'</li>'}).join('')+'</ul><h3>👩‍🍳 Procedimiento</h3><ol>'+recipeSteps(list).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></div>'
+    +'<figure class="dish-label-figure"><p class="dish-title"><span class="mini-chef">'+CHEF_SVG+'</span> Tu platillo con sus alimentos</p><img id="dishLabelImg" alt="Tu platillo con cada alimento etiquetado con su grupo"><figcaption>Cada alimento con su grupo entre paréntesis, como en mis fotos de platillos 💚</figcaption><ul class="dish-label-list">'+groupList(list).map(function(g){return '<li><img src="'+imgSrc(g.f.img)+'" alt="" onerror="this.style.display=\'none\'"><span><span class="dl-name">'+g.f.n+' ('+GROUP_LABEL[g.f.z]+')</span>'+(g.n>1?' ×'+g.n:'')+'<br><span class="dl-por">1 equivalente: '+g.f.por+'</span></span></li>'}).join('')+'</ul></figure>'
+    +'<div class="recipe-card"><p class="rc-stickers">'+CHEF_SVG+'</p><p class="rc-head">Tu receta: “'+plateName+'”</p><h3>Ingredientes</h3><ul>'+groupList(list).map(function(g){return '<li><b>'+g.f.n+' ('+GROUP_LABEL[g.f.z]+')</b>'+(g.n>1?' ×'+g.n:'')+' — 1 equivalente: '+g.f.por+'</li>'}).join('')+'</ul><h3>Procedimiento</h3><ol>'+recipeSteps(list).map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol></div>'
     +'<div class="result-grid"><div class="result-col"><h3>✅ Lo que hiciste muy bien</h3><ul>'+good.map(function(g){return '<li>'+g+'</li>'}).join('')+'</ul></div>'
     +(improve.length?'<div class="result-col"><h3>💡 Para subir de nivel</h3><ul>'+improve.map(function(g){return '<li>'+g+'</li>'}).join('')+'</ul></div>':'<div class="result-col"><h3>💡 Siguiente nivel</h3><ul><li>Prueba otro reto: cambia el modo de juego arriba y arma un plato distinto.</li></ul></div>')
     +'</div>'
@@ -1854,15 +1870,25 @@ function imgDataURL(src){
 }
 
 /* Gorro de cocina y utensilios en vectores para el PDF tipo receta. */
+/* Gorro de chef y utensilios dibujados a mano en vectores (estilo único de
+   Carolina: gorro blanco con banda rosita y ribete azul petróleo #1F5F5B,
+   cuchara mostaza y tenedor azul petróleo). Nunca emoji: las fuentes del
+   PDF no dibujan emoji. */
 function drawChefHat(doc,x,y,s){
-  doc.setFillColor(255,255,255); doc.setDrawColor(169,58,85); doc.setLineWidth(0.9);
-  doc.circle(x-3.2*s,y-2*s,3.4*s,'FD'); doc.circle(x,y-3.4*s,3.8*s,'FD'); doc.circle(x+3.2*s,y-2*s,3.4*s,'FD');
-  doc.setFillColor(255,255,255); doc.roundedRect(x-6*s,y-1*s,12*s,4.5*s,1.2,1.2,'FD');
+  var TEAL=[31,95,91], TERRA=[201,111,74], PINKD=[194,73,104];
+  doc.setFillColor(255,253,246); doc.setDrawColor(TEAL[0],TEAL[1],TEAL[2]); doc.setLineWidth(0.9);
+  doc.circle(x-3.4*s,y-2.2*s,3.4*s,'FD'); doc.circle(x,y-3.6*s,3.9*s,'FD'); doc.circle(x+3.4*s,y-2.2*s,3.4*s,'FD');
+  doc.setFillColor(242,201,210); doc.roundedRect(x-6.2*s,y-1.2*s,12.4*s,4.6*s,1.4,1.4,'FD');
+  doc.setFillColor(PINKD[0],PINKD[1],PINKD[2]);
+  doc.circle(x-3*s,y+1.1*s,0.55*s,'F'); doc.circle(x,y+1.1*s,0.55*s,'F'); doc.circle(x+3*s,y+1.1*s,0.55*s,'F');
+  doc.setFillColor(TERRA[0],TERRA[1],TERRA[2]); doc.circle(x+8.5*s,y-4.5*s,0.9*s,'F');
 }
 function drawUtensils(doc,x,y){
-  doc.setDrawColor(95,127,62); doc.setLineWidth(1.1);
-  doc.ellipse(x,y,1.6,2.6,0,0,360,'D'); doc.line(x,y+2.6,x,y+9);
-  doc.line(x+7,y,x+7,y+9); doc.line(x+5.4,y,x+5.4,y+3.4); doc.line(x+7,y,x+7,y+3.4); doc.line(x+8.6,y,x+8.6,y+3.4);
+  var TEAL=[31,95,91], GOLD=[192,138,45];
+  doc.setDrawColor(TEAL[0],TEAL[1],TEAL[2]); doc.setLineWidth(1.1);
+  doc.setFillColor(GOLD[0],GOLD[1],GOLD[2]);
+  doc.ellipse(x,y,1.7,2.8,0,0,360,'FD'); doc.line(x,y+2.8,x,y+9.5);
+  doc.line(x+7,y,x+7,y+9.5); doc.line(x+5.4,y,x+5.4,y+3.6); doc.line(x+8.6,y,x+8.6,y+3.6); doc.line(x+5.4,y+3.6,x+8.6,y+3.6);
 }
 
 function downloadPDF(){
