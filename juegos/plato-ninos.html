@@ -709,7 +709,7 @@ function loadImage(src){
   });
 }
 function foodImage(f){
-  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200"><rect width="100" height="100" fill="#ffffff"/>' + f.art + '</svg>';
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="200" height="200">' + f.art + '</svg>';
   return loadImage("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg));
 }
 function wrapText(ctx, text, x, y, maxWidth, lineHeight){
@@ -725,6 +725,99 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight){
   }
   if(line) ctx.fillText(line, x, y);
   return y + lineHeight;
+}
+function drawArcText(ctx, text, cx, cy, radius, centerAngle, flip, color){
+  var widths = [], total = 0, i, w;
+  for(i = 0; i < text.length; i++){
+    w = ctx.measureText(text[i]).width;
+    widths.push(w);
+    total += w;
+  }
+  var angle = flip ? centerAngle + (total / radius) / 2 : centerAngle - (total / radius) / 2;
+  ctx.save();
+  ctx.fillStyle = color;
+  ctx.strokeStyle = "rgba(255,255,255,0.88)";
+  ctx.lineWidth = 5;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  for(i = 0; i < text.length; i++){
+    var step = widths[i] / radius;
+    if(flip){
+      angle -= step / 2;
+      ctx.save();
+      ctx.translate(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius);
+      ctx.rotate(angle - Math.PI / 2);
+      ctx.strokeText(text[i], 0, 0);
+      ctx.fillText(text[i], 0, 0);
+      ctx.restore();
+      angle -= step / 2;
+    } else {
+      angle += step / 2;
+      ctx.save();
+      ctx.translate(cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius);
+      ctx.rotate(angle + Math.PI / 2);
+      ctx.strokeText(text[i], 0, 0);
+      ctx.fillText(text[i], 0, 0);
+      ctx.restore();
+      angle += step / 2;
+    }
+  }
+  ctx.restore();
+}
+function drawGroupArrow(ctx, cx, cy, R, angle, color){
+  var x0 = cx + Math.cos(angle) * (R + 48), y0 = cy + Math.sin(angle) * (R + 48);
+  var x1 = cx + Math.cos(angle) * (R + 16), y1 = cy + Math.sin(angle) * (R + 16);
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 6;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.beginPath();
+  ctx.moveTo(x0, y0);
+  ctx.lineTo(x1, y1);
+  ctx.stroke();
+  [-2.65, 2.65].forEach(function(off){
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x1 + Math.cos(angle + off) * 20, y1 + Math.sin(angle + off) * 20);
+    ctx.stroke();
+  });
+  ctx.restore();
+}
+function drawSocialIcon(ctx, kind, x, y, s){
+  ctx.save();
+  if(kind === "fb"){
+    ctx.fillStyle = "#1877f2";
+    ctx.beginPath(); ctx.arc(x + s/2, y + s/2, s/2, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "700 " + Math.round(s * 0.78) + "px Poppins, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("f", x + s/2, y + s/2 + s * 0.08);
+  } else if(kind === "ig"){
+    var grad = ctx.createLinearGradient(x, y + s, x + s, y);
+    grad.addColorStop(0, "#f9ce34");
+    grad.addColorStop(0.5, "#ee2a7b");
+    grad.addColorStop(1, "#6228d7");
+    ctx.strokeStyle = grad;
+    ctx.lineWidth = Math.max(3, s * 0.11);
+    ctx.beginPath(); ctx.roundRect(x + 2, y + 2, s - 4, s - 4, s * 0.3); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x + s/2, y + s/2, s * 0.21, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = "#ee2a7b";
+    ctx.beginPath(); ctx.arc(x + s * 0.76, y + s * 0.24, s * 0.07, 0, Math.PI * 2); ctx.fill();
+  } else {
+    ctx.fillStyle = "#25d366";
+    ctx.beginPath(); ctx.arc(x + s/2, y + s/2, s/2, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(x + s * 0.22, y + s * 0.78);
+    ctx.lineTo(x + s * 0.16, y + s * 0.98);
+    ctx.lineTo(x + s * 0.4, y + s * 0.86);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "700 " + Math.round(s * 0.62) + "px Poppins, sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("✆", x + s/2, y + s/2 + 1);
+  }
+  ctx.restore();
 }
 async function buildPlateCanvas(){
   var W = 1190, H = 1684;
@@ -746,19 +839,20 @@ async function buildPlateCanvas(){
   ctx.restore();
   try{
     var logo = await loadImage("../logo-corazon-trigo.png");
-    ctx.drawImage(logo, W/2 - 55, 36, 110, 110);
+    ctx.drawImage(logo, 42, 24, 128, 128);
   }catch(e){}
   ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
   ctx.fillStyle = "#1e5b3e";
-  ctx.font = "700 58px Poppins, sans-serif";
+  ctx.font = "700 56px Poppins, sans-serif";
   var title = ($("plateName").value || "").trim() || "¡Mi plato del Bien Comer!";
-  ctx.fillText(title, W/2, 215, W - 240);
+  ctx.fillText(title, W/2 + 46, 96, W - 330);
   var n = kidName();
   var fecha = new Date().toLocaleDateString("es-MX", {day:"numeric", month:"long", year:"numeric"});
   ctx.fillStyle = "#5b6b60";
-  ctx.font = "500 30px Poppins, sans-serif";
-  ctx.fillText("Mi plato del Bien Comer" + (n ? " · armado por " + n : "") + " · " + fecha, W/2, 262, W - 200);
-  var cx = 520, cy = 640, R = 330;
+  ctx.font = "500 27px Poppins, sans-serif";
+  ctx.fillText("Mi plato del Bien Comer" + (n ? " · armado por " + n : "") + " · " + fecha, W/2 + 46, 148, W - 330);
+  var cx = 505, cy = 588, R = 292;
   function wedge(a0, a1, fill, stroke){
     ctx.beginPath();
     ctx.moveTo(cx, cy);
@@ -774,7 +868,7 @@ async function buildPlateCanvas(){
   wedge(0, Math.PI / 2, "#fdeeda", "#f07d1a");
   wedge(Math.PI / 2, Math.PI * 3 / 4, "#eee8f6", "#7a5aa0");
   wedge(Math.PI * 3 / 4, Math.PI, "#f9e6e4", "#c93a32");
-  ctx.beginPath(); ctx.arc(cx, cy, 76, 0, Math.PI * 2);
+  ctx.beginPath(); ctx.arc(cx, cy, 68, 0, Math.PI * 2);
   ctx.fillStyle = "#eef6da"; ctx.fill();
   ctx.lineWidth = 6; ctx.strokeStyle = "#65a30d"; ctx.stroke();
   ctx.save();
@@ -786,36 +880,39 @@ async function buildPlateCanvas(){
     counters[f.group]++;
     var spots = POSITIONS[f.group];
     var spot = spots[idx % spots.length];
-    var size = spot[2] * 1.9;
+    var size = spot[2] * 1.68;
     var x = cx - R + (spot[0] / 100) * 2 * R;
     var y = cy - R + (spot[1] / 100) * 2 * R;
     ctx.drawImage(foodImgs[id], x - size/2, y - size/2, size, size);
   });
   ctx.restore();
-  ctx.font = "700 30px Poppins, sans-serif";
-  ctx.fillStyle = "#2e9e4f";
-  ctx.fillText("Verduras y frutas · la mitad del plato", cx, cy - R - 26);
-  ctx.fillStyle = "#f07d1a";
-  ctx.fillText("Cereales · 1/4 del plato", cx + R - 60, cy + R + 48);
-  ctx.fillStyle = "#7a5aa0";
-  ctx.fillText("Leguminosas · opcional", cx - 90, cy + R + 48);
-  ctx.fillStyle = "#c93a32";
-  ctx.save();
-  ctx.translate(cx - R - 34, cy);
-  ctx.rotate(-Math.PI / 2);
-  ctx.fillText("Origen animal", 0, 0);
-  ctx.restore();
+  ctx.font = "700 29px Poppins, sans-serif";
+  drawArcText(ctx, "Verduras y frutas · la mitad del plato", cx, cy, R - 38, -Math.PI / 2, false, "#2e9e4f");
+  ctx.font = "700 28px Poppins, sans-serif";
+  drawArcText(ctx, "Cereales · un cuarto", cx, cy, R - 38, Math.PI / 4, true, "#d96f16");
+  ctx.font = "700 25px Poppins, sans-serif";
+  drawArcText(ctx, "Leguminosas", cx, cy, R - 36, Math.PI * 5 / 8, true, "#7a5aa0");
+  ctx.font = "600 21px Poppins, sans-serif";
+  drawArcText(ctx, "opcional", cx, cy, R - 74, Math.PI * 5 / 8, true, "#7a5aa0");
+  ctx.font = "700 25px Poppins, sans-serif";
+  drawArcText(ctx, "Origen animal", cx, cy, R - 36, Math.PI * 7 / 8, true, "#c93a32");
+  drawGroupArrow(ctx, cx, cy, R, -Math.PI / 2, "#2e9e4f");
+  drawGroupArrow(ctx, cx, cy, R, Math.PI / 4, "#f07d1a");
+  drawGroupArrow(ctx, cx, cy, R, Math.PI * 5 / 8, "#7a5aa0");
+  drawGroupArrow(ctx, cx, cy, R, Math.PI * 7 / 8, "#c93a32");
+  ctx.textAlign = "center";
   ctx.fillStyle = "#65a30d";
-  ctx.fillText("Grasas saludables", cx + 250, cy - R - 90);
-  ctx.strokeStyle = "#65a30d"; ctx.lineWidth = 5; ctx.lineCap = "round";
+  ctx.font = "700 32px Poppins, sans-serif";
+  ctx.fillText("Grasas saludables", 962, 368);
+  ctx.strokeStyle = "#65a30d"; ctx.lineWidth = 5; ctx.lineCap = "round"; ctx.lineJoin = "round";
   ctx.beginPath();
-  ctx.moveTo(cx + 250, cy - R - 70);
-  ctx.quadraticCurveTo(cx + 300, cy - 180, cx + 62, cy - 48);
+  ctx.moveTo(878, 390);
+  ctx.quadraticCurveTo(790, 478, 562, 546);
   ctx.stroke();
   ctx.beginPath();
-  ctx.moveTo(cx + 48, cy - 70); ctx.lineTo(cx + 64, cy - 46); ctx.lineTo(cx + 88, cy - 58);
+  ctx.moveTo(562, 546); ctx.lineTo(592, 540); ctx.lineTo(574, 568);
   ctx.stroke();
-  var gx = 930, gy = 470;
+  var gx = 902, gy = 512;
   ctx.strokeStyle = "#e5638c"; ctx.lineWidth = 12;
   ctx.beginPath(); ctx.moveTo(gx + 66, gy + 30); ctx.lineTo(gx + 96, gy - 34); ctx.stroke();
   ctx.beginPath();
@@ -848,34 +945,34 @@ async function buildPlateCanvas(){
   ctx.font = "500 26px Poppins, sans-serif";
   ctx.fillText("para tomar", gx + 60, gy + 290);
   ctx.fillText("todos los días", gx + 60, gy + 326);
-  var y = 1085;
+  var y = 952;
   ctx.textAlign = "left";
   ctx.fillStyle = "#22302a";
-  ctx.font = "700 34px Poppins, sans-serif";
+  ctx.font = "700 33px Poppins, sans-serif";
   ctx.fillText("Los ingredientes que eligió, por grupo:", 90, y);
-  y += 26;
+  y += 22;
   var rows = ["verduras","cereales","animal","leguminosas","grasas"].map(function(gid){
     var items = selected.map(foodById).filter(function(f){ return f.group===gid; });
     return items.length ? {g: groupById(gid), items: items} : null;
   }).filter(Boolean);
   rows.push({g: {name:"Para tomar", color:"#2b6cb0", soft:"#eaf6ff", benefit:BENEFIT_WATER}, items: [{id:null, name:"Agua natural"}]});
   rows.forEach(function(row){
-    var rowH = 86;
+    var rowH = 64;
     ctx.fillStyle = row.g.soft;
-    ctx.beginPath(); ctx.roundRect(90, y, W - 180, rowH, 16); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(90, y, W - 180, rowH, 14); ctx.fill();
     ctx.fillStyle = row.g.color;
     ctx.beginPath(); ctx.roundRect(90, y, 12, rowH, 6); ctx.fill();
-    ctx.font = "700 24px Poppins, sans-serif";
+    ctx.font = "700 21px Poppins, sans-serif";
     ctx.fillStyle = row.g.color;
-    ctx.fillText(row.g.name.toUpperCase(), 122, y + 32);
-    ctx.font = "600 26px Poppins, sans-serif";
+    ctx.fillText(row.g.name.toUpperCase(), 122, y + 26);
+    ctx.font = "600 24px Poppins, sans-serif";
     ctx.fillStyle = "#22302a";
-    ctx.fillText(row.items.map(function(f){ return f.name; }).join(", "), 122, y + 66, W - 470);
+    ctx.fillText(row.items.map(function(f){ return f.name; }).join(", "), 122, y + 53, W - 470);
     var tx = W - 110;
     row.items.slice(0, 4).forEach(function(f){
-      if(f.id){ tx -= 76; ctx.drawImage(foodImgs[f.id], tx, y + 8, 70, 70); }
+      if(f.id){ tx -= 62; ctx.drawImage(foodImgs[f.id], tx, y + 5, 54, 54); }
     });
-    y += rowH + 12;
+    y += rowH + 7;
   });
   var congrats = countOf("animal") && countOf("leguminosas")
     ? "¡Felicidades! Elegiste proteína de origen animal y también de las plantas. ¡Qué plato tan completo!"
@@ -884,18 +981,45 @@ async function buildPlateCanvas(){
       : "¡Felicidades! Tu plato tiene de todo un poco. ¡Qué bien lo armaste!";
   ctx.textAlign = "center";
   ctx.fillStyle = "#1e5b3e";
-  ctx.font = "700 30px Poppins, sans-serif";
-  y = wrapText(ctx, "🎉 " + congrats, W/2, y + 18, W - 240, 40);
+  ctx.font = "700 28px Poppins, sans-serif";
+  var congratsY = Math.max(y + 30, 1424);
+  y = wrapText(ctx, "🎉 " + congrats, W/2, congratsY, W - 260, 38);
+  ctx.fillStyle = "#5b6b60";
+  ctx.font = "500 21px Poppins, sans-serif";
+  ctx.fillText("Esto no sustituye una consulta. Guía general basada en el Plato del Bien Comer (NOM-043-SSA2-2012).", W/2, Math.max(y + 16, 1492), W - 140);
   ctx.fillStyle = "#e2efe4";
-  ctx.fillRect(0, H - 150, W, 150);
+  ctx.fillRect(0, H - 164, W, 164);
   ctx.fillStyle = "#1e5b3e";
   ctx.font = "700 30px Poppins, sans-serif";
-  ctx.fillText("Nutrióloga Carolina Abarca", W/2, H - 104);
-  ctx.font = "500 25px Poppins, sans-serif";
+  ctx.fillText("Nutrióloga Carolina Abarca", W/2, H - 122);
+  ctx.font = "500 24px Poppins, sans-serif";
   ctx.fillStyle = "#3d5546";
-  ctx.fillText("Nutrióloga clínica · Céd. Prof. 1342535", W/2, H - 68);
-  ctx.font = "600 24px Poppins, sans-serif";
-  ctx.fillText("WhatsApp 998 269 1057 · Instagram @nutriologacarolinaa · Facebook Nutrióloga Carolina Abarca", W/2, H - 32, W - 120);
+  ctx.fillText("Nutrióloga clínica · Céd. Prof. 1342535", W/2, H - 88);
+  var contacts = [
+    {kind:"wa", text:"WhatsApp 998 269 1057"},
+    {kind:"ig", text:"Instagram @nutriologacarolinaa"},
+    {kind:"fb", text:"Facebook · Nutrióloga Carolina Abarca"}
+  ];
+  var contactSize = 22, iconSize = 30, gap = 34, totalW = 0;
+  function measureContacts(){
+    ctx.font = "600 " + contactSize + "px Poppins, sans-serif";
+    totalW = contacts.reduce(function(sum, c){ return sum + iconSize + 8 + ctx.measureText(c.text).width; }, 0) + gap * (contacts.length - 1);
+  }
+  measureContacts();
+  while(totalW > W - 70 && contactSize > 16){
+    contactSize -= 1;
+    measureContacts();
+  }
+  var contactX = (W - totalW) / 2;
+  var contactY = H - 48;
+  ctx.textAlign = "left";
+  ctx.fillStyle = "#22302a";
+  contacts.forEach(function(c){
+    drawSocialIcon(ctx, c.kind, contactX, contactY - iconSize + 8, iconSize);
+    ctx.font = "600 " + contactSize + "px Poppins, sans-serif";
+    ctx.fillText(c.text, contactX + iconSize + 8, contactY);
+    contactX += iconSize + 8 + ctx.measureText(c.text).width + gap;
+  });
   return canvas;
 }
 function canvasToPdfBlob(canvas){
