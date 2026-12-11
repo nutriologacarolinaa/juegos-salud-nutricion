@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#FBF6EC">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#191C15">
+<link rel="icon" href="data:,">
+<title>Arma tu plato para niños — Juegos de salud y nutrición</title>
+<meta name="description" content="Arma tu plato para niños: alimentos de dibujo que sonríen, en el Plato del Bien Comer. Para niñas y niños, sin prohibir nada y sin culpa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF6EC; --card:#FFFEFA; --ink:#2C3524; --muted:#59684E;
+  --line:#E6DCC8; --line-soft:#EFE7D6;
+  --sage:#8AA86B; --sage-dark:#56703A; --sage-light:#EEF3E1;
+  --pink:#C24968; --pink-dark:#A23652; --pink-light:#FCEEF1;
+  --gold:#C08A2D; --gold-soft:#EFD9A7; --cream:#FFF6E0; --coral:#E86A4A;
+  --veg:#3E8F4C; --cereal:#C07F24; --legum:#C65D3B; --animal:#C24968; --grasa:#7A9A3E;
+  --radius:18px; --radius-lg:26px;
+  --shadow:0 2px 6px rgba(84,66,28,.05),0 14px 34px rgba(84,66,28,.07);
+  --shadow-sm:0 1px 3px rgba(84,66,28,.06),0 6px 16px rgba(84,66,28,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#191C15; --card:#24281E; --ink:#F2EFE4; --muted:#B3BCA6; --line:#3B4131; --line-soft:#333929; --sage-light:#2C3822; --pink-light:#38222A; --cream:#322A15; }
+}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,#FBEDEF 0,#FBF3E4 300px,#F3F6E6 760px,var(--bg) 1100px);background-color:var(--bg);color:var(--ink);line-height:1.55;font-size:16px;-webkit-font-smoothing:antialiased}
+@media (prefers-color-scheme: dark){body{background:linear-gradient(180deg,#2A1D22 0,#20211A 340px,#191C15 900px)}}
+button{font-family:inherit;cursor:pointer;min-height:44px;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--sage);outline-offset:2px;border-radius:6px}
+h1,h2,h3{font-family:"Baloo 2",Poppins,sans-serif;font-weight:800;line-height:1.12;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 20px 88px;position:relative}
+@media(max-width:560px){.wrap{padding:16px 14px calc(72px + env(safe-area-inset-bottom,0px))}}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.05rem}
+.brand img{width:36px;height:36px;border-radius:50%;background:#fff}
+.backlink{color:var(--sage-dark);font-weight:600;text-decoration:none;font-size:.92rem}
+.backlink:hover{text-decoration:underline}
+.sound-btn{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.88rem;min-height:40px}
+.hero{text-align:center;padding:18px 8px 4px}
+.hero .pill{display:inline-block;background:var(--sage-light);color:var(--sage-dark);font-weight:600;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;padding:7px 15px;border-radius:999px;border:1px solid var(--sage)}
+.hero h1{font-size:clamp(2.1rem,5.4vw,3.2rem);margin:14px 0 8px}
+.hero h1 span{color:var(--coral)}
+.hero p{max-width:620px;margin:0 auto;color:var(--muted);font-size:1rem;line-height:1.6}
+.steps{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:18px 0 4px}
+.step-chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:.88rem;box-shadow:var(--shadow-sm)}
+.step-chip b{color:var(--coral)}
+.checklist{list-style:none;margin:18px auto 0;padding:0;max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.checklist{grid-template-columns:1fr}}
+.checklist li{font-size:.88rem;display:flex;gap:9px;align-items:center;background:var(--card);border:1px solid var(--line-soft);border-radius:12px;padding:9px 12px;transition:background .3s ease}
+.checklist li .box{flex:0 0 22px;width:22px;height:22px;border-radius:7px;border:2px solid var(--sage);display:grid;place-items:center;font-size:.85rem;color:#fff;font-weight:700}
+.checklist li.done{background:var(--sage-light)}
+.checklist li.done .box{background:var(--sage);border-color:var(--sage)}
+.layout{display:grid;grid-template-columns:460px 1fr;gap:26px;margin-top:26px;align-items:start}
+@media(max-width:980px){.layout{grid-template-columns:1fr}}
+.plate-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px 20px;box-shadow:var(--shadow);position:sticky;top:14px}
+@media(max-width:980px){.plate-panel{position:relative;top:0}}
+.plate-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.plate-head h2{font-size:1.35rem}
+.grasa-tag{position:relative;background:#EEF3E1;border:2px solid #7A9A3E;color:#4C6B23;font-weight:700;font-size:.8rem;padding:6px 12px;border-radius:999px;box-shadow:var(--shadow-sm)}
+.grasa-tag small{display:block;font-weight:500;font-size:.68rem;color:#6B7F45}
+.grasa-arrow{position:absolute;right:18px;top:100%;width:70px;height:56px;pointer-events:none;z-index:5}
+.plate-scene{display:flex;gap:16px;justify-content:center;align-items:flex-end;flex-wrap:wrap;padding:18px 8px 10px;border-radius:18px;background:linear-gradient(180deg,#FDF9F1,#F6EDDC);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 4px 14px rgba(60,45,15,.18);margin-top:26px}
+.plate{width:min(400px,86vw);height:min(400px,86vw);flex:0 0 auto;border-radius:50%;background-image:radial-gradient(circle at 50% 42%,#fff 0 58%,#F3ECDC 59% 72%,#E6D9BF 73% 100%),radial-gradient(rgba(90,80,70,.18) 1.3px,transparent 1.4px);background-size:100% 100%,24px 28px;border:6px solid #E9DEC9;position:relative;box-shadow:inset 0 6px 18px rgba(84,66,28,.07),0 16px 30px rgba(84,66,28,.12);overflow:hidden}
+@media (prefers-color-scheme: dark){.plate{background:radial-gradient(circle at 50% 42%,#2E332A 0 58%,#3A4033 59% 72%,#23281F 73% 100%);border-color:#3A4033}}
+.zone{position:absolute;overflow:hidden;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;padding:26px 10px 8px}
+.zone-veg{top:0;left:0;width:100%;height:52%;background:rgba(143,170,62,.12);border-bottom:2px dashed rgba(120,140,50,.45)}
+.zone-prot{bottom:0;left:0;width:50%;height:48%;background:rgba(194,73,104,.08);border-right:2px dashed rgba(194,73,104,.40)}
+.zone-carb{bottom:0;right:0;width:50%;height:48%;background:rgba(192,138,45,.09)}
+.zone-fat{top:50%;left:50%;transform:translate(-50%,-52%);width:36%;height:36%;z-index:2;background:rgba(143,170,62,.14);border:2px dashed rgba(120,140,50,.5);border-radius:50%;padding:6px}
+.zone-label{position:absolute;font-size:.68rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);z-index:3;white-space:nowrap;background:rgba(255,254,250,.92);padding:3px 9px;border-radius:999px;box-shadow:0 1px 4px rgba(84,66,28,.12)}
+@media (prefers-color-scheme: dark){.zone-label{background:rgba(36,40,30,.92)}}
+.zl-veg{top:6px;left:50%;transform:translateX(-50%)}
+.zl-prot{bottom:8px;left:8px}
+.zl-carb{bottom:8px;right:8px}
+.mini-food{width:46px;height:46px;border:none;background:transparent;padding:0;position:relative;animation:pop .35s ease}
+.mini-food svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 3px rgba(60,45,15,.25))}
+.mini-food:hover::after{content:"✕";position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--pink);color:#fff;font-size:11px;line-height:18px;text-align:center}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.zone-empty{font-size:.8rem;color:var(--muted);text-align:center;padding:4px}
+.water{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 auto}
+.water svg{width:74px;height:110px;filter:drop-shadow(0 3px 6px rgba(60,45,15,.18))}
+.water p{margin:0;font-size:.78rem;font-weight:600;color:#4A7FA5;text-align:center;max-width:110px;line-height:1.35}
+.plate-name{margin-top:16px;display:flex;gap:8px;align-items:center}
+.plate-name label{font-weight:600;font-size:.9rem;white-space:nowrap}
+.plate-name input{flex:1;min-width:0;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:.95rem;background:var(--bg);color:var(--ink)}
+.plate-name input:focus{outline:3px solid var(--sage);outline-offset:1px}
+.plate-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{border:none;border-radius:999px;padding:12px 20px;font-weight:700;font-size:.92rem;text-decoration:none;display:inline-block;text-align:center}
+.btn-primary{background:var(--coral);color:#fff;box-shadow:var(--shadow-sm)}
+.btn-primary:disabled{opacity:.45;cursor:not-allowed}
+.btn-ghost{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+.btn-wa{background:#0E7C40;color:#fff}
+.banner{display:none;margin-top:18px;background:linear-gradient(135deg,#FCEEF1,#FFF6E0);border:2px solid var(--gold-soft);border-radius:var(--radius);padding:18px;text-align:center;box-shadow:var(--shadow)}
+.banner.show{display:block;animation:pop .45s ease}
+.banner h3{font-size:1.5rem;color:var(--pink-dark);margin-bottom:6px}
+.banner p{margin:0 0 12px;color:var(--muted);font-size:.93rem}
+.banner .btn{margin:4px}
+.legend{margin-top:14px;font-size:.8rem;color:var(--muted);text-align:center;line-height:1.5}
+.foods-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-lg);padding:22px 20px;box-shadow:var(--shadow)}
+.group-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{border:2px solid var(--line);background:var(--bg);border-radius:999px;padding:9px 14px;font-weight:700;font-size:.86rem;color:var(--ink);position:relative}
+.tab.active{color:#fff;border-color:transparent}
+.tab .tick{position:absolute;top:-8px;right:-4px;width:22px;height:22px;border-radius:50%;background:var(--sage);color:#fff;font-size:.8rem;line-height:22px;text-align:center;display:none;box-shadow:var(--shadow-sm)}
+.tab.done .tick{display:block}
+.group-benefit{background:var(--sage-light);border-radius:12px;padding:12px 14px;font-size:.9rem;line-height:1.55;margin-bottom:14px}
+.group-benefit b{color:var(--sage-dark)}
+.food-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:12px}
+.food-btn{border:2px solid var(--line);background:var(--bg);border-radius:16px;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:0;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.food-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.food-btn svg{width:76px;height:76px;filter:drop-shadow(0 2px 4px rgba(60,45,15,.18))}
+.food-btn span{font-size:.85rem;font-weight:600;line-height:1.25;text-align:center}
+.food-btn.picked{border-color:var(--sage);background:var(--sage-light)}
+.food-btn.picked::after{content:"¡En tu plato! ✓";font-size:.72rem;font-weight:700;color:var(--sage-dark)}
+.confetti{position:fixed;top:-12px;width:10px;height:16px;z-index:99;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+.bg-food{position:absolute;opacity:.10;pointer-events:none;z-index:0}
+.bg-food svg{width:100%;height:100%}
+.hero,.steps,.checklist,.layout{position:relative;z-index:1}
+.site-footer{margin-top:44px;text-align:center;color:var(--muted);font-size:.88rem;line-height:1.7}
+.site-footer a{color:var(--sage-dark);font-weight:600;text-decoration:none}
+.site-footer .foot-name{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:1.05rem;color:var(--ink)}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="gouache" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/>
+    </filter>
+  </defs>
+</svg>
+<div class="wrap">
+  <div class="bg-food" style="width:90px;height:90px;top:120px;left:-8px" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="56" r="29" fill="#F59E2C"/></svg></div>
+  <div class="bg-food" style="width:70px;height:70px;top:420px;right:6px" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="56" r="30" fill="#E4574B"/></svg></div>
+  <div class="bg-food" style="width:80px;height:80px;bottom:220px;left:2px" aria-hidden="true"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="52" rx="31" ry="24" fill="#B08954"/></svg></div>
+
+  <div class="topbar">
+    <a class="brand" href="../index.html"><img src="../logo-corazon-trigo.png" alt="">Juegos de salud y nutrición</a>
+    <a class="backlink" href="../index.html">← Volver a los juegos</a>
+    <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true">🔊 Sonido</button>
+  </div>
+
+  <section class="hero">
+    <span class="pill">Para niñas y niños · 5 a 10 años</span>
+    <h1>¡A armar <span>tu plato!</span></h1>
+    <p>Toca un alimento de cada grupo y arma tu plato. Todos los alimentos tienen su lugar: sin prohibir nada y sin culpa.</p>
+    <div class="steps">
+      <span class="step-chip"><b>1.</b> Elige un grupo</span>
+      <span class="step-chip"><b>2.</b> Toca un alimento</span>
+      <span class="step-chip"><b>3.</b> ¡Completa tu plato!</span>
+    </div>
+    <ul class="checklist" id="checklist">
+      <li data-need="verduras"><span class="box"></span>Verduras y frutas · la mitad del plato</li>
+      <li data-need="proteina"><span class="box"></span>Proteína · origen animal o leguminosas</li>
+      <li data-need="cereales"><span class="box"></span>Cereales · un cuarto del plato</li>
+      <li data-need="grasas"><span class="box"></span>Grasas saludables · solo un poquito</li>
+    </ul>
+  </section>
+
+  <div class="layout">
+    <section class="plate-panel" aria-label="Tu plato">
+      <div class="plate-head">
+        <h2>Tu plato</h2>
+        <div class="grasa-tag">Grasas saludables<small>Un poquito, al centro</small>
+          <svg class="grasa-arrow" viewBox="0 0 70 56" aria-hidden="true"><path d="M62 4 C40 10 22 26 14 48" stroke="#7A9A3E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M8 40 L13 52 L22 44" stroke="#7A9A3E" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="plate-scene">
+        <div class="plate" id="plate" role="group" aria-label="Plato del Bien Comer">
+          <div class="zone zone-veg" id="zone-veg"><span class="zone-empty">Toca una verdura o fruta</span></div>
+          <div class="zone zone-prot" id="zone-prot"><span class="zone-empty">Toca una proteína</span></div>
+          <div class="zone zone-carb" id="zone-carb"><span class="zone-empty">Toca un cereal</span></div>
+          <div class="zone zone-fat" id="zone-fat"><span class="zone-empty">Toca una grasa buena</span></div>
+          <span class="zone-label zl-veg">½ verduras y frutas</span>
+          <span class="zone-label zl-prot">¼ proteína</span>
+          <span class="zone-label zl-carb">¼ cereales</span>
+        </div>
+        <div class="water" aria-label="Agua natural">
+          <svg viewBox="0 0 74 110" aria-hidden="true">
+            <path d="M10 6 L64 6 L60 102 Q58 108 52 108 L22 108 Q16 108 14 102 Z" fill="#EAF6FB" stroke="#BFE3F0" stroke-width="3"/>
+            <path d="M14 40 L60 40 L58 100 Q57 104 52 104 L22 104 Q17 104 16 100 Z" fill="#7CC4E8"/>
+            <path d="M20 48 Q26 62 22 78" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+            <circle cx="46" cy="58" r="3" fill="#fff" opacity=".8"/><circle cx="40" cy="72" r="2.4" fill="#fff" opacity=".8"/><circle cx="50" cy="84" r="2.8" fill="#fff" opacity=".8"/>
+            <path d="M30 6 Q34 0 38 6" stroke="#D97AA6" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+          <p>Agua natural · ¡para tomar todos los días!</p>
+        </div>
+      </div>
+      <div class="plate-name">
+        <label for="plateName">✏️ Ponle nombre a tu plato:</label>
+        <input id="plateName" type="text" maxlength="40" placeholder="Mi plato favorito" autocomplete="off">
+      </div>
+      <div class="banner" id="banner" role="status">
+        <h3>🎉 ¡Listo! Tu plato está finalizado 🎉</h3>
+        <p id="bannerText">¡Qué bien lo hiciste! Tu plato tiene de todo: verduras y frutas, proteína, cereales y grasas buenas.</p>
+        <button class="btn btn-primary" id="downloadBtn" type="button">⬇️ Descargar mi plato</button>
+        <button class="btn btn-wa" id="shareBtn" type="button">Compartir</button>
+        <button class="btn btn-ghost" id="againBtn" type="button">Armar otro plato</button>
+      </div>
+      <p class="legend">Las porciones son una guía general y no sustituyen un plan de alimentación personalizado.<br>Toca un alimento en tu plato para quitarlo.</p>
+    </section>
+
+    <section class="foods-panel" aria-label="Elige tus alimentos">
+      <div class="group-tabs" id="groupTabs" role="tablist" aria-label="Grupos de alimentos"></div>
+      <p class="group-benefit" id="groupBenefit"></p>
+      <div class="food-grid" id="foodGrid"></div>
+    </section>
+  </div>
+
+  <footer class="site-footer">
+    <p class="foot-name">Dulce Carolina Abarca Martínez</p>
+    <p>Nutrióloga clínica · Diplomado en Educación en Diabetes</p>
+    <p><a href="https://www.instagram.com/nutriologacarolinaa">@nutriologacarolinaa</a> · <a href="https://wa.me/5219982691057">WhatsApp 998 269 1057</a> · <a href="../index.html">Todos los juegos</a></p>
+    <p>© <span id="year">2026</span> · Hecho con cariño para aprender jugando.</p>
+  </footer>
+</div>
+<script>
+"use strict";
+var INK = "#3A2E2A";
+function face(cx, cy, s){
+  s = s || 1;
+  return '<g stroke-linecap="round">'
+    + '<ellipse cx="' + (cx - 11*s) + '" cy="' + (cy - 3*s) + '" rx="4.4" ry="5.8" fill="' + INK + '"/>'
+    + '<ellipse cx="' + (cx + 11*s) + '" cy="' + (cy - 3*s) + '" rx="4.4" ry="5.8" fill="' + INK + '"/>'
+    + '<circle cx="' + (cx - 9.6*s) + '" cy="' + (cy - 5.4*s) + '" r="1.6" fill="#fff"/>'
+    + '<circle cx="' + (cx + 12.4*s) + '" cy="' + (cy - 5.4*s) + '" r="1.6" fill="#fff"/>'
+    + '<path d="M ' + (cx - 8*s) + ' ' + (cy + 7*s) + ' Q ' + cx + ' ' + (cy + 14*s) + ' ' + (cx + 8*s) + ' ' + (cy + 7*s) + '" stroke="' + INK + '" stroke-width="2.6" fill="none"/>'
+    + '<circle cx="' + (cx - 18*s) + '" cy="' + (cy + 4*s) + '" r="3.6" fill="#F6A8B8" opacity=".7"/>'
+    + '<circle cx="' + (cx + 18*s) + '" cy="' + (cy + 4*s) + '" r="3.6" fill="#F6A8B8" opacity=".7"/></g>';
+}
+function arms(){
+  return '<g stroke="' + INK + '" stroke-width="2.6" fill="none" stroke-linecap="round">'
+    + '<path d="M17 60 Q7 54 9 44"/><path d="M83 60 Q93 54 91 44"/></g>';
+}
+var GROUPS = {
+  verduras: {name:"Verduras y frutas", color:"#3E8F4C", light:"#D8EFE0",
+    benefit:"<b>Verduras y frutas:</b> te ayudan a crecer fuerte, a jugar con energía y a no enfermarte tanto. ¡Van en la mitad del plato!"},
+  cereales: {name:"Cereales", color:"#C07F24", light:"#FDF3C4",
+    benefit:"<b>Cereales:</b> la tortilla, el arroz y el pan te dan energía para correr, jugar y aprender. Van en un cuarto del plato."},
+  leguminosas: {name:"Leguminosas", color:"#C65D3B", light:"#FBE3D3",
+    benefit:"<b>Leguminosas:</b> los frijolitos, las lentejas y las habas son chiquitos pero muy fuertes: te ayudan a crecer. ¡Son proteína de las plantas!"},
+  animal: {name:"Origen animal", color:"#C24968", light:"#FBDCE8",
+    benefit:"<b>Origen animal:</b> el pollo, el pescado y el huevo te ayudan a tener músculos fuertes. Van en un cuarto del plato."},
+  grasas: {name:"Grasas saludables", color:"#7A9A3E", light:"#EEF3E1",
+    benefit:"<b>Grasas saludables:</b> el aguacate y las nueces ayudan a que tu cerebro trabaje bien. Solo van un poquito, como una cucharadita."}
+};
+var FOODS = [
+  {id:"lechuga", name:"Lechuga", group:"verduras", art:'<circle cx="34" cy="56" r="21" fill="#7CBF6A"/><circle cx="66" cy="56" r="21" fill="#7CBF6A"/><circle cx="50" cy="44" r="23" fill="#8ED081"/><path d="M50 34 Q50 66 50 76" stroke="#4E9A51" stroke-width="2" fill="none"/>' + face(50,56) + arms()},
+  {id:"calabacita", name:"Calabacita", group:"verduras", art:'<rect x="37" y="16" width="26" height="68" rx="13" fill="#4E9A51"/><rect x="45" y="16" width="4" height="68" fill="#6FBF73"/><rect x="55" y="16" width="4" height="68" fill="#6FBF73"/><rect x="46" y="8" width="8" height="12" rx="3" fill="#7A9B7E"/>' + face(50,50) + arms()},
+  {id:"brocoli", name:"Brócoli", group:"verduras", art:'<path d="M43 62 L57 62 L54 88 L46 88 Z" fill="#BFE3A0"/><circle cx="31" cy="46" r="16" fill="#3E8F4C"/><circle cx="69" cy="46" r="16" fill="#3E8F4C"/><circle cx="50" cy="33" r="18" fill="#57AB5E"/><circle cx="38" cy="54" r="13" fill="#57AB5E"/><circle cx="62" cy="54" r="13" fill="#57AB5E"/>' + face(50,46) + arms()},
+  {id:"zanahoria", name:"Zanahoria", group:"verduras", art:'<ellipse cx="36" cy="20" rx="5" ry="12" fill="#57AB5E" transform="rotate(-24 36 20)"/><ellipse cx="50" cy="15" rx="5" ry="13" fill="#57AB5E"/><ellipse cx="64" cy="20" rx="5" ry="12" fill="#57AB5E" transform="rotate(24 64 20)"/><path d="M32 30 L68 30 L50 88 Z" fill="#F08A24"/><path d="M40 46 L58 46 M44 60 L56 60" stroke="#D96F16" stroke-width="2.5" stroke-linecap="round"/>' + face(50,48) + arms()},
+  {id:"jitomate", name:"Jitomate", group:"verduras", art:'<circle cx="50" cy="56" r="30" fill="#E4574B"/><path d="M50 30 L44 16 L52 24 L58 14 L58 26 L68 20 L60 30 Z" fill="#3E8F4C"/><rect x="47" y="12" width="6" height="10" rx="3" fill="#7A9B7E"/>' + face(50,58) + arms()},
+  {id:"pepino", name:"Pepino", group:"verduras", art:'<rect x="36" y="14" width="28" height="72" rx="14" fill="#7CBF6A"/><path d="M46 16 L46 84 M54 16 L54 84" stroke="#4E9A51" stroke-width="2.5"/><circle cx="50" cy="16" r="4" fill="#F2D8A7"/>' + face(50,50) + arms()},
+  {id:"nopal", name:"Nopal", group:"verduras", art:'<path d="M50 14 C70 14 79 30 79 50 C79 72 66 88 50 88 C34 88 21 72 21 50 C21 30 30 14 50 14 Z" fill="#57AB5E"/><circle cx="38" cy="36" r="2" fill="#2F6B33"/><circle cx="62" cy="34" r="2" fill="#2F6B33"/><circle cx="34" cy="56" r="2" fill="#2F6B33"/><circle cx="66" cy="56" r="2" fill="#2F6B33"/><circle cx="50" cy="72" r="2" fill="#2F6B33"/>' + face(50,52) + arms()},
+  {id:"manzana", name:"Manzana", group:"verduras", art:'<path d="M50 32 C42 24 28 26 26 40 C24 56 34 78 50 84 C66 78 76 56 74 40 C72 26 58 24 50 32 Z" fill="#E4574B"/><rect x="48" y="14" width="5" height="14" rx="2.5" fill="#7A5A3A" transform="rotate(8 50 20)"/><ellipse cx="63" cy="24" rx="9" ry="4.5" fill="#57AB5E" transform="rotate(-28 63 24)"/>' + face(50,56) + arms()},
+  {id:"naranja", name:"Naranja", group:"verduras", art:'<circle cx="50" cy="56" r="29" fill="#F59E2C"/><circle cx="40" cy="46" r="2" fill="#E8823A"/><circle cx="60" cy="48" r="2" fill="#E8823A"/><circle cx="48" cy="66" r="2" fill="#E8823A"/><ellipse cx="63" cy="26" rx="9" ry="4.5" fill="#57AB5E" transform="rotate(-28 63 26)"/><rect x="48" y="16" width="5" height="12" rx="2.5" fill="#7A5A3A"/>' + face(50,58) + arms()},
+  {id:"fresa", name:"Fresa", group:"verduras", art:'<path d="M50 88 C32 72 24 56 28 42 C31 30 43 26 50 36 C57 26 69 30 72 42 C76 56 68 72 50 88 Z" fill="#E84A5F"/><ellipse cx="38" cy="50" rx="2" ry="3" fill="#FBDCE8"/><ellipse cx="58" cy="58" rx="2" ry="3" fill="#FBDCE8"/><ellipse cx="50" cy="66" rx="2" ry="3" fill="#FBDCE8"/><ellipse cx="62" cy="44" rx="2" ry="3" fill="#FBDCE8"/><path d="M50 34 L44 24 L52 28 L56 18 L60 28 L68 24 L60 34 Z" fill="#3E8F4C"/>' + face(50,58) + arms()},
+  {id:"platano", name:"Plátano", group:"verduras", art:'<path d="M30 26 Q62 20 76 42 Q84 58 68 74 Q52 88 34 78 Q22 70 26 54 Q28 38 30 26 Z" fill="#F6C453"/><circle cx="30" cy="27" r="4" fill="#8D6E3B"/><path d="M36 40 Q50 44 62 52" stroke="#E9A100" stroke-width="2" fill="none"/>' + face(50,56) + arms()},
+  {id:"pera", name:"Pera", group:"verduras", art:'<path d="M50 16 C58 16 63 24 63 32 C63 40 69 46 71 56 C73 72 63 86 50 86 C37 86 27 72 29 56 C31 46 37 40 37 32 C37 24 42 16 50 16 Z" fill="#8ED081"/><rect x="48" y="8" width="5" height="12" rx="2.5" fill="#7A5A3A"/><ellipse cx="60" cy="18" rx="8" ry="4" fill="#57AB5E" transform="rotate(-24 60 18)"/>' + face(50,58) + arms()},
+  {id:"tortilla", name:"Tortilla", group:"cereales", art:'<circle cx="50" cy="50" r="32" fill="#F2D8A7"/><circle cx="50" cy="50" r="32" fill="none" stroke="#E3C48F" stroke-width="3"/><circle cx="38" cy="42" r="4" fill="#D9B878"/><circle cx="62" cy="60" r="4" fill="#D9B878"/>' + face(50,52)},
+  {id:"arroz", name:"Arroz", group:"cereales", art:'<path d="M20 56 L80 56 L74 82 Q50 90 26 82 Z" fill="#C65D3B"/><ellipse cx="50" cy="52" rx="27" ry="14" fill="#FFF8EC"/><circle cx="40" cy="48" r="2.4" fill="#EFE3C0"/><circle cx="52" cy="44" r="2.4" fill="#EFE3C0"/><circle cx="60" cy="52" r="2.4" fill="#EFE3C0"/>' + face(50,50)},
+  {id:"pan", name:"Pan integral", group:"cereales", art:'<rect x="28" y="20" width="44" height="60" rx="12" fill="#D9A05B"/><rect x="35" y="27" width="30" height="46" rx="8" fill="#F2D8A7"/>' + face(50,52)},
+  {id:"elote", name:"Elote", group:"cereales", art:'<rect x="34" y="20" width="32" height="60" rx="16" fill="#F6C453"/><circle cx="44" cy="34" r="2.4" fill="#E9A100"/><circle cx="56" cy="34" r="2.4" fill="#E9A100"/><circle cx="44" cy="46" r="2.4" fill="#E9A100"/><circle cx="56" cy="46" r="2.4" fill="#E9A100"/><circle cx="44" cy="58" r="2.4" fill="#E9A100"/><circle cx="56" cy="58" r="2.4" fill="#E9A100"/><path d="M34 78 L28 90 L40 84 Z" fill="#57AB5E"/><path d="M66 78 L72 90 L60 84 Z" fill="#57AB5E"/>' + face(50,50)},
+  {id:"avena", name:"Avena", group:"cereales", art:'<path d="M20 56 L80 56 L74 82 Q50 90 26 82 Z" fill="#8A6D9B"/><ellipse cx="50" cy="52" rx="27" ry="14" fill="#F2E3C0"/><circle cx="40" cy="48" r="3" fill="#D9B878"/><circle cx="52" cy="44" r="3" fill="#D9B878"/><circle cx="60" cy="52" r="3" fill="#D9B878"/><circle cx="46" cy="56" r="3" fill="#D9B878"/>' + face(50,50)},
+  {id:"papa", name:"Papa", group:"cereales", art:'<ellipse cx="50" cy="52" rx="31" ry="24" fill="#B08954"/><circle cx="38" cy="44" r="2.4" fill="#8D6E3B"/><circle cx="60" cy="46" r="2.4" fill="#8D6E3B"/><circle cx="48" cy="62" r="2.4" fill="#8D6E3B"/><circle cx="62" cy="60" r="2.4" fill="#8D6E3B"/>' + face(50,52)},
+  {id:"camote", name:"Camote", group:"cereales", art:'<ellipse cx="50" cy="52" rx="32" ry="20" fill="#D97A4A" transform="rotate(-18 50 52)"/><path d="M34 44 Q50 52 66 44 M36 58 Q50 64 64 58" stroke="#B85A2E" stroke-width="2.5" fill="none"/>' + face(50,52)},
+  {id:"frijoles", name:"Frijoles", group:"leguminosas", art:'<ellipse cx="36" cy="58" rx="13" ry="17" fill="#7B4B2A" transform="rotate(-18 36 58)"/><ellipse cx="58" cy="44" rx="13" ry="17" fill="#8D5A33" transform="rotate(14 58 44)"/><ellipse cx="62" cy="66" rx="12" ry="16" fill="#7B4B2A" transform="rotate(-8 62 66)"/><path d="M58 32 Q62 44 58 56" stroke="#EFE3C0" stroke-width="2.5" fill="none"/>' + face(58,46)},
+  {id:"lentejas", name:"Lentejas", group:"leguminosas", art:'<path d="M22 58 L78 58 L72 80 Q50 88 28 80 Z" fill="#2A9D8F"/><circle cx="40" cy="50" r="8" fill="#E8823A"/><circle cx="54" cy="44" r="8" fill="#F59E2C"/><circle cx="64" cy="52" r="8" fill="#E8823A"/><circle cx="48" cy="56" r="7" fill="#F59E2C"/>' + face(54,48)},
+  {id:"habas", name:"Habas", group:"leguminosas", art:'<ellipse cx="37" cy="55" rx="15" ry="23" fill="#EFE3C0" stroke="#D9C79A" stroke-width="2" transform="rotate(14 37 55)"/><ellipse cx="63" cy="55" rx="15" ry="23" fill="#EFE3C0" stroke="#D9C79A" stroke-width="2" transform="rotate(-14 63 55)"/><path d="M37 36 Q40 55 37 74" stroke="#D9C79A" stroke-width="2" fill="none"/>' + face(40,55)},
+  {id:"garbanzos", name:"Garbanzos", group:"leguminosas", art:'<circle cx="36" cy="58" r="13" fill="#E8C87E"/><circle cx="58" cy="46" r="13" fill="#E8C87E"/><circle cx="62" cy="66" r="12" fill="#E8C87E"/><circle cx="36" cy="48" r="3.4" fill="#D9B878"/><circle cx="58" cy="36" r="3.4" fill="#D9B878"/>' + face(50,56)},
+  {id:"chicharos", name:"Chícharos", group:"leguminosas", art:'<path d="M22 42 Q50 74 80 40 Q62 62 50 64 Q36 62 22 42 Z" fill="#57AB5E"/><circle cx="36" cy="48" r="9" fill="#7CBF6A"/><circle cx="50" cy="52" r="9" fill="#7CBF6A"/><circle cx="64" cy="48" r="9" fill="#7CBF6A"/>' + face(50,50)},
+  {id:"pollo", name:"Pollo", group:"animal", art:'<circle cx="42" cy="52" r="24" fill="#E8A87C"/><circle cx="42" cy="52" r="24" fill="none" stroke="#D98A5A" stroke-width="2"/><path d="M60 66 L76 78" stroke="#FFF8EC" stroke-width="7" stroke-linecap="round"/><circle cx="76" cy="80" r="7" fill="#FFF8EC"/><circle cx="84" cy="72" r="6" fill="#FFF8EC"/>' + face(42,52)},
+  {id:"carne", name:"Carne", group:"animal", art:'<path d="M28 40 Q50 28 72 40 Q78 56 66 70 Q50 78 34 70 Q22 56 28 40 Z" fill="#D95F6E" stroke="#F2C9D2" stroke-width="4"/><path d="M34 48 Q50 44 66 48" stroke="#B83A4E" stroke-width="2" fill="none"/>' + face(50,54)},
+  {id:"pescado", name:"Pescado", group:"animal", art:'<ellipse cx="45" cy="52" rx="26" ry="16" fill="#5B8DEF"/><path d="M68 52 L88 38 L88 66 Z" fill="#5B8DEF"/><path d="M48 38 L56 30 L58 40 Z" fill="#3A6FD8"/><path d="M52 52 Q60 52 62 46" stroke="#3A6FD8" stroke-width="2" fill="none"/>' + face(42,52)},
+  {id:"atun", name:"Atún", group:"animal", art:'<path d="M30 64 L72 64 L66 38 Q50 28 36 38 Z" fill="#E87A8A"/><path d="M40 48 L62 48 M42 56 L60 56" stroke="#F2C9D2" stroke-width="2.5"/>' + face(50,50)},
+  {id:"huevo", name:"Huevo", group:"animal", art:'<circle cx="38" cy="56" r="16" fill="#FFFDF6"/><circle cx="62" cy="54" r="15" fill="#FFFDF6"/><circle cx="50" cy="50" r="22" fill="#FFFDF6"/><circle cx="50" cy="54" r="13" fill="#F6C453"/>' + face(50,54)},
+  {id:"sardina", name:"Sardina", group:"animal", art:'<ellipse cx="45" cy="52" rx="25" ry="13" fill="#A8C6D8"/><path d="M67 52 L86 40 L86 64 Z" fill="#A8C6D8"/><path d="M30 44 Q45 40 60 44" stroke="#7A9BB0" stroke-width="2" fill="none"/>' + face(42,52)},
+  {id:"aguacate", name:"Aguacate", group:"grasas", art:'<path d="M50 14 C62 14 68 26 68 38 C68 46 76 52 76 64 C76 78 64 88 50 88 C36 88 24 78 24 64 C24 52 32 46 32 38 C32 26 38 14 50 14 Z" fill="#7CBF6A"/><path d="M50 24 C58 24 62 32 62 40 C62 46 68 52 68 62 C68 72 60 80 50 80 C40 80 32 72 32 62 C32 52 38 46 38 40 C38 32 42 24 50 24 Z" fill="#BFE3A0"/><circle cx="50" cy="62" r="11" fill="#8D5A33"/>' + face(50,42)},
+  {id:"aceite", name:"Aceite de oliva", group:"grasas", art:'<rect x="45" y="14" width="10" height="12" rx="3" fill="#5C4A6B"/><rect x="39" y="26" width="22" height="56" rx="9" fill="#7A9A3E"/><rect x="39" y="48" width="22" height="18" fill="#FFF8EC"/><circle cx="50" cy="57" r="4" fill="#7A9A3E"/>' + face(50,40)},
+  {id:"cacahuate", name:"Cacahuate", group:"grasas", art:'<path d="M50 18 C60 18 62 30 58 40 C64 48 64 62 56 72 C50 80 40 78 36 68 C32 58 34 48 38 40 C34 30 40 18 50 18 Z" fill="#D9A05B"/><path d="M42 40 Q50 44 58 40" stroke="#B87E3E" stroke-width="2.5" fill="none"/>' + face(50,54)},
+  {id:"almendras", name:"Almendras", group:"grasas", art:'<path d="M38 30 Q50 40 48 58 Q46 74 36 72 Q26 70 28 54 Q30 40 38 30 Z" fill="#A9713F"/><path d="M62 28 Q72 40 68 56 Q64 70 56 68 Q50 66 52 52 Q54 38 62 28 Z" fill="#B9814A"/>' + face(40,54)},
+  {id:"nuez", name:"Nuez", group:"grasas", art:'<circle cx="50" cy="52" r="26" fill="#B08954"/><path d="M34 46 Q42 40 50 46 Q58 52 66 46 M36 60 Q44 54 52 60 Q60 66 66 58" stroke="#8D6E3B" stroke-width="2.5" fill="none"/>' + face(50,52)}
+];
+var placed = {};
+var activeGroup = "verduras";
+var soundOn = true;
+var completed = false;
+var audioCtx = null;
+
+function $(id){ return document.getElementById(id); }
+function foodById(id){ for(var i = 0; i < FOODS.length; i++){ if(FOODS[i].id === id) return FOODS[i]; } return null; }
+function foodSVG(f){ return '<svg viewBox="0 0 100 100" filter="url(#gouache)" aria-hidden="true">' + f.art + '</svg>'; }
+
+function tone(freq, start, dur){
+  if(!soundOn) return;
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if(audioCtx.state === "suspended") audioCtx.resume();
+    var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    var t = audioCtx.currentTime + start;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.16, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(t); o.stop(t + dur + 0.05);
+  }catch(e){}
+}
+function chime(){ tone(659, 0, .18); tone(880, .12, .22); }
+function fanfare(){ tone(523, 0, .2); tone(659, .15, .2); tone(784, .3, .2); tone(1047, .45, .45); }
+
+function confetti(){
+  var colors = ["#C24968", "#F6C453", "#3E8F4C", "#5B8DEF", "#E86A4A", "#7A9A3E"];
+  for(var i = 0; i < 44; i++){
+    var d = document.createElement("div");
+    d.className = "confetti";
+    d.style.left = (Math.random() * 100) + "vw";
+    d.style.background = colors[i % colors.length];
+    d.style.animationDuration = (1.6 + Math.random() * 1.4) + "s";
+    d.style.animationDelay = (Math.random() * 0.4) + "s";
+    if(Math.random() > .5) d.style.borderRadius = "50%";
+    document.body.appendChild(d);
+    (function(el){ setTimeout(function(){ el.remove(); }, 3800); })(d);
+  }
+}
+
+function renderTabs(){
+  var tabs = $("groupTabs");
+  tabs.innerHTML = "";
+  Object.keys(GROUPS).forEach(function(key){
+    var g = GROUPS[key];
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab" + (key === activeGroup ? " active" : "");
+    b.setAttribute("role", "tab");
+    if(key === activeGroup) b.style.background = g.color;
+    b.innerHTML = g.name + '<span class="tick">✓</span>';
+    b.addEventListener("click", function(){ activeGroup = key; renderTabs(); renderFoods(); });
+    tabs.appendChild(b);
+  });
+  updateTabTicks();
+}
+function hasGroup(g){ return FOODS.some(function(f){ return f.group === g && placed[f.id]; }); }
+function updateTabTicks(){
+  var tabs = $("groupTabs").children;
+  Object.keys(GROUPS).forEach(function(key, i){
+    if(tabs[i]) tabs[i].classList.toggle("done", hasGroup(key));
+  });
+}
+function renderFoods(){
+  var grid = $("foodGrid");
+  grid.innerHTML = "";
+  $("groupBenefit").innerHTML = GROUPS[activeGroup].benefit;
+  FOODS.filter(function(f){ return f.group === activeGroup; }).forEach(function(f){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "food-btn" + (placed[f.id] ? " picked" : "");
+    b.setAttribute("draggable", "true");
+    b.innerHTML = foodSVG(f) + "<span>" + f.name + "</span>";
+    b.addEventListener("click", function(){ toggleFood(f.id); });
+    b.addEventListener("dragstart", function(e){ e.dataTransfer.setData("text/plain", f.id); e.dataTransfer.effectAllowed = "copy"; });
+    grid.appendChild(b);
+  });
+}
+function zoneOf(f){
+  if(f.group === "verduras") return "zone-veg";
+  if(f.group === "cereales") return "zone-carb";
+  if(f.group === "grasas") return "zone-fat";
+  return "zone-prot";
+}
+function updatePlate(){
+  ["zone-veg", "zone-prot", "zone-carb", "zone-fat"].forEach(function(zid){
+    var zone = $(zid);
+    zone.innerHTML = "";
+    var items = FOODS.filter(function(f){ return placed[f.id] && zoneOf(f) === zid; });
+    if(!items.length){
+      var hint = { "zone-veg": "Toca una verdura o fruta", "zone-prot": "Toca una proteína", "zone-carb": "Toca un cereal", "zone-fat": "Toca una grasa buena" }[zid];
+      var s = document.createElement("span");
+      s.className = "zone-empty";
+      s.textContent = hint;
+      zone.appendChild(s);
+    }
+    items.forEach(function(f){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "mini-food";
+      b.title = f.name + " · toca para quitar";
+      b.setAttribute("aria-label", f.name + ", toca para quitar del plato");
+      b.innerHTML = foodSVG(f);
+      b.addEventListener("click", function(){ toggleFood(f.id); });
+      zone.appendChild(b);
+    });
+  });
+  var needs = {
+    verduras: hasGroup("verduras"),
+    proteina: hasGroup("animal") || hasGroup("leguminosas"),
+    cereales: hasGroup("cereales"),
+    grasas: hasGroup("grasas")
+  };
+  document.querySelectorAll("#checklist li").forEach(function(li){
+    var done = !!needs[li.getAttribute("data-need")];
+    li.classList.toggle("done", done);
+    li.querySelector(".box").textContent = done ? "✓" : "";
+  });
+  updateTabTicks();
+  var nowComplete = needs.verduras && needs.proteina && needs.cereales && needs.grasas;
+  if(nowComplete && !completed){
+    completed = true;
+    $("banner").classList.add("show");
+    fanfare();
+    confetti();
+    $("banner").scrollIntoView({behavior: "smooth", block: "nearest"});
+  } else if(!nowComplete && completed){
+    completed = false;
+    $("banner").classList.remove("show");
+  }
+}
+function toggleFood(id){
+  if(placed[id]){ delete placed[id]; }
+  else{
+    placed[id] = true;
+    chime();
+  }
+  renderFoods();
+  updatePlate();
+}
+function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function layoutPositions(n, x0, y0, w, h, cell){
+  var perRow = Math.max(1, Math.floor(w / cell));
+  var rows = Math.ceil(n / perRow);
+  var out = [];
+  for(var i = 0; i < n; i++){
+    var r = Math.floor(i / perRow), c = i % perRow;
+    var inRow = Math.min(perRow, n - r * perRow);
+    var x = x0 + (w - inRow * cell) / 2 + c * cell;
+    var y = y0 + (h - rows * cell) / 2 + r * cell;
+    out.push([x, y]);
+  }
+  return out;
+}
+function buildPlateSVG(){
+  var name = ($("plateName").value || "").trim() || "Mi plato favorito";
+  var cx = 430, cy = 540, R = 350;
+  var s = '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1180" viewBox="0 0 1080 1180">';
+  s += '<rect width="1080" height="1180" fill="#FFF9EF"/>';
+  var flagColors = ["#C24968", "#F6C453", "#3E8F4C", "#5B8DEF", "#E86A4A", "#7A9A3E", "#D97AA6", "#C9A227"];
+  for(var i = 0; i < 8; i++){
+    var fx = 60 + i * 130;
+    s += '<path d="M' + fx + ' 20 L' + (fx + 100) + ' 20 L' + (fx + 50) + ' 78 Z" fill="' + flagColors[i] + '"/>';
+  }
+  s += '<text x="540" y="150" text-anchor="middle" font-family="sans-serif" font-size="54" font-weight="bold" fill="#2C3524">' + esc(name) + '</text>';
+  s += '<text x="540" y="196" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#59684E">Mi plato del Bien Comer</text>';
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (R + 14) + '" fill="#E9DEC9"/>';
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="#FFFFFF"/>';
+  s += '<path d="M ' + (cx - R) + ' ' + cy + ' A ' + R + ' ' + R + ' 0 0 1 ' + (cx + R) + ' ' + cy + ' Z" fill="#D8EFE0"/>';
+  s += '<path d="M ' + cx + ' ' + cy + ' L ' + (cx - R) + ' ' + cy + ' A ' + R + ' ' + R + ' 0 0 0 ' + cx + ' ' + (cy + R) + ' Z" fill="#FBDCE8"/>';
+  s += '<path d="M ' + cx + ' ' + cy + ' L ' + (cx + R) + ' ' + cy + ' A ' + R + ' ' + R + ' 0 0 1 ' + cx + ' ' + (cy + R) + ' Z" fill="#FDF3C4"/>';
+  s += '<circle cx="' + cx + '" cy="' + cy + '" r="118" fill="#FBE3C8" stroke="#fff" stroke-width="5"/>';
+  function placeFoods(list, x0, y0, w, h, cell){
+    var pos = layoutPositions(list.length, x0, y0, w, h, cell);
+    list.forEach(function(f, i){
+      s += '<svg x="' + pos[i][0] + '" y="' + pos[i][1] + '" width="' + cell + '" height="' + cell + '" viewBox="0 0 100 100">' + f.art + '</svg>';
+    });
+  }
+  placeFoods(FOODS.filter(function(f){ return placed[f.id] && f.group === "verduras"; }), cx - R + 30, cy - R + 34, 2 * R - 60, R - 90, 104);
+  placeFoods(FOODS.filter(function(f){ return placed[f.id] && (f.group === "animal" || f.group === "leguminosas"); }), cx - R + 30, cy + 40, R - 70, R - 110, 96);
+  placeFoods(FOODS.filter(function(f){ return placed[f.id] && f.group === "cereales"; }), cx + 40, cy + 40, R - 70, R - 110, 96);
+  placeFoods(FOODS.filter(function(f){ return placed[f.id] && f.group === "grasas"; }), cx - 100, cy - 100, 200, 200, 88);
+  s += '<text x="' + cx + '" y="' + (cy - R + 30) + '" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="bold" fill="#2E7D32">½ VERDURAS Y FRUTAS</text>';
+  s += '<text x="' + (cx - R + 96) + '" y="' + (cy + R - 24) + '" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#B83684">¼ PROTEÍNA</text>';
+  s += '<text x="' + (cx + R - 96) + '" y="' + (cy + R - 24) + '" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="bold" fill="#7A5B00">¼ CEREALES</text>';
+  s += '<path d="M 900 330 L 980 330 L 972 560 Q 970 576 954 576 L 916 576 Q 900 576 898 560 Z" fill="#EAF6FB" stroke="#BFE3F0" stroke-width="4"/>';
+  s += '<path d="M 906 400 L 974 400 L 970 566 Q 969 572 954 572 L 916 572 Q 901 572 900 566 Z" fill="#7CC4E8"/>';
+  s += '<text x="935" y="630" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="bold" fill="#4A7FA5">Agua natural</text>';
+  s += '<text x="935" y="662" text-anchor="middle" font-family="sans-serif" font-size="22" fill="#4A7FA5">¡para tomar todos los días!</text>';
+  s += '<text x="540" y="1000" text-anchor="middle" font-family="sans-serif" font-size="30" font-weight="bold" fill="#C24968">🎉 ¡Listo! Tu plato está finalizado 🎉</text>';
+  s += '<text x="540" y="1070" text-anchor="middle" font-family="sans-serif" font-size="26" fill="#2C3524">Dulce Carolina Abarca Martínez · Nutrióloga clínica</text>';
+  s += '<text x="540" y="1108" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#59684E">@nutriologacarolinaa · Juegos de salud y nutrición</text>';
+  s += '<text x="540" y="1140" text-anchor="middle" font-family="sans-serif" font-size="20" fill="#59684E">Las porciones son una guía general y no sustituyen un plan personalizado.</text>';
+  s += '</svg>';
+  return s;
+}
+function plateImage(done){
+  var svg = buildPlateSVG();
+  var img = new Image();
+  img.onload = function(){
+    var canvas = document.createElement("canvas");
+    canvas.width = 1080; canvas.height = 1180;
+    canvas.getContext("2d").drawImage(img, 0, 0);
+    canvas.toBlob(function(blob){ if(blob) done(blob); }, "image/png");
+  };
+  img.onerror = function(){ alert("No se pudo crear la imagen. Inténtalo de nuevo."); };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+function downloadPlate(){
+  plateImage(function(blob){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "mi-plato.png";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  });
+}
+function sharePlate(){
+  plateImage(function(blob){
+    var name = ($("plateName").value || "").trim() || "Mi plato favorito";
+    var file = new File([blob], "mi-plato.png", {type: "image/png"});
+    if(navigator.canShare && navigator.canShare({files: [file]})){
+      navigator.share({files: [file], title: name, text: "¡Armé mi plato! " + name}).catch(function(){});
+    } else {
+      downloadPlate();
+    }
+  });
+}
+function resetPlate(){
+  placed = {};
+  completed = false;
+  $("banner").classList.remove("show");
+  renderFoods();
+  updatePlate();
+}
+["zone-veg", "zone-prot", "zone-carb", "zone-fat"].forEach(function(zid){
+  var z = $(zid);
+  z.addEventListener("dragover", function(e){ e.preventDefault(); e.dataTransfer.dropEffect = "copy"; });
+  z.addEventListener("drop", function(e){
+    e.preventDefault();
+    var id = e.dataTransfer.getData("text/plain");
+    if(id && foodById(id) && !placed[id]){ placed[id] = true; chime(); renderFoods(); updatePlate(); }
+  });
+});
+$("soundBtn").addEventListener("click", function(){
+  soundOn = !soundOn;
+  this.textContent = soundOn ? "🔊 Sonido" : "🔇 Sin sonido";
+  this.setAttribute("aria-pressed", String(soundOn));
+  if(soundOn) chime();
+});
+$("downloadBtn").addEventListener("click", downloadPlate);
+$("shareBtn").addEventListener("click", sharePlate);
+$("againBtn").addEventListener("click", resetPlate);
+$("year").textContent = new Date().getFullYear();
+renderTabs();
+renderFoods();
+updatePlate();
+</script>
+</body>
+</html>
