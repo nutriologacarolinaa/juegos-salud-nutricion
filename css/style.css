@@ -267,6 +267,10 @@ p { margin: 0 0 1em; }
 .card-band--semaforo { background: var(--sage-soft); }
 .card-band--nutria { background: var(--pink); }
 .card-band--beber { background: #4A7FA5; }
+.card-band--meta { background: #8A6D9B; }
+.card-band--embarazo { background: #D97AA6; }
+.card-band--ciclo { background: #C9A227; }
+.card-note { font-size: 0.85rem; color: var(--muted); }
 .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .card-body p { margin: 0; color: var(--muted); }
 .card-body .btn { margin-top: auto; align-self: flex-start; }
@@ -614,6 +618,9 @@ p { margin: 0 0 1em; }
 .pv-beber { position: relative; display: block; padding: 0; }
 .pv-beber img { display: block; width: 100%; height: 176px; object-fit: cover; object-position: center 30%; }
 .pv-beber-cap { position: absolute; left: 12px; bottom: 10px; background: rgba(255, 255, 255, 0.94); color: #2F5D7A; font-weight: 700; font-size: 0.9rem; border-radius: 999px; padding: 5px 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+.pv-espacio { position: relative; display: block; padding: 0; }
+.pv-espacio svg { display: block; width: 100%; height: 150px; }
+.pv-espacio-cap { position: absolute; left: 12px; bottom: 10px; background: rgba(255, 255, 255, 0.94); color: var(--ink); font-weight: 700; font-size: 0.9rem; border-radius: 999px; padding: 5px 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
 
 /* Nutria guía */
 .otter-guide { position: absolute; top: 0; left: calc(100% - 108px); z-index: 5; width: 96px; pointer-events: none; transition: left 0.9s cubic-bezier(0.45, 0, 0.2, 1), top 0.9s cubic-bezier(0.45, 0, 0.2, 1); animation: otter-bob 2.6s ease-in-out infinite; }
