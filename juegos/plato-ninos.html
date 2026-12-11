@@ -96,7 +96,7 @@ h1.title .kid-name{color:#1e5b3e}
 .square .badge{position:absolute;top:-14px;right:-6px;background:#1e9e4f;color:#fff;font-family:Poppins,sans-serif;font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px 3px 4px;display:inline-flex;align-items:center;gap:5px;box-shadow:0 0 0 3px #fff;z-index:2}
 .badge .check-circle{width:18px;height:18px;border-radius:50%;background:#fff;color:#1e9e4f;display:grid;place-items:center;font-size:12px}
 .square.water-card{background:#eaf6ff;border-color:#7cc3ea;cursor:default}
-.panel{grid-column:1/-1;background:#fff;border:2px solid;border-radius:24px;padding:12px}
+.panel{grid-column:1/-1;min-width:0;overflow:visible;scroll-margin-top:12px;background:#fff;border:2px solid;border-radius:24px;padding:12px}
 @media(min-width:640px){.panel{padding:16px}}
 @media(min-width:1024px){.panel{grid-column:2}}
 .panel-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -105,17 +105,17 @@ h1.title .kid-name{color:#1e5b3e}
 @media(min-width:640px){.panel-head h3{font-size:18px}}
 .panel-head .state-pill{margin-left:auto;color:#fff;font-weight:700;font-size:12.5px;border-radius:999px;padding:4px 11px}
 .panel .help{font-size:14px;color:#5b6b60;margin:9px 0 12px;line-height:1.55}
-.food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.food-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
 @media(min-width:640px){.food-grid{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:1024px){.food-grid{grid-template-columns:repeat(3,1fr)}}
-.food-card{position:relative;background:#fff;border:3px solid;border-radius:16px;min-height:158px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%}
-.food-card .drawing{width:104px;height:104px;background:#fff;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08);overflow:hidden}
-@media(min-width:640px){.food-card .drawing{width:120px;height:120px}}
+.food-card{position:relative;background:#fff;border:3px solid;border-radius:16px;min-height:158px;height:100%;min-width:0;overflow:visible;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;width:100%}
+.food-card .drawing{width:min(104px,100%);height:auto;aspect-ratio:1;flex:0 0 auto;background:#fff;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08);overflow:hidden}
+@media(min-width:640px){.food-card .drawing{width:min(120px,100%)}}
 .food-card .drawing svg{width:100%;height:100%;display:block}
-.food-card .fname{font-size:12px;font-weight:600;color:#22302a;text-align:center;line-height:1.3}
+.food-card .fname{max-width:100%;font-size:12px;font-weight:600;color:#22302a;text-align:center;line-height:1.3;overflow-wrap:break-word}
 @media(min-width:640px){.food-card .fname{font-size:14px}}
-.food-card .in-plate{font-size:12px;font-weight:700;color:#1e7a3c;text-align:center}
-.food-card .check-badge{position:absolute;top:-10px;right:-6px;width:28px;height:28px;border-radius:50%;background:#1e9e4f;color:#fff;display:grid;place-items:center;font-size:16px;box-shadow:0 0 0 3px #fff;z-index:2}
+.food-card .in-plate{max-width:100%;font-size:12px;font-weight:700;color:#1e7a3c;text-align:center;overflow-wrap:break-word}
+.food-card .check-badge{position:absolute;top:-10px;right:-4px;width:28px;height:28px;border-radius:50%;background:#1e9e4f;color:#fff;display:grid;place-items:center;font-size:16px;box-shadow:0 0 0 3px #fff;z-index:2}
 .message-box{background:#f1ecdf;border-radius:16px;padding:14px 16px;text-align:center;font-family:Poppins,sans-serif;font-weight:600;font-size:14px;line-height:1.6}
 @media(min-width:640px){.message-box{font-size:16px}}
 .message-box.complete{background:#e2efe4;color:#1e5b3e}
@@ -147,12 +147,16 @@ h1.title .kid-name{color:#1e5b3e}
 .social-pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .social-pills a{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 13px;font-weight:700;font-size:13px;text-decoration:none}
 .social-pills svg{width:16px;height:16px}
+.share-options{display:flex;flex-direction:column;gap:10px}
+.share-options h3{font-family:Poppins,sans-serif;font-weight:700;font-size:18px;text-align:center;margin:0}
+.share-options .share-help{text-align:center;color:#5b6b60;font-size:13.5px;margin:0}
 .big-buttons{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:640px){.big-buttons{grid-template-columns:1fr 1fr}}
+@media(min-width:640px){.big-buttons{grid-template-columns:repeat(3,1fr)}}
 .btn{min-height:48px;border-radius:12px;font-family:Poppins,sans-serif;font-weight:600;font-size:15px;border:none;padding:12px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 .btn:disabled{opacity:.6;cursor:wait}
 .btn-download{background:#1e5b3e;color:#fff}
 .btn-send{background:#25d366;color:#07351b}
+.btn-instagram{background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff}
 .status-note{text-align:center;color:#1e7a3c;font-weight:600;font-size:14px;min-height:20px;margin:0}
 .small-buttons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .btn-again{background:#fff;border:2px solid #c9c2ab;color:#22302a}
@@ -248,7 +252,7 @@ h1.title .kid-name{color:#1e5b3e}
 
         <div class="squares-wrap">
           <h2>Los grupos del plato</h2>
-          <p class="help">Toca un cuadrado y a esta misma altura ves todos sus alimentos.</p>
+          <p class="help">Toca un cuadrado y te llevamos a sus alimentos para elegir.</p>
           <div class="squares" id="squares"></div>
         </div>
 
@@ -261,9 +265,14 @@ h1.title .kid-name{color:#1e5b3e}
       <div class="complete-section" id="completeSection">
         <h2 class="complete-heading">🎉 ¡Listo! Tu plato está finalizado 🎉</h2>
         <div class="summary" id="summary"></div>
-        <div class="big-buttons">
-          <button class="btn btn-download" id="downloadBtn" type="button">⬇️ Descargar mi plato en PDF</button>
-          <button class="btn btn-send" id="sendBtn" type="button">Enviar mi plato en PDF</button>
+        <div class="share-options" aria-label="Guardar y compartir mi plato">
+          <h3>Guarda y comparte tu plato</h3>
+          <div class="big-buttons">
+            <button class="btn btn-download" id="downloadBtn" type="button">⬇️ Descargar en PDF</button>
+            <button class="btn btn-send" id="sendBtn" type="button">💬 Enviar por WhatsApp</button>
+            <button class="btn btn-instagram" id="instagramBtn" type="button">📸 Subir a Instagram</button>
+          </div>
+          <p class="share-help">Para Instagram se abrirá el menú de compartir de tu celular: ahí eliges Instagram.</p>
         </div>
         <p class="status-note" id="statusNote" aria-live="polite"></p>
         <div class="small-buttons">
@@ -452,7 +461,7 @@ function renderSquares(){
     b.className = "square" + (open ? " open" : "");
     b.style.borderColor = g.color;
     if(open) b.style.boxShadow = "0 0 0 3px " + g.color;
-    b.setAttribute("aria-label", g.name + (n ? ", completado con " + n + " alimentos" : "") + ". Toca para " + (open ? "cerrar" : "ver sus alimentos"));
+    b.setAttribute("aria-label", g.name + (n ? ", completado con " + n + " alimentos" : "") + ". Toca para ir a elegir sus alimentos");
     var html = "";
     if(n) html += '<span class="badge pop"><span class="check-circle">✓</span>¡Completado!</span>';
     html += '<span class="sq-head"><span class="sq-name">' + esc(g.name) + (n ? " ✓" : "") + '</span><span class="chevron" style="color:' + g.color + '">▾</span></span>';
@@ -650,9 +659,18 @@ function renderAll(){
 }
 
 function toggleGroup(gid){
-  openGroup = (openGroup === gid) ? null : gid;
+  openGroup = gid;
   renderSquares();
   renderPanel();
+  window.requestAnimationFrame(function(){
+    window.requestAnimationFrame(function(){
+      var panel = $("panel");
+      if(panel && panel.scrollIntoView){
+        var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        panel.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "start"});
+      }
+    });
+  });
 }
 
 function toggleFood(id){
@@ -932,6 +950,27 @@ function pdfFilename(){
   var n = firstName();
   return n ? "mi-plato-" + n.toLowerCase().replace(/[^a-záéíóúñ0-9]+/gi, "-") + ".pdf" : "mi-plato.pdf";
 }
+function imageFilename(){
+  return pdfFilename().replace(/\.pdf$/i, ".png");
+}
+function plateShareText(includePdf){
+  var n = firstName();
+  var lines = ["verduras","cereales","animal","leguminosas","grasas"].map(function(gid){
+    var items = selected.map(foodById).filter(function(f){ return f.group===gid; });
+    return items.length ? groupById(gid).name + ": " + items.map(function(f){ return f.name; }).join(", ") : null;
+  }).filter(Boolean);
+  return "¡Hola! " + (n ? n + " armó" : "Armé") + " su plato del Bien Comer \"" + plateName() + "\": "
+    + lines.join(". ") + ". Y para tomar: agua natural."
+    + (includePdf ? " Te comparto también el PDF de su plato." : " ¡Mira qué bonito quedó!");
+}
+async function plateImageBlob(){
+  var canvas = await buildPlateCanvas();
+  return new Promise(function(resolve, reject){
+    canvas.toBlob(function(blob){
+      if(blob) resolve(blob); else reject(new Error("png"));
+    }, "image/png");
+  });
+}
 function saveBlob(blob, filename){
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -963,13 +1002,7 @@ $("sendBtn").addEventListener("click", async function(){
   try{
     var blob = await platePdfBlob();
     var file = new File([blob], pdfFilename(), {type: "application/pdf"});
-    var n = firstName();
-    var lines = ["verduras","cereales","animal","leguminosas","grasas"].map(function(gid){
-      var items = selected.map(foodById).filter(function(f){ return f.group===gid; });
-      return items.length ? groupById(gid).name + ": " + items.map(function(f){ return f.name; }).join(", ") : null;
-    }).filter(Boolean);
-    var text = "¡Hola! " + (n ? n + " armó" : "Armé") + " su plato del Bien Comer \"" + plateName() + "\": "
-      + lines.join(". ") + ". Y para tomar: agua natural. Te comparto también el PDF de su plato.";
+    var text = plateShareText(true);
     if(navigator.canShare && navigator.canShare({files: [file]})){
       await navigator.share({files: [file], title: plateName(), text: text});
       $("statusNote").textContent = "¡Plato enviado! Si no se mandó, descárgalo y envíalo desde tus archivos.";
@@ -981,6 +1014,28 @@ $("sendBtn").addEventListener("click", async function(){
   }catch(e){
     if(e && e.name === "AbortError"){ $("statusNote").textContent = ""; }
     else $("statusNote").textContent = "No se pudo enviar el PDF. Descárgalo e inténtalo desde tus archivos.";
+  }
+  btn.disabled = false;
+  btn.textContent = old;
+});
+$("instagramBtn").addEventListener("click", async function(){
+  var btn = this;
+  btn.disabled = true;
+  var old = btn.textContent;
+  btn.textContent = "Preparando la imagen…";
+  try{
+    var blob = await plateImageBlob();
+    var file = new File([blob], imageFilename(), {type: "image/png"});
+    if(navigator.canShare && navigator.canShare({files: [file]})){
+      await navigator.share({files: [file], title: plateName(), text: plateShareText(false)});
+      $("statusNote").textContent = "¡Listo! Si elegiste Instagram, ahí puedes terminar de subir la imagen de tu plato.";
+    } else {
+      saveBlob(blob, imageFilename());
+      $("statusNote").textContent = "La imagen de tu plato se descargó. Ábrela desde tus fotos o archivos y súbela a Instagram.";
+    }
+  }catch(e){
+    if(e && e.name === "AbortError"){ $("statusNote").textContent = ""; }
+    else $("statusNote").textContent = "No se pudo preparar la imagen. Descarga el PDF e inténtalo otra vez.";
   }
   btn.disabled = false;
   btn.textContent = old;
