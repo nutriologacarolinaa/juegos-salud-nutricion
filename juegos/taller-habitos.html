@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>Hábitos saludables — Taller en línea</title>
-<meta name="description" content="Taller en línea para niñas y niños: Plato del Bien Comer, hábitos saludables, actividad física y mini quiz de cierre. Solo colores, sin nombres en las actividades.">
+<meta name="description" content="Taller en línea para niñas y niños: Plato del Bien Comer, hábitos saludables, actividad física y mini quiz de cierre. Sin nombres en las actividades; cada niño muestra su pantalla.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -60,10 +60,12 @@ h1 .rosa{color:#d96c85}
 .btn.verde{background:#4a7a5e}.btn.azul{background:#3568c9}.btn.rosa{background:#c94f72}
 .btn.secundario{background:#fff;color:#a63d5c;border:3px solid #e8b7c3}
 .acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
-.semaforo-wrap{display:grid;gap:20px;align-items:start}
-@media(min-width:820px){.semaforo-wrap{grid-template-columns:170px 1fr}}
-.semaforo{position:sticky;top:16px;background:#4a3c46;border-radius:34px;padding:20px 0;display:grid;gap:16px;justify-items:center;max-width:170px;margin:0 auto;width:100%}
-.luz{width:78px;height:78px;border-radius:50%;box-shadow:inset -10px -12px 0 rgba(0,0,0,.12);opacity:.28;transition:opacity .3s,box-shadow .3s}
+.semaforo-wrap{display:grid;gap:14px;align-items:start;grid-template-columns:92px 1fr}
+@media(min-width:820px){.semaforo-wrap{grid-template-columns:170px 1fr;gap:20px}}
+.semaforo{position:sticky;top:12px;background:#4a3c46;border-radius:34px;padding:14px 0;display:grid;gap:10px;justify-items:center;max-width:170px;margin:0 auto;width:100%}
+@media(min-width:820px){.semaforo{top:16px;padding:20px 0;gap:16px}}
+.luz{width:56px;height:56px;border-radius:50%;box-shadow:inset -10px -12px 0 rgba(0,0,0,.12);opacity:.28;transition:opacity .3s,box-shadow .3s}
+@media(min-width:820px){.luz{width:78px;height:78px}}
 .luz.prendida{opacity:1;box-shadow:0 0 34px 10px rgba(255,220,120,.75),inset -10px -12px 0 rgba(0,0,0,.12)}
 .luz.roja{background:#e24848}.luz.amarilla{background:#f0b22c}.luz.verde{background:#4abe5e}
 .habito{background:#fff;border:3px solid #e8dccf;border-radius:22px;padding:16px;margin-bottom:12px}
@@ -129,7 +131,24 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 <body>
 <div class="papel" aria-hidden="true"></div>
 <main class="wrap">
-<a class="back" href="taller.html">← Volver a los juegos del taller</a><header class="hero"><span class="kicker">Juego 2 · Hábitos saludables</span><h1>Hábitos <span class="rosa">saludables</span></h1><p class="lead">El semáforo de mi día, tu vaso de agua, tu mañana saludable y tu hábito escrito para compartir pantalla.</p></header><nav class="subnav" aria-label="Juegos del taller"><a href="taller-plato.html" class="">🥗 Plato</a><a href="taller-habitos.html" class="actual">🌈 Hábitos</a><a href="taller-movimiento.html" class="">🤸 Movimiento</a><a href="taller-quiz.html" class="">⭐ Mini quiz</a></nav><section class="actividad habitos"><h2><span class="num">2</span>Llena tu vaso de agua</h2>
+<a class="back" href="taller.html">← Volver a los juegos del taller</a><header class="hero"><span class="kicker">Juego 2 · Hábitos saludables</span><h1>Hábitos <span class="rosa">saludables</span></h1><p class="lead">El semáforo de mi día, tu vaso de agua, tu mañana saludable y tu hábito escrito para compartir pantalla.</p></header><nav class="subnav" aria-label="Juegos del taller"><a href="taller-plato.html" class="">🥗 Plato</a><a href="taller-habitos.html" class="actual">🌈 Hábitos</a><a href="taller-movimiento.html" class="">🤸 Movimiento</a><a href="taller-quiz.html" class="">⭐ Mini quiz</a></nav><section class="actividad habitos"><h2><span class="num">1</span>El semáforo de mi día</h2>
+<p class="intro">Toca el color de cada hábito: <strong>verde</strong> es de todos los días, <strong>amarillo</strong> es de vez en cuando y <strong>rojo</strong> es lo que ajustamos, sin culpa. Cuando aciertes, el semáforo se prenderá en el color correcto y te acompañará mientras bajas.</p>
+<div class="semaforo-wrap">
+<div class="semaforo" aria-hidden="true"><div class="luz roja" id="luz-rojo"></div><div class="luz amarilla" id="luz-amarillo"></div><div class="luz verde" id="luz-verde"></div></div>
+<div id="listaHabitos">
+<article class="habito" data-correcta="verde" data-retro="Verde: el agua nos ayuda todos los días."><h3>Tomar agua natural</h3><div class="opciones"><button type="button" class="opcion verde" data-v="verde">Verde · todos los días</button><button type="button" class="opcion amarillo" data-v="amarillo">Amarillo · a veces</button><button type="button" class="opcion rojo" data-v="rojo">Rojo · lo ajustamos</button></div><p class="retro" aria-live="polite"></p></article>
+<article class="habito" data-correcta="verde" data-retro="Verde: dormir bien ayuda a crecer y aprender."><h3>Dormir temprano</h3><div class="opciones"><button type="button" class="opcion verde" data-v="verde">Verde · todos los días</button><button type="button" class="opcion amarillo" data-v="amarillo">Amarillo · a veces</button><button type="button" class="opcion rojo" data-v="rojo">Rojo · lo ajustamos</button></div><p class="retro" aria-live="polite"></p></article>
+<article class="habito" data-correcta="verde" data-retro="Verde: cuida tu sonrisa todos los días."><h3>Cepillarse los dientes</h3><div class="opciones"><button type="button" class="opcion verde" data-v="verde">Verde · todos los días</button><button type="button" class="opcion amarillo" data-v="amarillo">Amarillo · a veces</button><button type="button" class="opcion rojo" data-v="rojo">Rojo · lo ajustamos</button></div><p class="retro" aria-live="polite"></p></article>
+<article class="habito" data-correcta="amarillo" data-retro="Amarillo: de vez en cuando está bien, sin culpa."><h3>Comer dulces</h3><div class="opciones"><button type="button" class="opcion verde" data-v="verde">Verde · todos los días</button><button type="button" class="opcion amarillo" data-v="amarillo">Amarillo · a veces</button><button type="button" class="opcion rojo" data-v="rojo">Rojo · lo ajustamos</button></div><p class="retro" aria-live="polite"></p></article>
+<article class="habito" data-correcta="amarillo" data-retro="Amarillo: mejor de vez en cuando; el agua es de todos los días."><h3>Tomar refresco</h3><div class="opciones"><button type="button" class="opcion verde" data-v="verde">Verde · todos los días</button><button type="button" class="opcion amarillo" data-v="amarillo">Amarillo · a veces</button><button type="button" class="opcion rojo" data-v="rojo">Rojo · lo ajustamos</button></div><p class="retro" aria-live="polite"></p></article>
+<article class="habito" data-correcta="rojo" data-retro="Rojo: lo ajustamos para dormir mejor."><h3>Mucho celular antes de dormir</h3><div class="opciones"><button type="button" class="opcion verde" data-v="verde">Verde · todos los días</button><button type="button" class="opcion amarillo" data-v="amarillo">Amarillo · a veces</button><button type="button" class="opcion rojo" data-v="rojo">Rojo · lo ajustamos</button></div><p class="retro" aria-live="polite"></p></article>
+<article class="habito" data-correcta="amarillo" data-retro="Amarillo: en la fiesta se disfruta, sin culpa."><h3>Comer pastel de cumpleaños</h3><div class="opciones"><button type="button" class="opcion verde" data-v="verde">Verde · todos los días</button><button type="button" class="opcion amarillo" data-v="amarillo">Amarillo · a veces</button><button type="button" class="opcion rojo" data-v="rojo">Rojo · lo ajustamos</button></div><p class="retro" aria-live="polite"></p></article>
+<article class="habito" data-correcta="rojo" data-retro="Rojo: lo ajustamos, desayunar te da energía."><h3>Saltarse el desayuno</h3><div class="opciones"><button type="button" class="opcion verde" data-v="verde">Verde · todos los días</button><button type="button" class="opcion amarillo" data-v="amarillo">Amarillo · a veces</button><button type="button" class="opcion rojo" data-v="rojo">Rojo · lo ajustamos</button></div><p class="retro" aria-live="polite"></p></article>
+<article class="habito" data-correcta="rojo" data-retro="Rojo: lo ajustamos, tu cuerpo quiere moverse y jugar."><h3>Estar sentado todo el día sin moverse</h3><div class="opciones"><button type="button" class="opcion verde" data-v="verde">Verde · todos los días</button><button type="button" class="opcion amarillo" data-v="amarillo">Amarillo · a veces</button><button type="button" class="opcion rojo" data-v="rojo">Rojo · lo ajustamos</button></div><p class="retro" aria-live="polite"></p></article>
+</div>
+</div></section>
+
+<section class="actividad habitos"><h2><span class="num">2</span>Llena tu vaso de agua</h2>
 <p class="intro">Toca los vasos para llenarlos de agua. ¿Cuántos vasos de agua tomas en tu día?</p>
 <div class="vasos" id="vasos"></div>
 <p class="mensaje" id="mensajeAgua" aria-live="polite">Toca un vaso para llenarlo.</p></section>
@@ -156,15 +175,6 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 </footer>
 <script>
 
-const COLORES=[
- {nombre:"Rojo",hex:"#e24848"},{nombre:"Azul",hex:"#4287f5"},
- {nombre:"Verde",hex:"#4aa05e"},{nombre:"Amarillo",hex:"#d99a16"},
- {nombre:"Rosa",hex:"#e678aa"},{nombre:"Morado",hex:"#966ecd"}];
-let turno=0;
-const estrellas=COLORES.map(()=>0);
-const coloresEl=document.getElementById("colores");
-const turnoEl=null;
-function pintarTurnos(){}
 function darEstrella(){}
 
 /* 2 · Hábitos saludables */
@@ -178,16 +188,8 @@ const HABITOS=[
  {texto:"Comer pastel de cumpleaños",correcta:"amarillo",retro:"Amarillo: en la fiesta se disfruta, sin culpa."},
  {texto:"Saltarse el desayuno",correcta:"rojo",retro:"Rojo: lo ajustamos, desayunar te da energía."},
  {texto:"Estar sentado todo el día sin moverse",correcta:"rojo",retro:"Rojo: lo ajustamos, tu cuerpo quiere moverse y jugar."}];
-const listaHabitos=document.getElementById("listaHabitos");
-HABITOS.forEach(h=>{
-  const tarjeta=document.createElement("article");
-  tarjeta.className="habito";
-  tarjeta.innerHTML=`<h3>${h.texto}</h3>
-    <div class="opciones">
-      <button type="button" class="opcion verde" data-v="verde">Verde · todos los días</button>
-      <button type="button" class="opcion amarillo" data-v="amarillo">Amarillo · a veces</button>
-      <button type="button" class="opcion rojo" data-v="rojo">Rojo · lo ajustamos</button>
-    </div><p class="retro" aria-live="polite"></p>`;
+document.querySelectorAll(".habito").forEach(tarjeta=>{
+  const h={correcta:tarjeta.dataset.correcta,retro:tarjeta.dataset.retro};
   const retro=tarjeta.querySelector(".retro");
   tarjeta.querySelectorAll(".opcion").forEach(b=>{
     b.onclick=()=>{
@@ -203,7 +205,6 @@ HABITOS.forEach(h=>{
       }
     };
   });
-  listaHabitos.appendChild(tarjeta);
 });
 
 
@@ -246,7 +247,7 @@ pintarManana();
 document.getElementById("mostrarHabito").onclick=()=>{
  const texto=document.getElementById("habitoTexto").value.trim();
  const grande=document.getElementById("habitoGrande");
- if(!texto){grande.textContent="Escribe tu hábito primero ✏️";return;}
+ if(!texto){grande.textContent="Escribe tu hábito primero";return;}
  grande.textContent=texto;
   grande.scrollIntoView({behavior:"smooth",block:"center"});
 };
