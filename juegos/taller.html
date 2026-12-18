@@ -33,7 +33,7 @@ h1 .rosa{color:#d96c85}
 .color-btn.activo{border-color:currentColor;transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.12)}
 .color-btn .estrellas{color:#c98a12;font-size:.85rem}
 .turno-actual{text-align:center;font-weight:800;margin:10px 0 0}
-.actividad{background:#fff;border-radius:30px;padding:24px 18px;margin:26px 0;box-shadow:0 14px 36px rgba(120,70,90,.10);border-top:10px solid #ccc;scroll-margin-top:150px}
+.actividad{background:#fff;border-radius:30px;padding:24px 18px;margin:26px 0;box-shadow:0 14px 36px rgba(120,70,90,.10);border-top:10px solid #ccc;scroll-margin-top:190px}
 .actividad.plato{border-top-color:#4aa05e;background:linear-gradient(180deg,#fff,#f2f9ef)}
 .actividad.habitos{border-top-color:#f0a22c;background:linear-gradient(180deg,#fff,#fff7e8)}
 .actividad.movimiento{border-top-color:#4287f5;background:linear-gradient(180deg,#fff,#eef6ff)}
@@ -79,7 +79,6 @@ h1 .rosa{color:#d96c85}
 .puntero{width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:30px solid #a63d5c;margin:0 auto -8px;position:relative;z-index:2}
 .resultado{font-family:"Baloo 2",Poppins,sans-serif;font-size:1.8rem;margin:8px 0 2px}
 .temporizador{font-family:"Baloo 2",Poppins,sans-serif;font-size:3rem;line-height:1;margin:12px 0}
-.quiz iframe{width:100%;height:920px;border:3px solid #f0c9d4;border-radius:24px;background:#fff}
 .nota{background:#fff;border:2px dashed #e8b7c3;border-radius:18px;padding:14px 18px;font-weight:600}
 
 .quiz-juego{background:#fff;border:3px solid #f0c9d4;border-radius:26px;padding:22px 18px;text-align:center}
@@ -97,6 +96,7 @@ h1 .rosa{color:#d96c85}
 .quiz-retro{min-height:34px;font-weight:800;font-size:1.1rem;margin:16px 0 4px}
 footer{text-align:center;color:#6d5a68;padding:10px 16px 34px}
 footer a{color:#a63d5c;font-weight:800;text-decoration:none}
+@media(max-width:719px){.turnos{padding:8px}.turnos h2{display:none}.colores{grid-template-columns:repeat(6,1fr);gap:5px}.color-btn{flex-direction:column;gap:2px;padding:7px 2px;font-size:.72rem}.color-btn .punto{width:14px;height:14px;flex-basis:14px}.turno-actual{margin-top:6px;font-size:.92rem}}
 @media(prefers-reduced-motion:reduce){.ruleta{transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -177,6 +177,7 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
     <h2><span class="num">4</span>Mini quiz de cierre</h2>
     <p class="intro">Responde aquí mismo, pregunta por pregunta. Escribes <strong>solo tu primer nombre</strong> y al final tocas <strong>«Enviar a la nutrióloga»</strong>. No necesitas cuenta de Google.</p>
     <div class="quiz-juego" id="quizJuego"></div>
+    <noscript><p class="nota">Activa JavaScript o abre el quiz directo: <a href="https://docs.google.com/forms/d/e/1FAIpQLSe24vF7NLBBmn2QHuInwBb73wD5E0KisQXzldLvSX8BvP0IvA/viewform">Mini quiz de cierre</a></p></noscript>
     <p class="nota">Tus respuestas se guardan en el formulario de la nutrióloga Carolina. Solo ella las puede ver.</p>
   </section>
 </main>
@@ -313,7 +314,8 @@ MOVIMIENTOS.forEach((m,i)=>{
   ruleta.appendChild(s);
 });
 let giro=0, movimientoActual="";
-document.getElementById("girar").onclick=()=>{
+document.getElementById("girar").onclick=(ev)=>{
+  const botonGirar=ev.currentTarget; botonGirar.disabled=true;
   const indice=Math.floor(Math.random()*MOVIMIENTOS.length);
   movimientoActual=MOVIMIENTOS[indice];
   giro+=1440+(360-indice*60-30)-(giro%360);
@@ -321,6 +323,7 @@ document.getElementById("girar").onclick=()=>{
   document.getElementById("resultadoRuleta").textContent="Girando…";
   setTimeout(()=>{
     document.getElementById("resultadoRuleta").textContent=movimientoActual;
+    botonGirar.disabled=false;
   },4300);
 };
 let segundos=30, intervalo=null;
@@ -350,12 +353,12 @@ pintarTiempo();
 const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSe24vF7NLBBmn2QHuInwBb73wD5E0KisQXzldLvSX8BvP0IvA/formResponse";
 const FORM_ENTRIES=["entry.653665973","entry.849023248","entry.1814532001","entry.1538997621","entry.637638869","entry.990624228","entry.82975863"];
 const PREGUNTAS=[
- {texto:"¿Qué mitad del plato es de colores?",opciones:[["Verduras y frutas","🥦"],["Dulces","🍬"],["Refresco","🥤"]],correcta:0,refuerzo:"La mitad del plato es de verduras y frutas de colores."},
- {texto:"¿Qué tomamos para acompañar el plato?",opciones:[["Agua natural","💧"],["Refresco","🥤"],["Jugo de caja","🧃"]],correcta:0,refuerzo:"El agua natural acompaña nuestro plato."},
- {texto:"¿Qué hacemos antes de dormir?",opciones:[["Cepillarnos los dientes","🪥"],["Ver el celular en la cama","📱"],["Comer dulces","🍬"]],correcta:0,refuerzo:"Cepillarnos los dientes cuida nuestra sonrisa."},
- {texto:"¿Qué hábito nos ayuda en la mañana?",opciones:[["Desayunar","🍳"],["Saltarnos el desayuno","🚫"],["No tomar agua","🏜️"]],correcta:0,refuerzo:"Desayunar nos da energía para aprender y jugar."},
- {texto:"¿Qué nos ayuda a crecer fuertes?",opciones:[["Jugar y movernos todos los días","🤸"],["Estar sentados todo el día","🪑"],["Ver tele muchas horas","📺"]],correcta:0,refuerzo:"Movernos y jugar todos los días nos hace fuertes."},
- {texto:"Después de movernos, ¿qué necesita el cuerpo?",opciones:[["Agua y descanso","💧"],["Más celular","📱"],["Nada","🫥"]],correcta:0,refuerzo:"Después de movernos, el cuerpo necesita agua y descanso."}];
+ {texto:"¿Qué mitad del plato es de colores?",opciones:[["Dulces","🍬"],["Verduras y frutas","🥦"],["Refresco","🥤"]],correcta:1,refuerzo:"La mitad del plato es de verduras y frutas de colores."},
+ {texto:"¿Qué tomamos para acompañar el plato?",opciones:[["Jugo de caja","🧃"],["Refresco","🥤"],["Agua natural","💧"]],correcta:2,refuerzo:"El agua natural acompaña nuestro plato."},
+ {texto:"¿Qué hacemos antes de dormir?",opciones:[["Ver el celular en la cama","📱"],["Comer dulces","🍬"],["Cepillarnos los dientes","🪥"]],correcta:2,refuerzo:"Cepillarnos los dientes cuida nuestra sonrisa."},
+ {texto:"¿Qué hábito nos ayuda en la mañana?",opciones:[["Saltarnos el desayuno","🍽️"],["Desayunar","🍳"],["No tomar agua","🥛"]],correcta:1,refuerzo:"Desayunar nos da energía para aprender y jugar."},
+ {texto:"¿Qué nos ayuda a crecer fuertes?",opciones:[["Estar sentados todo el día","🪑"],["Jugar y movernos todos los días","🤸"],["Ver tele muchas horas","📺"]],correcta:1,refuerzo:"Movernos y jugar todos los días nos hace fuertes."},
+ {texto:"Después de movernos, ¿qué necesita el cuerpo?",opciones:[["Más celular","📱"],["Nada","🌙"],["Agua y descanso","💧"]],correcta:2,refuerzo:"Después de movernos, el cuerpo necesita agua y descanso."}];
 const quizEl=document.getElementById("quizJuego");
 let quizNombre="", quizIndice=0, quizRespuestas=[], quizEstrellas=0;
 function quizProgreso(){
@@ -370,7 +373,7 @@ function quizInicio(){
     <p class="quiz-retro" id="quizRetro"></p>
     <button class="btn rosa" type="button" id="quizEmpezar">¡A jugar!</button>`;
   document.getElementById("quizEmpezar").onclick=()=>{
-    quizNombre=document.getElementById("quizNombre").value.trim();
+    quizNombre=document.getElementById("quizNombre").value.trim().split(/\s+/)[0].replace(/[<>&"']/g,"");
     if(!quizNombre){document.getElementById("quizRetro").textContent="Escribe tu primer nombre para empezar.";return;}
     quizPregunta();
   };
@@ -387,17 +390,18 @@ function quizPregunta(){
   quizEl.querySelectorAll(".quiz-opcion").forEach(b=>{
     b.onclick=()=>{
       const i=Number(b.dataset.i);
+      quizRespuestas[quizIndice]=p.opciones[i][0];
+      quizEl.querySelectorAll(".quiz-opcion").forEach(x=>x.disabled=true);
       if(i===p.correcta){
         b.classList.add("bien");
-        quizRespuestas[quizIndice]=p.opciones[i][0];
         quizEstrellas++;
         document.getElementById("quizRetro").textContent=`¡Muy bien, ${quizNombre}! ${p.refuerzo} ⭐`;
-        quizEl.querySelectorAll(".quiz-opcion").forEach(x=>x.disabled=true);
-        setTimeout(()=>{quizIndice++; quizIndice<PREGUNTAS.length?quizPregunta():quizFinal();},1700);
       }else{
-        b.classList.add("casi"); b.disabled=true;
-        document.getElementById("quizRetro").textContent="Casi… inténtalo otra vez, tú puedes.";
+        b.classList.add("casi");
+        quizEl.querySelectorAll(".quiz-opcion")[p.correcta].classList.add("bien");
+        document.getElementById("quizRetro").textContent=`Casi, ${quizNombre}. ${p.refuerzo}`;
       }
+      setTimeout(()=>{quizIndice++; quizIndice<PREGUNTAS.length?quizPregunta():quizFinal();},2200);
     };
   });
 }
@@ -414,7 +418,10 @@ function quizFinal(){
     datos.append(FORM_ENTRIES[0],quizNombre);
     quizRespuestas.forEach((r,i)=>datos.append(FORM_ENTRIES[i+1],r));
     try{
-      await fetch(FORM_URL,{method:"POST",mode:"no-cors",body:datos});
+      const control=new AbortController();
+      const limite=setTimeout(()=>control.abort(),12000);
+      await fetch(FORM_URL,{method:"POST",mode:"no-cors",body:datos,signal:control.signal});
+      clearTimeout(limite);
       quizEl.innerHTML=`${quizProgreso()}
         <h3>¡Listo, ${quizNombre}! ⭐</h3>
         <p>Tus respuestas ya llegaron a la nutrióloga Carolina. ¡Gracias por jugar y aprender!</p>
