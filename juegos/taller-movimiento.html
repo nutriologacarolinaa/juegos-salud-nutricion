@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Actividad física — Taller en línea</title>
+<meta name="description" content="Taller en línea para niñas y niños: Plato del Bien Comer, hábitos saludables, actividad física y mini quiz de cierre. Solo colores, sin nombres en las actividades.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff8ee;color:#3a2e3a;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #a63d5c;outline-offset:2px;border-radius:8px}
+.papel{height:34px;background:repeating-linear-gradient(90deg,#e24848 0 54px,#f0b22c 54px 108px,#4aa05e 108px 162px,#4287f5 162px 216px,#e678aa 216px 270px,#966ecd 270px 324px);clip-path:polygon(0 0,100% 0,100% 55%,97% 100%,94% 55%,91% 100%,88% 55%,85% 100%,82% 55%,79% 100%,76% 55%,73% 100%,70% 55%,67% 100%,64% 55%,61% 100%,58% 55%,55% 100%,52% 55%,49% 100%,46% 55%,43% 100%,40% 55%,37% 100%,34% 55%,31% 100%,28% 55%,25% 100%,22% 55%,19% 100%,16% 55%,13% 100%,10% 55%,7% 100%,4% 55%,1% 100%,0 55%)}
+.wrap{max-width:1060px;margin:0 auto;padding:18px 16px 56px}
+.back{color:#a63d5c;font-weight:700;text-decoration:none}
+.hero{text-align:center;padding:18px 8px 8px}
+.kicker{display:inline-block;background:#fbe3ec;color:#a63d5c;font-weight:800;border-radius:999px;padding:6px 16px;font-size:.9rem}
+h1{font-family:"Baloo 2",Poppins,sans-serif;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.05;margin:14px 0 8px}
+h1 .rosa{color:#d96c85}
+.lead{max-width:720px;margin:0 auto;color:#6d5a68;font-size:1.05rem}
+.turnos{position:sticky;top:0;z-index:20;background:rgba(255,248,238,.96);backdrop-filter:blur(6px);border:2px solid #f0d8c8;border-radius:22px;padding:12px;margin:22px 0;box-shadow:0 10px 28px rgba(120,70,90,.10)}
+.turnos h2{font-size:1rem;margin:0 0 10px;text-align:center}
+.colores{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:720px){.colores{grid-template-columns:repeat(6,1fr)}}
+.color-btn{border:3px solid transparent;background:#fff;border-radius:16px;padding:10px 6px;font-weight:800;color:#3a2e3a;display:flex;align-items:center;justify-content:center;gap:7px}
+.color-btn .punto{width:18px;height:18px;border-radius:50%;flex:0 0 18px}
+.color-btn.activo{border-color:currentColor;transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.12)}
+.color-btn .estrellas{color:#c98a12;font-size:.85rem}
+.turno-actual{text-align:center;font-weight:800;margin:10px 0 0}
+.actividad{background:#fff;border-radius:30px;padding:24px 18px;margin:26px 0;box-shadow:0 14px 36px rgba(120,70,90,.10);border-top:10px solid #ccc;scroll-margin-top:190px}
+.actividad.plato{border-top-color:#4aa05e;background:linear-gradient(180deg,#fff,#f2f9ef)}
+.actividad.habitos{border-top-color:#f0a22c;background:linear-gradient(180deg,#fff,#fff7e8)}
+.actividad.movimiento{border-top-color:#4287f5;background:linear-gradient(180deg,#fff,#eef6ff)}
+.actividad.quiz{border-top-color:#d96c85;background:linear-gradient(180deg,#fff,#fff0f4)}
+.num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#fff;font-family:"Baloo 2",sans-serif;font-size:1.35rem;vertical-align:middle;margin-right:10px}
+.plato .num{background:#4aa05e}.habitos .num{background:#f0a22c}.movimiento .num{background:#4287f5}.quiz .num{background:#d96c85}
+.actividad h2{font-family:"Baloo 2",Poppins,sans-serif;font-size:clamp(1.7rem,4.5vw,2.5rem);margin:0 0 6px}
+.actividad .intro{color:#6d5a68;margin:0 0 18px;max-width:760px}
+.grid2{display:grid;gap:22px;align-items:start}
+@media(min-width:820px){.grid2{grid-template-columns:1fr 1fr}}
+.plato-svg{width:min(420px,100%);display:block;margin:0 auto}
+.grupos{display:grid;gap:8px;margin-top:12px}
+.grupo{background:#fff;border:2px solid #e8dccf;border-radius:16px;padding:10px 14px;min-height:54px}
+.grupo strong{display:block}
+.grupo .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip{background:#fdf3e3;border-radius:999px;padding:3px 10px;font-weight:700;font-size:.92rem}
+.alimentos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.alimento{background:#fff;border:3px solid #e8dccf;border-radius:20px;padding:14px 6px;font-weight:800;color:#3a2e3a}
+.alimento .emoji{display:block;font-size:2.2rem;line-height:1.1}
+.alimento:hover{transform:translateY(-2px)}
+.alimento.usado{opacity:.45}
+.mensaje{min-height:52px;background:#fdf3e3;border-radius:16px;padding:12px 16px;font-weight:700;text-align:center;margin-top:16px}
+.btn{border:none;border-radius:999px;padding:14px 26px;font-weight:800;font-size:1.05rem;color:#fff;background:#a63d5c;text-decoration:none;display:inline-block;text-align:center}
+.btn.verde{background:#4a7a5e}.btn.azul{background:#3568c9}.btn.rosa{background:#c94f72}
+.btn.secundario{background:#fff;color:#a63d5c;border:3px solid #e8b7c3}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.semaforo-wrap{display:grid;gap:20px;align-items:start}
+@media(min-width:820px){.semaforo-wrap{grid-template-columns:170px 1fr}}
+.semaforo{background:#4a3c46;border-radius:34px;padding:20px 0;display:grid;gap:16px;justify-items:center;max-width:170px;margin:0 auto;width:100%}
+.luz{width:78px;height:78px;border-radius:50%;box-shadow:inset -10px -12px 0 rgba(0,0,0,.12)}
+.luz.roja{background:#e24848}.luz.amarilla{background:#f0b22c}.luz.verde{background:#4abe5e}
+.habito{background:#fff;border:3px solid #e8dccf;border-radius:22px;padding:16px;margin-bottom:12px}
+.habito h3{margin:0 0 10px;font-size:1.15rem}
+.opciones{display:flex;flex-wrap:wrap;gap:8px}
+.opcion{border:none;border-radius:999px;padding:10px 16px;font-weight:800;color:#fff}
+.opcion.verde{background:#4a9e5e}.opcion.amarillo{background:#d99a16}.opcion.rojo{background:#d64545}
+.opcion:disabled{opacity:.45;cursor:default}
+.habito .retro{font-weight:700;margin:10px 0 0;min-height:24px}
+.ruleta-zona{text-align:center}
+.ruleta{position:relative;width:min(360px,86vw);aspect-ratio:1;border-radius:50%;margin:8px auto 18px;border:10px solid #fff;box-shadow:0 16px 36px rgba(50,80,140,.22);background:conic-gradient(#4abe5e 0 60deg,#e678aa 60deg 120deg,#b48250 120deg 180deg,#f096a0 180deg 240deg,#4287f5 240deg 300deg,#966ecd 300deg 360deg);transition:transform 4.2s cubic-bezier(.12,.8,.16,1)}
+.ruleta span{position:absolute;left:50%;top:50%;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.35);transform-origin:0 0}
+.ruleta .centro{position:absolute;inset:38%;background:#fff;border-radius:50%;display:grid;place-items:center;font-size:2rem;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.puntero{width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:30px solid #a63d5c;margin:0 auto -8px;position:relative;z-index:2}
+.resultado{font-family:"Baloo 2",Poppins,sans-serif;font-size:1.8rem;margin:8px 0 2px}
+.temporizador{font-family:"Baloo 2",Poppins,sans-serif;font-size:3rem;line-height:1;margin:12px 0}
+.nota{background:#fff;border:2px dashed #e8b7c3;border-radius:18px;padding:14px 18px;font-weight:600}
+
+.quiz-juego{background:#fff;border:3px solid #f0c9d4;border-radius:26px;padding:22px 18px;text-align:center}
+.quiz-juego .progreso{font-size:1.5rem;letter-spacing:4px;color:#e8b7c3}
+.quiz-juego .progreso .ganada{color:#f0a22c}
+.quiz-juego h3{font-family:"Baloo 2",Poppins,sans-serif;font-size:clamp(1.5rem,4vw,2.1rem);margin:10px 0 16px}
+.quiz-juego input{width:min(420px,100%);border:3px solid #e8b7c3;border-radius:16px;padding:14px 16px;font-family:inherit;font-size:1.15rem;font-weight:700;text-align:center}
+.quiz-opciones{display:grid;gap:12px;max-width:560px;margin:0 auto}
+@media(min-width:640px){.quiz-opciones{grid-template-columns:repeat(3,1fr)}}
+.quiz-opcion{background:#fff8ee;border:3px solid #e8dccf;border-radius:22px;padding:18px 10px;font-weight:800;font-size:1.02rem;color:#3a2e3a}
+.quiz-opcion .emoji{display:block;font-size:2.6rem;line-height:1.15}
+.quiz-opcion:hover{transform:translateY(-3px);border-color:#e678aa}
+.quiz-opcion.bien{background:#e2f4e4;border-color:#4aa05e}
+.quiz-opcion.casi{background:#fdecec;border-color:#e24848;opacity:.65}
+.quiz-retro{min-height:34px;font-weight:800;font-size:1.1rem;margin:16px 0 4px}
+footer{text-align:center;color:#6d5a68;padding:10px 16px 34px}
+footer a{color:#a63d5c;font-weight:800;text-decoration:none}
+@media(max-width:719px){.turnos{padding:8px}.turnos h2{display:none}.colores{grid-template-columns:repeat(6,1fr);gap:5px}.color-btn{flex-direction:column;gap:2px;padding:7px 2px;font-size:.72rem}.color-btn .punto{width:14px;height:14px;flex-basis:14px}.turno-actual{margin-top:6px;font-size:.92rem}}
+@media(prefers-reduced-motion:reduce){.ruleta{transition:none}html{scroll-behavior:auto}}
+
+.menu-juegos{display:grid;gap:18px;margin:26px 0}
+@media(min-width:760px){.menu-juegos{grid-template-columns:1fr 1fr}}
+.tarjeta-juego{display:block;text-decoration:none;color:#3a2e3a;background:#fff;border-radius:30px;padding:28px 24px;box-shadow:0 14px 36px rgba(120,70,90,.12);border-top:12px solid #ccc;transition:transform .15s}
+.tarjeta-juego:hover{transform:translateY(-4px)}
+.tarjeta-juego .dibujo{font-size:4rem;line-height:1.1;display:block}
+.tarjeta-juego h2{font-family:"Baloo 2",Poppins,sans-serif;font-size:1.9rem;margin:8px 0 6px}
+.tarjeta-juego p{color:#6d5a68;margin:0 0 14px}
+.tarjeta-juego .entrar{font-weight:800;color:#a63d5c;font-size:1.1rem}
+.tj-plato{border-top-color:#4aa05e}.tj-habitos{border-top-color:#f0a22c}.tj-mov{border-top-color:#4287f5}.tj-quiz{border-top-color:#d96c85}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0}
+.subnav a{background:#fff;border:3px solid #f0d8c8;border-radius:999px;padding:9px 16px;font-weight:800;color:#a63d5c;text-decoration:none}
+.subnav a.actual{background:#a63d5c;color:#fff;border-color:#a63d5c}
+.marco-juego{width:100%;height:min(86vh,980px);border:4px solid #cde8c8;border-radius:26px;background:#fff}
+.vasos{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+.vaso{font-size:3rem;background:#eef6ff;border:3px solid #bcd8f5;border-radius:20px;padding:12px 16px;filter:grayscale(1);opacity:.55}
+.vaso.lleno{filter:none;opacity:1;background:#dff0ff;border-color:#4287f5}
+.elecciones{display:grid;gap:12px;max-width:640px;margin:0 auto}
+@media(min-width:640px){.elecciones{grid-template-columns:1fr 1fr}}
+.eleccion{background:#fff8ee;border:3px solid #e8dccf;border-radius:24px;padding:20px 12px;font-weight:800;font-size:1.05rem;color:#3a2e3a}
+.eleccion .emoji{display:block;font-size:3.4rem;line-height:1.15}
+.eleccion.bien{background:#e2f4e4;border-color:#4aa05e}.eleccion.casi{background:#fdecec;border-color:#e24848;opacity:.65}
+.habito-escrito{background:linear-gradient(160deg,#fff0f4,#fff7e8);border:5px dashed #e678aa;border-radius:30px;padding:34px 22px;text-align:center;margin-top:18px}
+.habito-escrito .grande{font-family:"Baloo 2",Poppins,sans-serif;font-size:clamp(2rem,7vw,3.6rem);line-height:1.15;margin:10px 0}
+.habito-escrito input{width:min(560px,100%);border:3px solid #e8b7c3;border-radius:16px;padding:14px 16px;font-family:inherit;font-size:1.15rem;font-weight:700;text-align:center}
+</style>
+</head>
+<body>
+<div class="papel" aria-hidden="true"></div>
+<main class="wrap">
+<a class="back" href="taller.html">← Volver a los juegos del taller</a><header class="hero"><span class="kicker">Juego 3 · Actividad física</span><h1>Ruleta <span class="rosa">muévete</span></h1><p class="lead">Gira la ruleta y a movernos 30 segundos, con cuidado y con espacio libre alrededor.</p></header><nav class="subnav" aria-label="Juegos del taller"><a href="taller-plato.html" class="">🥗 Plato</a><a href="taller-habitos.html" class="">🌈 Hábitos</a><a href="taller-movimiento.html" class="actual">🤸 Movimiento</a><a href="taller-quiz.html" class="">⭐ Mini quiz</a></nav><section class="turnos" aria-label="Colores y turnos">
+    <h2>Elige tu color</h2>
+    <div class="colores" id="colores"></div>
+    <p class="turno-actual" id="turnoActual" aria-live="polite"></p>
+  </section><section class="actividad movimiento" id="movimiento">
+    <h2><span class="num">3</span>Actividad física</h2>
+    <p class="intro"><strong>Ruleta muévete.</strong> Gira la ruleta y todos hacemos el movimiento durante 30 segundos, con cuidado y con espacio libre alrededor.</p>
+    <div class="ruleta-zona">
+      <div class="puntero" aria-hidden="true"></div>
+      <div class="ruleta" id="ruleta" aria-hidden="true"><span class="centro">★</span></div>
+      <p class="resultado" id="resultadoRuleta" aria-live="polite">¿Listos para moverse?</p>
+      <p class="temporizador" id="temporizador">0:30</p>
+      <div class="acciones">
+        <button class="btn azul" type="button" id="girar">Girar la ruleta</button>
+        <button class="btn secundario" type="button" id="iniciarTiempo">Empezar 30 segundos</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p><strong>Dulce Carolina Abarca Martínez</strong> · Nutrióloga clínica</p>
+  <p><a href="https://www.instagram.com/nutriologacarolinaa">@nutriologacarolinaa</a> · <a href="https://wa.me/5219982691057">WhatsApp 998 269 1057</a></p>
+  <p>Información general para aprender jugando. No sustituye una consulta.</p>
+</footer>
+<script>
+
+const COLORES=[
+ {nombre:"Rojo",hex:"#e24848"},{nombre:"Azul",hex:"#4287f5"},
+ {nombre:"Verde",hex:"#4aa05e"},{nombre:"Amarillo",hex:"#d99a16"},
+ {nombre:"Rosa",hex:"#e678aa"},{nombre:"Morado",hex:"#966ecd"}];
+let turno=0;
+const estrellas=COLORES.map(()=>0);
+const coloresEl=document.getElementById("colores");
+const turnoEl=document.getElementById("turnoActual");
+function pintarTurnos(){
+  coloresEl.innerHTML="";
+  COLORES.forEach((c,i)=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="color-btn"+(i===turno?" activo":"");
+    b.style.color=c.hex;
+    b.innerHTML=`<span class="punto" style="background:${c.hex}"></span>${c.nombre}<span class="estrellas">★ ${estrellas[i]}</span>`;
+    b.setAttribute("aria-pressed",i===turno?"true":"false");
+    b.onclick=()=>{turno=i;pintarTurnos();};
+    coloresEl.appendChild(b);
+  });
+  turnoEl.textContent=`Turno del color ${COLORES[turno].nombre}`;
+  turnoEl.style.color=COLORES[turno].hex;
+}
+function darEstrella(){
+  estrellas[turno]++;
+  turno=(turno+1)%COLORES.length;
+  pintarTurnos();
+}
+pintarTurnos();
+
+/* 3 · Ruleta muévete */
+const MOVIMIENTOS=["¡A saltar como rana!","¡A bailar!","¡A caminar como oso!",
+ "¡Equilibrio de flamenco!","¡Saltos de estrella!","¡A estirarse como gato!"];
+const ruleta=document.getElementById("ruleta");
+MOVIMIENTOS.forEach((m,i)=>{
+  const s=document.createElement("span");
+  s.textContent=m.replace("¡A ","").replace("¡","").replace("!","");
+  const ang=i*60+30;
+  s.style.transform=`rotate(${ang}deg) translate(58px,-50%) rotate(90deg)`;
+  s.style.fontSize=".82rem";
+  ruleta.appendChild(s);
+});
+let giro=0, movimientoActual="";
+document.getElementById("girar").onclick=(ev)=>{
+  const botonGirar=ev.currentTarget; botonGirar.disabled=true;
+  const indice=Math.floor(Math.random()*MOVIMIENTOS.length);
+  movimientoActual=MOVIMIENTOS[indice];
+  giro+=1440+(360-indice*60-30)-(giro%360);
+  ruleta.style.transform=`rotate(${giro}deg)`;
+  document.getElementById("resultadoRuleta").textContent="Girando…";
+  setTimeout(()=>{
+    document.getElementById("resultadoRuleta").textContent=movimientoActual;
+    botonGirar.disabled=false;
+  },4300);
+};
+let segundos=30, intervalo=null;
+const temporizador=document.getElementById("temporizador");
+const botonTiempo=document.getElementById("iniciarTiempo");
+function pintarTiempo(){
+  temporizador.textContent=`0:${String(segundos).padStart(2,"0")}`;
+}
+botonTiempo.onclick=()=>{
+  if(intervalo){clearInterval(intervalo);intervalo=null;botonTiempo.textContent="Seguir";return;}
+  if(segundos<=0)segundos=30;
+  botonTiempo.textContent="Pausa";
+  intervalo=setInterval(()=>{
+    segundos--; pintarTiempo();
+    if(segundos<=0){
+      clearInterval(intervalo); intervalo=null;
+      botonTiempo.textContent="Empezar 30 segundos";
+      document.getElementById("resultadoRuleta").textContent=
+        `¡Lo lograron! Estrellita para el color ${COLORES[turno].nombre} ⭐`;
+      darEstrella(); segundos=30; pintarTiempo();
+    }
+  },1000);
+};
+pintarTiempo();
+
+
+</script>
+</body>
+</html>
