@@ -64,9 +64,12 @@ h1 .rosa{color:#d96c85}
 @media(min-width:820px){.semaforo-wrap{grid-template-columns:170px 1fr;gap:20px}}
 .semaforo{position:sticky;top:12px;background:#4a3c46;border-radius:34px;padding:14px 0;display:grid;gap:10px;justify-items:center;max-width:170px;margin:0 auto;width:100%}
 @media(min-width:820px){.semaforo{top:16px;padding:20px 0;gap:16px}}
-.luz{width:56px;height:56px;border-radius:50%;box-shadow:inset -10px -12px 0 rgba(0,0,0,.12);opacity:.28;transition:opacity .3s,box-shadow .3s}
+.luz{width:56px;height:56px;border-radius:50%;box-shadow:inset -10px -12px 0 rgba(0,0,0,.12);opacity:.28;transition:opacity .3s,box-shadow .3s,transform .3s}
 @media(min-width:820px){.luz{width:78px;height:78px}}
-.luz.prendida{opacity:1;box-shadow:0 0 34px 10px rgba(255,220,120,.75),inset -10px -12px 0 rgba(0,0,0,.12)}
+.luz.prendida{opacity:1;transform:scale(1.12)}
+.luz.roja.prendida{box-shadow:0 0 46px 18px rgba(226,72,72,.85),0 0 90px 34px rgba(226,72,72,.45),inset -8px -10px 0 rgba(0,0,0,.12)}
+.luz.amarilla.prendida{box-shadow:0 0 46px 18px rgba(240,178,44,.9),0 0 90px 34px rgba(240,178,44,.5),inset -8px -10px 0 rgba(0,0,0,.12)}
+.luz.verde.prendida{box-shadow:0 0 46px 18px rgba(74,190,94,.9),0 0 90px 34px rgba(74,190,94,.5),inset -8px -10px 0 rgba(0,0,0,.12)}
 .luz.roja{background:#e24848}.luz.amarilla{background:#f0b22c}.luz.verde{background:#4abe5e}
 .habito{background:#fff;border:3px solid #e8dccf;border-radius:22px;padding:16px;margin-bottom:12px}
 .habito h3{margin:0 0 10px;font-size:1.15rem}
@@ -158,7 +161,7 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 <div class="elecciones" id="elecciones"></div>
 <p class="mensaje" id="mensajeManana" aria-live="polite">Elige una imagen.</p></section>
 
-<section class="actividad habitos"><h2><span class="num">4</span>Escribe tu hábito</h2>
+<section class="actividad habitos"><h2><span class="num">4</span><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="vertical-align:middle"><path d="M42 6l16 16L24 56l-18 6 6-18z" fill="#f0b22c" stroke="#c98a12" stroke-width="3" stroke-linejoin="round"/><path d="M36 12l16 16M12 44l8 8" stroke="#c98a12" stroke-width="3"/><path d="M6 62l4-14 10 10z" fill="#f4c08a"/><path d="M6 62l2-7 5 5z" fill="#3a2e3a"/><rect x="40" y="4" width="18" height="10" rx="4" transform="rotate(45 49 9)" fill="#e678aa"/></svg> Escribe tu hábito</h2>
 <p class="intro">Escribe un hábito que quieras mejorar. Cuando compartas tu pantalla, muéstralo en grande para que la nutrióloga lo vea.</p>
 <div class="habito-escrito">
 <p style="margin:0;font-weight:800;color:#a63d5c">Mi hábito a mejorar es…</p>
@@ -176,6 +179,11 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 <script>
 
 function darEstrella(){}
+let audioCtx=null, aciertos=0, luzTimer=null;
+function tonoHab(f,t0,dur){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.18,t0);g.gain.exponentialRampToValueAtTime(.001,t0+dur);o.connect(g).connect(audioCtx.destination);o.start(t0);o.stop(t0+dur);}
+function sonidoAcierto(){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime;tonoHab(880,t,.18);tonoHab(1318,t+.14,.3);}
+function sonidoFinalHab(){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime;[523,659,784,1046].forEach((f,i)=>tonoHab(f,t+i*.16,.36));}
+
 
 /* 2 · Hábitos saludables */
 const HABITOS=[
@@ -197,6 +205,10 @@ document.querySelectorAll(".habito").forEach(tarjeta=>{
         retro.textContent=`¡Muy bien! ${h.retro}`;
         document.querySelectorAll(".luz").forEach(l=>l.classList.remove("prendida"));
         document.getElementById("luz-"+h.correcta).classList.add("prendida");
+        sonidoAcierto(); aciertos++;
+        clearTimeout(luzTimer);
+        if(aciertos>=9){sonidoFinalHab();retro.textContent+=" ¡Terminaste todos los hábitos!";}
+        else{luzTimer=setTimeout(()=>document.querySelectorAll(".luz").forEach(l=>l.classList.remove("prendida")),1800);}
         tarjeta.querySelectorAll(".opcion").forEach(x=>x.disabled=true);
         darEstrella();
       }else{
