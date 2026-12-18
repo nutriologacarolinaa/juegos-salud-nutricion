@@ -81,6 +81,20 @@ h1 .rosa{color:#d96c85}
 .temporizador{font-family:"Baloo 2",Poppins,sans-serif;font-size:3rem;line-height:1;margin:12px 0}
 .quiz iframe{width:100%;height:920px;border:3px solid #f0c9d4;border-radius:24px;background:#fff}
 .nota{background:#fff;border:2px dashed #e8b7c3;border-radius:18px;padding:14px 18px;font-weight:600}
+
+.quiz-juego{background:#fff;border:3px solid #f0c9d4;border-radius:26px;padding:22px 18px;text-align:center}
+.quiz-juego .progreso{font-size:1.5rem;letter-spacing:4px;color:#e8b7c3}
+.quiz-juego .progreso .ganada{color:#f0a22c}
+.quiz-juego h3{font-family:"Baloo 2",Poppins,sans-serif;font-size:clamp(1.5rem,4vw,2.1rem);margin:10px 0 16px}
+.quiz-juego input{width:min(420px,100%);border:3px solid #e8b7c3;border-radius:16px;padding:14px 16px;font-family:inherit;font-size:1.15rem;font-weight:700;text-align:center}
+.quiz-opciones{display:grid;gap:12px;max-width:560px;margin:0 auto}
+@media(min-width:640px){.quiz-opciones{grid-template-columns:repeat(3,1fr)}}
+.quiz-opcion{background:#fff8ee;border:3px solid #e8dccf;border-radius:22px;padding:18px 10px;font-weight:800;font-size:1.02rem;color:#3a2e3a}
+.quiz-opcion .emoji{display:block;font-size:2.6rem;line-height:1.15}
+.quiz-opcion:hover{transform:translateY(-3px);border-color:#e678aa}
+.quiz-opcion.bien{background:#e2f4e4;border-color:#4aa05e}
+.quiz-opcion.casi{background:#fdecec;border-color:#e24848;opacity:.65}
+.quiz-retro{min-height:34px;font-weight:800;font-size:1.1rem;margin:16px 0 4px}
 footer{text-align:center;color:#6d5a68;padding:10px 16px 34px}
 footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 @media(prefers-reduced-motion:reduce){.ruleta{transition:none}html{scroll-behavior:auto}}
@@ -161,12 +175,9 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 
   <section class="actividad quiz" id="quiz">
     <h2><span class="num">4</span>Mini quiz de cierre</h2>
-    <p class="intro">Ahora sí, aquí escribes <strong>solo tu primer nombre</strong> y respondes las 6 preguntas. Al terminar toca <strong>Enviar</strong>: tus respuestas llegan solo a la nutrióloga.</p>
-    <div class="acciones" style="justify-content:flex-start;margin:0 0 16px">
-      <a class="btn rosa" href="https://docs.google.com/forms/d/e/1FAIpQLSe24vF7NLBBmn2QHuInwBb73wD5E0KisQXzldLvSX8BvP0IvA/viewform" target="_blank" rel="noopener">Abrir el mini quiz</a>
-    </div>
-    <iframe title="Mini quiz de cierre del taller en línea" src="https://docs.google.com/forms/d/e/1FAIpQLSe24vF7NLBBmn2QHuInwBb73wD5E0KisQXzldLvSX8BvP0IvA/viewform?embedded=true" loading="lazy">Cargando el mini quiz…</iframe>
-    <p class="nota">Si el quiz no se ve aquí, toca el botón rosa «Abrir el mini quiz» y se abre en otra pestaña.</p>
+    <p class="intro">Responde aquí mismo, pregunta por pregunta. Escribes <strong>solo tu primer nombre</strong> y al final tocas <strong>«Enviar a la nutrióloga»</strong>. No necesitas cuenta de Google.</p>
+    <div class="quiz-juego" id="quizJuego"></div>
+    <p class="nota">Tus respuestas se guardan en el formulario de la nutrióloga Carolina. Solo ella las puede ver.</p>
   </section>
 </main>
 <footer>
@@ -334,6 +345,87 @@ botonTiempo.onclick=()=>{
   },1000);
 };
 pintarTiempo();
+
+/* 4 · Mini quiz interactivo, respuestas a Google Forms */
+const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSe24vF7NLBBmn2QHuInwBb73wD5E0KisQXzldLvSX8BvP0IvA/formResponse";
+const FORM_ENTRIES=["entry.653665973","entry.849023248","entry.1814532001","entry.1538997621","entry.637638869","entry.990624228","entry.82975863"];
+const PREGUNTAS=[
+ {texto:"¿Qué mitad del plato es de colores?",opciones:[["Verduras y frutas","🥦"],["Dulces","🍬"],["Refresco","🥤"]],correcta:0,refuerzo:"La mitad del plato es de verduras y frutas de colores."},
+ {texto:"¿Qué tomamos para acompañar el plato?",opciones:[["Agua natural","💧"],["Refresco","🥤"],["Jugo de caja","🧃"]],correcta:0,refuerzo:"El agua natural acompaña nuestro plato."},
+ {texto:"¿Qué hacemos antes de dormir?",opciones:[["Cepillarnos los dientes","🪥"],["Ver el celular en la cama","📱"],["Comer dulces","🍬"]],correcta:0,refuerzo:"Cepillarnos los dientes cuida nuestra sonrisa."},
+ {texto:"¿Qué hábito nos ayuda en la mañana?",opciones:[["Desayunar","🍳"],["Saltarnos el desayuno","🚫"],["No tomar agua","🏜️"]],correcta:0,refuerzo:"Desayunar nos da energía para aprender y jugar."},
+ {texto:"¿Qué nos ayuda a crecer fuertes?",opciones:[["Jugar y movernos todos los días","🤸"],["Estar sentados todo el día","🪑"],["Ver tele muchas horas","📺"]],correcta:0,refuerzo:"Movernos y jugar todos los días nos hace fuertes."},
+ {texto:"Después de movernos, ¿qué necesita el cuerpo?",opciones:[["Agua y descanso","💧"],["Más celular","📱"],["Nada","🫥"]],correcta:0,refuerzo:"Después de movernos, el cuerpo necesita agua y descanso."}];
+const quizEl=document.getElementById("quizJuego");
+let quizNombre="", quizIndice=0, quizRespuestas=[], quizEstrellas=0;
+function quizProgreso(){
+  return `<div class="progreso" aria-hidden="true">${PREGUNTAS.map((_,i)=>`<span class="${i<quizEstrellas?"ganada":""}">★</span>`).join("")}</div>`;
+}
+function quizInicio(){
+  quizIndice=0; quizRespuestas=[]; quizEstrellas=0;
+  quizEl.innerHTML=`${quizProgreso()}
+    <h3>¿Cómo te llamas?</h3>
+    <p>Solo tu primer nombre.</p>
+    <input id="quizNombre" type="text" autocomplete="off" maxlength="30" placeholder="Tu primer nombre">
+    <p class="quiz-retro" id="quizRetro"></p>
+    <button class="btn rosa" type="button" id="quizEmpezar">¡A jugar!</button>`;
+  document.getElementById("quizEmpezar").onclick=()=>{
+    quizNombre=document.getElementById("quizNombre").value.trim();
+    if(!quizNombre){document.getElementById("quizRetro").textContent="Escribe tu primer nombre para empezar.";return;}
+    quizPregunta();
+  };
+}
+function quizPregunta(){
+  const p=PREGUNTAS[quizIndice];
+  quizEl.innerHTML=`${quizProgreso()}
+    <p><strong>Pregunta ${quizIndice+1} de ${PREGUNTAS.length}</strong></p>
+    <h3>${p.texto}</h3>
+    <div class="quiz-opciones">${p.opciones.map((o,i)=>
+      `<button type="button" class="quiz-opcion" data-i="${i}"><span class="emoji" aria-hidden="true">${o[1]}</span>${o[0]}</button>`).join("")}
+    </div>
+    <p class="quiz-retro" id="quizRetro" aria-live="polite"></p>`;
+  quizEl.querySelectorAll(".quiz-opcion").forEach(b=>{
+    b.onclick=()=>{
+      const i=Number(b.dataset.i);
+      if(i===p.correcta){
+        b.classList.add("bien");
+        quizRespuestas[quizIndice]=p.opciones[i][0];
+        quizEstrellas++;
+        document.getElementById("quizRetro").textContent=`¡Muy bien, ${quizNombre}! ${p.refuerzo} ⭐`;
+        quizEl.querySelectorAll(".quiz-opcion").forEach(x=>x.disabled=true);
+        setTimeout(()=>{quizIndice++; quizIndice<PREGUNTAS.length?quizPregunta():quizFinal();},1700);
+      }else{
+        b.classList.add("casi"); b.disabled=true;
+        document.getElementById("quizRetro").textContent="Casi… inténtalo otra vez, tú puedes.";
+      }
+    };
+  });
+}
+function quizFinal(){
+  quizEl.innerHTML=`${quizProgreso()}
+    <h3>¡Terminaste, ${quizNombre}! 🎉</h3>
+    <p>Ganaste ${quizEstrellas} de ${PREGUNTAS.length} estrellitas.</p>
+    <p class="quiz-retro" id="quizRetro"></p>
+    <button class="btn rosa" type="button" id="quizEnviar">Enviar a la nutrióloga</button>`;
+  document.getElementById("quizEnviar").onclick=async()=>{
+    const boton=document.getElementById("quizEnviar");
+    boton.disabled=true; boton.textContent="Enviando…";
+    const datos=new URLSearchParams();
+    datos.append(FORM_ENTRIES[0],quizNombre);
+    quizRespuestas.forEach((r,i)=>datos.append(FORM_ENTRIES[i+1],r));
+    try{
+      await fetch(FORM_URL,{method:"POST",mode:"no-cors",body:datos});
+      quizEl.innerHTML=`${quizProgreso()}
+        <h3>¡Listo, ${quizNombre}! ⭐</h3>
+        <p>Tus respuestas ya llegaron a la nutrióloga Carolina. ¡Gracias por jugar y aprender!</p>
+        <button class="btn secundario" type="button" onclick="quizInicio()">Jugar otra vez</button>`;
+    }catch(e){
+      boton.disabled=false; boton.textContent="Enviar a la nutrióloga";
+      document.getElementById("quizRetro").textContent="No se pudo enviar. Revisa tu internet e inténtalo otra vez.";
+    }
+  };
+}
+quizInicio();
 </script>
 </body>
 </html>
