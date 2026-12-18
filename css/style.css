@@ -271,6 +271,7 @@ p { margin: 0 0 1em; }
 .card-band--embarazo { background: #D97AA6; }
 .card-band--ciclo { background: #C9A227; }
 .card-band--ninos { background: #E86A4A; }
+.card-band--taller { background: linear-gradient(90deg, #D96C85, #E86A4A); }
 .card-note { font-size: 0.85rem; color: var(--muted); }
 .card-body { padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .card-body p { margin: 0; color: var(--muted); }
