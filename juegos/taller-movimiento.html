@@ -123,79 +123,142 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 .habito-escrito{background:linear-gradient(160deg,#fff0f4,#fff7e8);border:5px dashed #e678aa;border-radius:30px;padding:34px 22px;text-align:center;margin-top:18px}
 .habito-escrito .grande{font-family:"Baloo 2",Poppins,sans-serif;font-size:clamp(2rem,7vw,3.6rem);line-height:1.15;margin:10px 0}
 .habito-escrito input{width:min(560px,100%);border:3px solid #e8b7c3;border-radius:16px;padding:14px 16px;font-family:inherit;font-size:1.15rem;font-weight:700;text-align:center}
+
+.memorama{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:760px;margin:18px auto}
+@media(min-width:760px){.memorama{grid-template-columns:repeat(5,1fr)}}
+.carta{aspect-ratio:.82;border-radius:20px;border:3px solid #bcd8f5;background:linear-gradient(160deg,#4287f5,#7ab0f8);color:#fff;font-weight:800;font-size:1rem;padding:8px;display:grid;place-items:center;text-align:center}
+.carta .dibujo{width:82%;height:auto}
+.carta.volteada{background:#fff;color:#3a2e3a}
+.carta.par{background:#e2f4e4;border-color:#4aa05e;color:#2e6b3e}
+.secuencia-pantalla{background:linear-gradient(160deg,#eef6ff,#fff0f4);border:5px dashed #7ab0f8;border-radius:30px;padding:30px 18px;text-align:center;margin-top:16px}
+.secuencia-pantalla .mov{font-family:"Baloo 2",Poppins,sans-serif;font-size:clamp(2.4rem,9vw,4.6rem);line-height:1.1}
+.secuencia-pantalla .dibujo{width:min(220px,60vw);height:auto}
+.barra{height:18px;background:#e8dccf;border-radius:999px;overflow:hidden;margin:16px auto;max-width:560px}
+.barra i{display:block;height:100%;width:0;background:#4aa05e;transition:width .3s linear}
 </style>
 </head>
 <body>
 <div class="papel" aria-hidden="true"></div>
 <main class="wrap">
-<a class="back" href="taller.html">← Volver a los juegos del taller</a><header class="hero"><span class="kicker">Juego 3 · Actividad física</span><h1>Ruleta <span class="rosa">muévete</span></h1><p class="lead">Gira la ruleta y a movernos 30 segundos, con cuidado y con espacio libre alrededor.</p></header><nav class="subnav" aria-label="Juegos del taller"><a href="taller-plato.html" class="">🥗 Plato</a><a href="taller-habitos.html" class="">🌈 Hábitos</a><a href="taller-movimiento.html" class="actual">🤸 Movimiento</a><a href="taller-quiz.html" class="">⭐ Mini quiz</a></nav></main>
+<a class="back" href="taller.html">← Volver a los juegos del taller</a><header class="hero"><span class="kicker">Juego 3 · Actividad física</span><h1>A movernos <span class="rosa">jugando</span></h1><p class="lead">Dos actividades para reforzar y aprender, sin competencia: un memorama de ejercicios y una secuencia de movimientos de 1 minuto.</p></header><nav class="subnav" aria-label="Juegos del taller"><a href="taller-plato.html" class="">🥗 Plato</a><a href="taller-habitos.html" class="">🌈 Hábitos</a><a href="taller-movimiento.html" class="actual">🤸 Movimiento</a><a href="taller-quiz.html" class="">⭐ Mini quiz</a></nav>
+<section class="actividad movimiento">
+<h2><span class="num">1</span>Memorama de ejercicios</h2>
+<p class="intro">Voltea dos cartas: una tiene el <strong>dibujo</strong> y la otra el <strong>nombre</strong> de la actividad, como fútbol o natación. Son 10 parejas. Sin prisa y sin competencia: es para reforzar y aprender. El tiempo solo es para que veas cuánto tardaste, no para ganar.</p>
+<div class="memorama" id="memorama"></div>
+<p class="mensaje" id="mensajeMemorama">Parejas encontradas: 0 de 10</p>
+<div class="acciones"><button class="btn azul" id="reiniciarMemorama">Mezclar y jugar otra vez</button></div>
+</section>
+<section class="actividad movimiento">
+<h2><span class="num">2</span>Secuencia de movimientos · 1 minuto</h2>
+<p class="intro">Sigue la secuencia con tu cuerpo: arriba, abajo, salto, me agacho, esquí y baile. Elige la velocidad y a movernos durante 1 minuto, con espacio libre alrededor.</p>
+<div class="acciones">
+<button class="btn verde velocidad" data-seg="6">Lenta</button>
+<button class="btn azul velocidad" data-seg="4">Media</button>
+<button class="btn rosa velocidad" data-seg="2.5">Rápida</button>
+</div>
+<div class="secuencia-pantalla">
+<div id="dibujoSecuencia"></div>
+<p class="mov" id="movSecuencia">Elige una velocidad para empezar</p>
+<p id="tiempoSecuencia" style="font-weight:800">1:00</p>
+<div class="barra"><i id="barraSecuencia"></i></div>
+<div class="acciones"><button class="btn secundario" id="pausarSecuencia" disabled>Pausa</button></div>
+</div>
+</section>
+</main>
 <footer>
   <p><strong>Dulce Carolina Abarca Martínez</strong> · Nutrióloga clínica</p>
   <p><a href="https://www.instagram.com/nutriologacarolinaa">@nutriologacarolinaa</a> · <a href="https://wa.me/5219982691057">WhatsApp 998 269 1057</a></p>
   <p>Información general para aprender jugando. No sustituye una consulta.</p>
 </footer>
 <script>
-
-const COLORES=[
- {nombre:"Rojo",hex:"#e24848"},{nombre:"Azul",hex:"#4287f5"},
- {nombre:"Verde",hex:"#4aa05e"},{nombre:"Amarillo",hex:"#d99a16"},
- {nombre:"Rosa",hex:"#e678aa"},{nombre:"Morado",hex:"#966ecd"}];
-let turno=0;
-const estrellas=COLORES.map(()=>0);
-const coloresEl=document.getElementById("colores");
-const turnoEl=document.getElementById("turnoActual");
-function pintarTurnos(){}
-function darEstrella(){}
-
-/* 3 · Ruleta muévete */
-const MOVIMIENTOS=["¡A saltar como rana!","¡A bailar!","¡A caminar como oso!",
- "¡Equilibrio de flamenco!","¡Saltos de estrella!","¡A estirarse como gato!"];
-const ruleta=document.getElementById("ruleta");
-MOVIMIENTOS.forEach((m,i)=>{
-  const s=document.createElement("span");
-  s.textContent=m.replace("¡A ","").replace("¡","").replace("!","");
-  const ang=i*60+30;
-  s.style.transform=`rotate(${ang}deg) translate(58px,-50%) rotate(90deg)`;
-  s.style.fontSize=".82rem";
-  ruleta.appendChild(s);
-});
-let giro=0, movimientoActual="";
-document.getElementById("girar").onclick=(ev)=>{
-  const botonGirar=ev.currentTarget; botonGirar.disabled=true;
-  const indice=Math.floor(Math.random()*MOVIMIENTOS.length);
-  movimientoActual=MOVIMIENTOS[indice];
-  giro+=1440+(360-indice*60-30)-(giro%360);
-  ruleta.style.transform=`rotate(${giro}deg)`;
-  document.getElementById("resultadoRuleta").textContent="Girando…";
-  setTimeout(()=>{
-    document.getElementById("resultadoRuleta").textContent=movimientoActual;
-    botonGirar.disabled=false;
-  },4300);
+const DIBUJOS={
+ futbol:'<svg class="dibujo" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#fff" stroke="#3a2e3a" stroke-width="4"/><polygon points="50,34 65,45 59,62 41,62 35,45" fill="#3a2e3a"/><path d="M50 34V14M65 45l18-6M59 62l12 16M41 62L29 78M35 45L17 39" stroke="#3a2e3a" stroke-width="4"/></svg>',
+ natacion:'<svg class="dibujo" viewBox="0 0 100 100"><circle cx="34" cy="30" r="11" fill="#f4c08a"/><path d="M40 40q22-14 34 2" stroke="#e678aa" stroke-width="11" fill="none" stroke-linecap="round"/><path d="M8 66q10-10 21 0t21 0 21 0 21 0M8 84q10-10 21 0t21 0 21 0 21 0" stroke="#4287f5" stroke-width="7" fill="none" stroke-linecap="round"/></svg>',
+ correr:'<svg class="dibujo" viewBox="0 0 100 100"><circle cx="62" cy="18" r="10" fill="#f4c08a"/><path d="M58 30L44 52l16 10-4 24M44 52L24 66M58 34l20 8M56 40L36 46" stroke="#e24848" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ cuerda:'<svg class="dibujo" viewBox="0 0 100 100"><circle cx="50" cy="22" r="10" fill="#f4c08a"/><path d="M50 34v26M50 42L28 54M50 42l22 12M50 60L36 84M50 60l14 24" stroke="#4aa05e" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M28 54q22 44 44 0" stroke="#966ecd" stroke-width="5" fill="none"/></svg>',
+ baile:'<svg class="dibujo" viewBox="0 0 100 100"><circle cx="50" cy="20" r="10" fill="#f4c08a"/><path d="M50 32v24M50 38L26 24M50 38l24-14M50 56L32 84M50 56l20 26" stroke="#e678aa" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M82 14v22M82 14l12-4v22" stroke="#3a2e3a" stroke-width="5" fill="none"/><circle cx="76" cy="38" r="6" fill="#3a2e3a"/><circle cx="88" cy="34" r="6" fill="#3a2e3a"/></svg>',
+ yoga:'<svg class="dibujo" viewBox="0 0 100 100"><circle cx="50" cy="24" r="10" fill="#f4c08a"/><path d="M50 36v22M50 42L28 58M50 42l22 16M22 82q28-18 56 0" stroke="#7ab0a0" stroke-width="9" fill="none" stroke-linecap="round"/></svg>',
+ bici:'<svg class="dibujo" viewBox="0 0 100 100"><circle cx="28" cy="72" r="17" fill="none" stroke="#3a2e3a" stroke-width="5"/><circle cx="74" cy="72" r="17" fill="none" stroke="#3a2e3a" stroke-width="5"/><path d="M28 72L48 44h18l8 28M48 44L44 72h30" stroke="#f0a22c" stroke-width="6" fill="none" stroke-linejoin="round"/></svg>',
+ esqui:'<svg class="dibujo" viewBox="0 0 100 100"><circle cx="54" cy="18" r="10" fill="#f4c08a"/><path d="M52 30L42 54l-8 26M42 54l20 12 4 18M50 38L28 50M52 36l22 6" stroke="#4287f5" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M14 88h58M40 92h58" stroke="#e24848" stroke-width="6" stroke-linecap="round"/></svg>',
+ patinar:'<svg class="dibujo" viewBox="0 0 100 100"><circle cx="56" cy="18" r="10" fill="#f4c08a"/><path d="M54 30L46 56l-18 20M46 56l24 10 6 18M52 38L30 46M54 36l22-8" stroke="#966ecd" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="24" cy="86" r="6" fill="#3a2e3a"/><circle cx="80" cy="92" r="6" fill="#3a2e3a"/></svg>',
+ caminar:'<svg class="dibujo" viewBox="0 0 100 100"><circle cx="52" cy="16" r="10" fill="#f4c08a"/><path d="M52 28v28M52 36L34 52M52 36l18 14M52 56L38 84M52 56l16 26" stroke="#4a7a5e" stroke-width="9" fill="none" stroke-linecap="round"/></svg>',
+ arriba:'<svg class="dibujo" viewBox="0 0 100 100"><circle cx="50" cy="34" r="11" fill="#f4c08a"/><path d="M50 46v24M50 52L28 26M50 52l22-26M50 70L36 92M50 70l14 22" stroke="#e24848" stroke-width="9" fill="none" stroke-linecap="round"/></svg>',
+ abajo:'<svg class="dibujo" viewBox="0 0 100 100"><circle cx="50" cy="22" r="11" fill="#f4c08a"/><path d="M50 34v24M50 42L30 64M50 42l20 22M50 58L36 90M50 58l14 32" stroke="#4287f5" stroke-width="9" fill="none" stroke-linecap="round"/></svg>',
+ salto:'<svg class="dibujo" viewBox="0 0 100 100"><circle cx="50" cy="26" r="11" fill="#f4c08a"/><path d="M50 38v22M50 44L24 30M50 44l26-14M50 60L30 84M50 60l20 24" stroke="#f0a22c" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M18 94h64" stroke="#4aa05e" stroke-width="6" stroke-linecap="round"/></svg>',
+ agacho:'<svg class="dibujo" viewBox="0 0 100 100"><circle cx="38" cy="34" r="11" fill="#f4c08a"/><path d="M44 44q20 4 24 22M48 50l22 18M68 66L52 90M68 66l16 22" stroke="#966ecd" stroke-width="9" fill="none" stroke-linecap="round"/></svg>'
 };
-let segundos=30, intervalo=null;
-const temporizador=document.getElementById("temporizador");
-const botonTiempo=document.getElementById("iniciarTiempo");
-function pintarTiempo(){
-  temporizador.textContent=`0:${String(segundos).padStart(2,"0")}`;
+const ACTIVIDADES=[["futbol","Fútbol"],["natacion","Natación"],["correr","Correr"],["cuerda","Saltar la cuerda"],["baile","Bailar"],["yoga","Yoga"],["bici","Bicicleta"],["esqui","Esquí"],["patinar","Patinar"],["caminar","Caminar"]];
+let primera=null, bloqueo=false, parejas=0, inicioMemo=null, relojMemo=null;
+const tablero=document.getElementById("memorama"), mensaje=document.getElementById("mensajeMemorama");
+function mezclar(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function tiempoTexto(seg){return Math.floor(seg/60)+":"+String(seg%60).padStart(2,"0");}
+function pintarMensaje(){
+  let t="Parejas encontradas: "+parejas+" de 10";
+  if(inicioMemo)t+=" · Tiempo: "+tiempoTexto(Math.floor((Date.now()-inicioMemo)/1000));
+  mensaje.textContent=parejas===10?"¡Completaste el memorama! "+t:t;
 }
-botonTiempo.onclick=()=>{
-  if(intervalo){clearInterval(intervalo);intervalo=null;botonTiempo.textContent="Seguir";return;}
-  if(segundos<=0)segundos=30;
-  botonTiempo.textContent="Pausa";
-  intervalo=setInterval(()=>{
-    segundos--; pintarTiempo();
-    if(segundos<=0){
-      clearInterval(intervalo); intervalo=null;
-      botonTiempo.textContent="Empezar 30 segundos";
-      document.getElementById("resultadoRuleta").textContent=
-        "¡Lo lograron! Muy bien.";
-      darEstrella(); segundos=30; pintarTiempo();
-    }
-  },1000);
+function nuevoMemorama(){
+  primera=null;bloqueo=false;parejas=0;inicioMemo=null;clearInterval(relojMemo);
+  const cartas=mezclar(ACTIVIDADES.flatMap(([clave,nombre])=>[{clave,tipo:"dibujo",nombre},{clave,tipo:"nombre",nombre}]));
+  tablero.innerHTML="";
+  cartas.forEach(c=>{
+    const b=document.createElement("button");b.className="carta";b.textContent="?";
+    b.setAttribute("aria-label","Carta tapada");
+    b.onclick=()=>{
+      if(bloqueo||b.classList.contains("volteada"))return;
+      if(!inicioMemo){inicioMemo=Date.now();relojMemo=setInterval(pintarMensaje,1000);}
+      b.classList.add("volteada");
+      b.innerHTML=c.tipo==="dibujo"?DIBUJOS[c.clave]:c.nombre;
+      if(!primera){primera={b,c};return;}
+      if(primera.c.clave===c.clave&&primera.c.tipo!==c.tipo){
+        primera.b.classList.add("par");b.classList.add("par");parejas++;primera=null;
+        if(parejas===10)clearInterval(relojMemo);
+        pintarMensaje();
+      }else{
+        bloqueo=true;const otra=primera;primera=null;
+        setTimeout(()=>{otra.b.classList.remove("volteada");otra.b.textContent="?";b.classList.remove("volteada");b.textContent="?";bloqueo=false;},1100);
+      }
+    };
+    tablero.appendChild(b);
+  });
+  pintarMensaje();
+}
+document.getElementById("reiniciarMemorama").onclick=nuevoMemorama;
+nuevoMemorama();
+
+const SECUENCIA=[["arriba","¡Arriba!"],["abajo","¡Abajo!"],["salto","¡Salto!"],["agacho","¡Me agacho!"],["esqui","¡Esquí!"],["baile","¡Baile!"]];
+let secTimer=null, secPausa=false, secRestante=60, secIndice=0, secCada=4, secCuenta=0;
+const movEl=document.getElementById("movSecuencia"), dibEl=document.getElementById("dibujoSecuencia"),
+ tiempoEl=document.getElementById("tiempoSecuencia"), barraEl=document.getElementById("barraSecuencia"),
+ pausaBtn=document.getElementById("pausarSecuencia");
+function mostrarMov(){
+  const [clave,nombre]=SECUENCIA[secIndice%SECUENCIA.length];
+  dibEl.innerHTML=DIBUJOS[clave];movEl.textContent=nombre;secIndice++;
+}
+function pintarSec(){
+  tiempoEl.textContent=tiempoTexto(Math.ceil(secRestante));
+  barraEl.style.width=((60-secRestante)/60*100)+"%";
+}
+function detenerSec(texto){
+  clearInterval(secTimer);secTimer=null;pausaBtn.disabled=true;pausaBtn.textContent="Pausa";
+  if(texto){movEl.textContent=texto;dibEl.innerHTML="";}
+}
+document.querySelectorAll(".velocidad").forEach(btn=>{
+  btn.onclick=()=>{
+    secCada=parseFloat(btn.dataset.seg);secRestante=60;secIndice=0;secCuenta=0;secPausa=false;
+    detenerSec();pausaBtn.disabled=false;mostrarMov();pintarSec();
+    secTimer=setInterval(()=>{
+      if(secPausa)return;
+      secRestante-=0.25;secCuenta+=0.25;
+      if(secRestante<=0){secRestante=0;pintarSec();detenerSec("¡Terminaste el minuto! Muy bien.");return;}
+      if(secCuenta>=secCada){secCuenta=0;mostrarMov();}
+      pintarSec();
+    },250);
+  };
+});
+pausaBtn.onclick=()=>{
+  secPausa=!secPausa;pausaBtn.textContent=secPausa?"Seguir":"Pausa";
 };
-pintarTiempo();
-
-
 </script>
 </body>
 </html>
