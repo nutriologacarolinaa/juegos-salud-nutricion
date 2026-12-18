@@ -127,12 +127,12 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 .memorama{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:760px;margin:18px auto}
 @media(min-width:760px){.memorama{grid-template-columns:repeat(5,1fr)}}
 .carta{aspect-ratio:.82;border-radius:20px;border:3px solid #bcd8f5;background:linear-gradient(160deg,#4287f5,#7ab0f8);color:#fff;font-weight:800;font-size:1rem;padding:8px;display:grid;place-items:center;text-align:center}
-.carta .dibujo{width:82%;height:auto}
+.carta .dibujo{width:100%;height:auto;border-radius:12px}
 .carta.volteada{background:#fff;color:#3a2e3a}
 .carta.par{background:#e2f4e4;border-color:#4aa05e;color:#2e6b3e}
 .secuencia-pantalla{background:linear-gradient(160deg,#eef6ff,#fff0f4);border:5px dashed #7ab0f8;border-radius:30px;padding:30px 18px;text-align:center;margin-top:16px}
 .secuencia-pantalla .mov{font-family:"Baloo 2",Poppins,sans-serif;font-size:clamp(2.4rem,9vw,4.6rem);line-height:1.1}
-.secuencia-pantalla .dibujo{width:min(220px,60vw);height:auto}
+.secuencia-pantalla .dibujo{width:min(280px,72vw);height:auto;border-radius:22px}
 .barra{height:18px;background:#e8dccf;border-radius:999px;overflow:hidden;margin:16px auto;max-width:560px}
 .barra i{display:block;height:100%;width:0;background:#4aa05e;transition:width .3s linear}
 </style>
@@ -151,9 +151,9 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 <h2><span class="num">2</span>Secuencia de movimientos · 1 minuto</h2>
 <p class="intro">Sigue la secuencia con tu cuerpo: arriba, abajo, salto, me agacho, esquí y baile. Elige la velocidad y a movernos durante 1 minuto, con espacio libre alrededor.</p>
 <div class="acciones">
-<button class="btn verde velocidad" data-seg="6">Lenta</button>
-<button class="btn azul velocidad" data-seg="4">Media</button>
-<button class="btn rosa velocidad" data-seg="2.5">Rápida</button>
+<button class="btn verde velocidad" data-seg="3">Lenta</button>
+<button class="btn azul velocidad" data-seg="2">Media</button>
+<button class="btn rosa velocidad" data-seg="1.2">Rápida</button>
 </div>
 <div class="secuencia-pantalla">
 <div id="dibujoSecuencia"></div>
@@ -181,10 +181,10 @@ const DIBUJOS={
  esqui:'<svg class="dibujo" viewBox="0 0 100 100"><rect width="100" height="100" rx="14" fill="#dceffb"/><path d="M0 78L34 40l22 26 16-18 28 30v22H0z" fill="#fff"/><circle cx="56" cy="18" r="10" fill="#f4c08a"/><path d="M46 16a10 10 0 0 1 20 0z" fill="#4287f5"/><path d="M54 30L44 54l-8 24M44 54l20 12 4 16M52 38L30 50M54 36l22 6" stroke="#4287f5" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M12 86h60M38 90h60" stroke="#e24848" stroke-width="6" stroke-linecap="round"/></svg>',
  patinar:'<svg class="dibujo" viewBox="0 0 100 100"><rect width="100" height="100" rx="14" fill="#f0e8fb"/><rect y="82" width="100" height="18" fill="#d8c8f0"/><circle cx="57" cy="18" r="10" fill="#f4c08a"/><path d="M47 16a10 10 0 0 1 20 0l-4-8H51z" fill="#333"/><path d="M55 30L47 56l-19 20M47 56l24 10 6 16M53 38L31 46M55 36l22-9" stroke="#966ecd" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M16 80h24M66 86h24" stroke="#333" stroke-width="5" stroke-linecap="round"/><circle cx="22" cy="87" r="5" fill="#e678aa"/><circle cx="34" cy="87" r="5" fill="#e678aa"/><circle cx="72" cy="93" r="5" fill="#e678aa"/><circle cx="84" cy="93" r="5" fill="#e678aa"/></svg>',
  caminar:'<svg class="dibujo" viewBox="0 0 100 100"><rect width="100" height="100" rx="14" fill="#eaf6e6"/><circle cx="16" cy="16" r="10" fill="#ffd94d"/><path d="M78 84V44M64 52q14-20 28 0q-14 8-28 0" stroke="#4aa05e" stroke-width="7" fill="none" stroke-linecap="round"/><rect y="84" width="100" height="16" fill="#cde8c4"/><circle cx="46" cy="18" r="10" fill="#f4c08a"/><path d="M46 30v26M46 38L29 53M46 38l17 13M46 56L33 84M46 56l15 26" stroke="#4a7a5e" stroke-width="9" fill="none" stroke-linecap="round"/></svg>',
- arriba:'<svg class="dibujo" viewBox="0 0 100 100"><circle cx="50" cy="34" r="11" fill="#f4c08a"/><path d="M50 46v24M50 52L28 26M50 52l22-26M50 70L36 92M50 70l14 22" stroke="#e24848" stroke-width="9" fill="none" stroke-linecap="round"/></svg>',
- abajo:'<svg class="dibujo" viewBox="0 0 100 100"><circle cx="50" cy="22" r="11" fill="#f4c08a"/><path d="M50 34v24M50 42L30 64M50 42l20 22M50 58L36 90M50 58l14 32" stroke="#4287f5" stroke-width="9" fill="none" stroke-linecap="round"/></svg>',
- salto:'<svg class="dibujo" viewBox="0 0 100 100"><circle cx="50" cy="26" r="11" fill="#f4c08a"/><path d="M50 38v22M50 44L24 30M50 44l26-14M50 60L30 84M50 60l20 24" stroke="#f0a22c" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M18 94h64" stroke="#4aa05e" stroke-width="6" stroke-linecap="round"/></svg>',
- agacho:'<svg class="dibujo" viewBox="0 0 100 100"><circle cx="38" cy="34" r="11" fill="#f4c08a"/><path d="M44 44q20 4 24 22M48 50l22 18M68 66L52 90M68 66l16 22" stroke="#966ecd" stroke-width="9" fill="none" stroke-linecap="round"/></svg>'
+ arriba:'<svg class="dibujo" viewBox="0 0 100 100"><rect width="100" height="100" rx="14" fill="#fff3d6"/><circle cx="50" cy="14" r="10" fill="#ffd94d"/><path d="M50 30v-8M30 22l6 6M70 22l-6 6" stroke="#f0a22c" stroke-width="5" stroke-linecap="round"/><circle cx="50" cy="42" r="11" fill="#f4c08a"/><path d="M39 40a11 11 0 0 1 22 0l-3-9H42z" fill="#5a3a2a"/><path d="M50 54v20M50 60L28 36M50 60l22-24M50 74L37 94M50 74l13 20" stroke="#e24848" stroke-width="9" fill="none" stroke-linecap="round"/></svg>',
+ abajo:'<svg class="dibujo" viewBox="0 0 100 100"><rect width="100" height="100" rx="14" fill="#e3f0fb"/><rect y="86" width="100" height="14" fill="#bcd8f5"/><circle cx="50" cy="24" r="11" fill="#f4c08a"/><path d="M39 22a11 11 0 0 1 22 0l-3-9H42z" fill="#333"/><path d="M50 36v22M50 44L29 68M50 44l21 24M50 58L37 86M50 58l13 28" stroke="#4287f5" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M20 78l6 8 6-8M68 78l6 8 6-8" stroke="#4287f5" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
+ salto:'<svg class="dibujo" viewBox="0 0 100 100"><rect width="100" height="100" rx="14" fill="#eaf6e6"/><ellipse cx="50" cy="92" rx="34" ry="6" fill="#b7ddb0"/><circle cx="50" cy="28" r="11" fill="#f4c08a"/><path d="M39 26a11 11 0 0 1 22 0l-3-9H42z" fill="#5a3a2a"/><path d="M50 40v20M50 46L24 30M50 46l26-16M50 60L29 82M50 60l21 22" stroke="#f0a22c" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M14 66q6-8 12 0M74 66q6-8 12 0" stroke="#4aa05e" stroke-width="5" fill="none" stroke-linecap="round"/></svg>',
+ agacho:'<svg class="dibujo" viewBox="0 0 100 100"><rect width="100" height="100" rx="14" fill="#f0e8fb"/><rect y="86" width="100" height="14" fill="#d8c8f0"/><circle cx="36" cy="34" r="11" fill="#f4c08a"/><path d="M25 32a11 11 0 0 1 22 0l-3-9H28z" fill="#333"/><path d="M42 44q24 2 28 24M46 52l24 18M70 68L52 88M70 68l18 18" stroke="#966ecd" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="82" cy="84" r="7" fill="#e678aa"/></svg>'
 };
 const COLORES_PAR=["#e24848","#4287f5","#4aa05e","#f0a22c","#e678aa","#966ecd","#2fb3a6","#d96c2c","#7a4a9e","#c94f72"];
 const ACTIVIDADES=[["futbol","Fútbol"],["natacion","Natación"],["correr","Correr"],["cuerda","Saltar la cuerda"],["baile","Bailar"],["yoga","Yoga"],["bici","Bicicleta"],["esqui","Esquí"],["patinar","Patinar"],["caminar","Caminar"]];
