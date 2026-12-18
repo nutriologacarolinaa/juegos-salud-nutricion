@@ -62,8 +62,9 @@ h1 .rosa{color:#d96c85}
 .acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
 .semaforo-wrap{display:grid;gap:20px;align-items:start}
 @media(min-width:820px){.semaforo-wrap{grid-template-columns:170px 1fr}}
-.semaforo{background:#4a3c46;border-radius:34px;padding:20px 0;display:grid;gap:16px;justify-items:center;max-width:170px;margin:0 auto;width:100%}
-.luz{width:78px;height:78px;border-radius:50%;box-shadow:inset -10px -12px 0 rgba(0,0,0,.12)}
+.semaforo{position:sticky;top:16px;background:#4a3c46;border-radius:34px;padding:20px 0;display:grid;gap:16px;justify-items:center;max-width:170px;margin:0 auto;width:100%}
+.luz{width:78px;height:78px;border-radius:50%;box-shadow:inset -10px -12px 0 rgba(0,0,0,.12);opacity:.28;transition:opacity .3s,box-shadow .3s}
+.luz.prendida{opacity:1;box-shadow:0 0 34px 10px rgba(255,220,120,.75),inset -10px -12px 0 rgba(0,0,0,.12)}
 .luz.roja{background:#e24848}.luz.amarilla{background:#f0b22c}.luz.verde{background:#4abe5e}
 .habito{background:#fff;border:3px solid #e8dccf;border-radius:22px;padding:16px;margin-bottom:12px}
 .habito h3{margin:0 0 10px;font-size:1.15rem}
@@ -113,12 +114,12 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 .subnav a.actual{background:#a63d5c;color:#fff;border-color:#a63d5c}
 .marco-juego{width:100%;height:min(86vh,980px);border:4px solid #cde8c8;border-radius:26px;background:#fff}
 .vasos{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
-.vaso{font-size:3rem;background:#eef6ff;border:3px solid #bcd8f5;border-radius:20px;padding:12px 16px;filter:grayscale(1);opacity:.55}
+.vaso{line-height:0;background:#eef6ff;border:3px solid #bcd8f5;border-radius:20px;padding:12px 16px;filter:grayscale(1);opacity:.55}
 .vaso.lleno{filter:none;opacity:1;background:#dff0ff;border-color:#4287f5}
 .elecciones{display:grid;gap:12px;max-width:640px;margin:0 auto}
 @media(min-width:640px){.elecciones{grid-template-columns:1fr 1fr}}
 .eleccion{background:#fff8ee;border:3px solid #e8dccf;border-radius:24px;padding:20px 12px;font-weight:800;font-size:1.05rem;color:#3a2e3a}
-.eleccion .emoji{display:block;font-size:3.4rem;line-height:1.15}
+.eleccion .emoji{display:block;line-height:0;margin-bottom:10px}
 .eleccion.bien{background:#e2f4e4;border-color:#4aa05e}.eleccion.casi{background:#fdecec;border-color:#e24848;opacity:.65}
 .habito-escrito{background:linear-gradient(160deg,#fff0f4,#fff7e8);border:5px dashed #e678aa;border-radius:30px;padding:34px 22px;text-align:center;margin-top:18px}
 .habito-escrito .grande{font-family:"Baloo 2",Poppins,sans-serif;font-size:clamp(2rem,7vw,3.6rem);line-height:1.15;margin:10px 0}
@@ -128,37 +129,23 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 <body>
 <div class="papel" aria-hidden="true"></div>
 <main class="wrap">
-<a class="back" href="taller.html">← Volver a los juegos del taller</a><header class="hero"><span class="kicker">Juego 2 · Hábitos saludables</span><h1>Hábitos <span class="rosa">saludables</span></h1><p class="lead">El semáforo de mi día, tu vaso de agua, tu mañana saludable y tu hábito escrito para compartir pantalla.</p></header><nav class="subnav" aria-label="Juegos del taller"><a href="taller-plato.html" class="">🥗 Plato</a><a href="taller-habitos.html" class="actual">🌈 Hábitos</a><a href="taller-movimiento.html" class="">🤸 Movimiento</a><a href="taller-quiz.html" class="">⭐ Mini quiz</a></nav><section class="turnos" aria-label="Colores y turnos">
-    <h2>Elige tu color</h2>
-    <div class="colores" id="colores"></div>
-    <p class="turno-actual" id="turnoActual" aria-live="polite"></p>
-  </section><section class="actividad habitos" id="habitos">
-    <h2><span class="num">2</span>Hábitos saludables</h2>
-    <p class="intro"><strong>El semáforo de mi día.</strong> Lee cada tarjeta y elige: verde si te ayuda todos los días, amarillo si es de vez en cuando y rojo si lo podemos ajustar. Nada está prohibido.</p>
-    <div class="semaforo-wrap">
-      <div class="semaforo" aria-hidden="true">
-        <span class="luz roja"></span><span class="luz amarilla"></span><span class="luz verde"></span>
-      </div>
-      <div id="listaHabitos"></div>
-    </div>
-  </section>
-<section class="actividad habitos"><h2><span class="num">2</span>Llena tu vaso de agua 💧</h2>
+<a class="back" href="taller.html">← Volver a los juegos del taller</a><header class="hero"><span class="kicker">Juego 2 · Hábitos saludables</span><h1>Hábitos <span class="rosa">saludables</span></h1><p class="lead">El semáforo de mi día, tu vaso de agua, tu mañana saludable y tu hábito escrito para compartir pantalla.</p></header><nav class="subnav" aria-label="Juegos del taller"><a href="taller-plato.html" class="">🥗 Plato</a><a href="taller-habitos.html" class="actual">🌈 Hábitos</a><a href="taller-movimiento.html" class="">🤸 Movimiento</a><a href="taller-quiz.html" class="">⭐ Mini quiz</a></nav><section class="actividad habitos"><h2><span class="num">2</span>Llena tu vaso de agua</h2>
 <p class="intro">Toca los vasos para llenarlos de agua. ¿Cuántos vasos de agua tomas en tu día?</p>
 <div class="vasos" id="vasos"></div>
 <p class="mensaje" id="mensajeAgua" aria-live="polite">Toca un vaso para llenarlo.</p></section>
 
-<section class="actividad habitos"><h2><span class="num">3</span>Mi mañana saludable 🌞</h2>
+<section class="actividad habitos"><h2><span class="num">3</span>Mi mañana saludable</h2>
 <p class="intro">Mira las imágenes y toca la que te ayuda a empezar bien tu día.</p>
 <div class="elecciones" id="elecciones"></div>
 <p class="mensaje" id="mensajeManana" aria-live="polite">Elige una imagen.</p></section>
 
-<section class="actividad habitos"><h2><span class="num">4</span>Escribe tu hábito ✏️</h2>
+<section class="actividad habitos"><h2><span class="num">4</span>Escribe tu hábito</h2>
 <p class="intro">Escribe un hábito que quieras mejorar. Cuando compartas tu pantalla, muéstralo en grande para que la nutrióloga lo vea.</p>
 <div class="habito-escrito">
 <p style="margin:0;font-weight:800;color:#a63d5c">Mi hábito a mejorar es…</p>
 <input id="habitoTexto" type="text" maxlength="80" autocomplete="off" placeholder="Ejemplo: tomar más agua">
 <div class="acciones"><button class="btn rosa" type="button" id="mostrarHabito">Mostrar mi hábito en grande</button></div>
-<p class="grande" id="habitoGrande" aria-live="polite">🌈</p>
+<p class="grande" id="habitoGrande" aria-live="polite">Tu hábito aparecerá aquí en grande</p>
 <p id="habitoColor" style="font-weight:800;margin:0"></p>
 </div></section>
 </main>
@@ -176,27 +163,9 @@ const COLORES=[
 let turno=0;
 const estrellas=COLORES.map(()=>0);
 const coloresEl=document.getElementById("colores");
-const turnoEl=document.getElementById("turnoActual");
-function pintarTurnos(){
-  coloresEl.innerHTML="";
-  COLORES.forEach((c,i)=>{
-    const b=document.createElement("button");
-    b.type="button"; b.className="color-btn"+(i===turno?" activo":"");
-    b.style.color=c.hex;
-    b.innerHTML=`<span class="punto" style="background:${c.hex}"></span>${c.nombre}<span class="estrellas">★ ${estrellas[i]}</span>`;
-    b.setAttribute("aria-pressed",i===turno?"true":"false");
-    b.onclick=()=>{turno=i;pintarTurnos();};
-    coloresEl.appendChild(b);
-  });
-  turnoEl.textContent=`Turno del color ${COLORES[turno].nombre}`;
-  turnoEl.style.color=COLORES[turno].hex;
-}
-function darEstrella(){
-  estrellas[turno]++;
-  turno=(turno+1)%COLORES.length;
-  pintarTurnos();
-}
-pintarTurnos();
+const turnoEl=null;
+function pintarTurnos(){}
+function darEstrella(){}
 
 /* 2 · Hábitos saludables */
 const HABITOS=[
@@ -205,7 +174,10 @@ const HABITOS=[
  {texto:"Cepillarse los dientes",correcta:"verde",retro:"Verde: cuida tu sonrisa todos los días."},
  {texto:"Comer dulces",correcta:"amarillo",retro:"Amarillo: de vez en cuando está bien, sin culpa."},
  {texto:"Tomar refresco",correcta:"amarillo",retro:"Amarillo: mejor de vez en cuando; el agua es de todos los días."},
- {texto:"Mucho celular antes de dormir",correcta:"rojo",retro:"Rojo: lo ajustamos para dormir mejor."}];
+ {texto:"Mucho celular antes de dormir",correcta:"rojo",retro:"Rojo: lo ajustamos para dormir mejor."},
+ {texto:"Comer pastel de cumpleaños",correcta:"amarillo",retro:"Amarillo: en la fiesta se disfruta, sin culpa."},
+ {texto:"Saltarse el desayuno",correcta:"rojo",retro:"Rojo: lo ajustamos, desayunar te da energía."},
+ {texto:"Estar sentado todo el día sin moverse",correcta:"rojo",retro:"Rojo: lo ajustamos, tu cuerpo quiere moverse y jugar."}];
 const listaHabitos=document.getElementById("listaHabitos");
 HABITOS.forEach(h=>{
   const tarjeta=document.createElement("article");
@@ -220,7 +192,9 @@ HABITOS.forEach(h=>{
   tarjeta.querySelectorAll(".opcion").forEach(b=>{
     b.onclick=()=>{
       if(b.dataset.v===h.correcta){
-        retro.textContent=`¡Muy bien, color ${COLORES[turno].nombre}! ${h.retro} ⭐`;
+        retro.textContent=`¡Muy bien! ${h.retro}`;
+        document.querySelectorAll(".luz").forEach(l=>l.classList.remove("prendida"));
+        document.getElementById("luz-"+h.correcta).classList.add("prendida");
         tarjeta.querySelectorAll(".opcion").forEach(x=>x.disabled=true);
         darEstrella();
       }else{
@@ -235,27 +209,34 @@ HABITOS.forEach(h=>{
 
 /* Hábitos extra: vaso de agua */
 const vasosEl=document.getElementById("vasos"); let vasosLlenos=0;
-for(let i=0;i<6;i++){const b=document.createElement("button");b.type="button";b.className="vaso";b.textContent="🥤";
+for(let i=0;i<6;i++){const b=document.createElement("button");b.type="button";b.className="vaso";b.innerHTML='<svg width="54" height="72" viewBox="0 0 54 72" aria-hidden="true"><path d="M8 10 L14 66 Q15 70 20 70 L34 70 Q39 70 40 66 L46 10 Z" fill="#dff0ff" stroke="#4287f5" stroke-width="3"/><path d="M11 26 L15 64 Q16 67 20 67 L34 67 Q38 67 39 64 L43 26 Q35 20 27 26 Q19 32 11 26Z" fill="#6db9f2"/><ellipse cx="27" cy="10" rx="19" ry="4" fill="#bcd8f5"/></svg>';
  b.setAttribute("aria-label","Vaso de agua "+(i+1));
  b.onclick=()=>{const lleno=b.classList.toggle("lleno");vasosLlenos+=lleno?1:-1;
-  document.getElementById("mensajeAgua").textContent=vasosLlenos>=6?"¡Muy bien! Tu cuerpo tiene agua para jugar y aprender. ⭐":`Llevas ${vasosLlenos} vaso${vasosLlenos===1?"":"s"} de agua. ¡Sigue así!`;
+  document.getElementById("mensajeAgua").textContent=vasosLlenos>=6?"¡Muy bien! Tu cuerpo tiene agua para jugar y aprender.":`Llevas ${vasosLlenos} vaso${vasosLlenos===1?"":"s"} de agua. ¡Sigue así!`;
   if(vasosLlenos>=6)darEstrella();};
  vasosEl.appendChild(b);}
 /* Hábitos extra: mi mañana saludable */
+const DIBUJOS={
+ desayuno:'<svg width="110" height="90" viewBox="0 0 110 90"><circle cx="55" cy="48" r="38" fill="#fff" stroke="#e8dccf" stroke-width="4"/><ellipse cx="46" cy="50" rx="22" ry="17" fill="#fff8ee" stroke="#f0d8a8" stroke-width="3"/><circle cx="46" cy="50" r="10" fill="#f6a623"/><rect x="70" y="34" width="24" height="20" rx="7" fill="#e8a860" stroke="#c97e35" stroke-width="3"/></svg>',
+ plato:'<svg width="110" height="90" viewBox="0 0 110 90"><circle cx="55" cy="48" r="38" fill="#fff" stroke="#e8dccf" stroke-width="4"/><circle cx="55" cy="48" r="24" fill="none" stroke="#e8dccf" stroke-width="3"/></svg>',
+ agua:'<svg width="110" height="90" viewBox="0 0 110 90"><path d="M55 8 Q82 42 82 60 a27 24 0 1 1 -54 0 Q28 42 55 8Z" fill="#6db9f2" stroke="#4287f5" stroke-width="3"/><ellipse cx="44" cy="58" rx="7" ry="12" fill="#cfeaff"/></svg>',
+ refresco:'<svg width="110" height="90" viewBox="0 0 110 90"><rect x="38" y="18" width="34" height="62" rx="8" fill="#d64545"/><rect x="38" y="42" width="34" height="16" fill="#fff"/><rect x="46" y="8" width="18" height="10" rx="3" fill="#b8c4cc"/></svg>',
+ mover:'<svg width="110" height="90" viewBox="0 0 110 90"><circle cx="55" cy="18" r="11" fill="#f2c49b"/><path d="M55 30 L55 54 M55 38 L32 22 M55 38 L78 22 M55 54 L38 80 M55 54 L74 78" stroke="#4aa05e" stroke-width="8" stroke-linecap="round" fill="none"/></svg>',
+ sentado:'<svg width="110" height="90" viewBox="0 0 110 90"><rect x="30" y="22" width="12" height="46" rx="5" fill="#b48250"/><rect x="30" y="56" width="44" height="11" rx="5" fill="#c98a5a"/><rect x="66" y="66" width="10" height="18" fill="#b48250"/><circle cx="58" cy="20" r="10" fill="#f2c49b"/><path d="M58 30 L58 54 L80 56" stroke="#966ecd" stroke-width="8" stroke-linecap="round" fill="none"/></svg>'};
 const MANANAS=[
- {bien:["Desayunar rico","🍳"],casi:["Irme sin desayunar","🍽️"],retro:"Desayunar te da energía para aprender y jugar."},
- {bien:["Tomar agua","💧"],casi:["Solo refresco","🥤"],retro:"El agua natural es de todos los días."},
- {bien:["Moverme y jugar","🤸"],casi:["Sentado todo el día","🪑"],retro:"Moverte y jugar te ayuda a crecer fuerte."}];
+ {bien:["Desayunar rico","desayuno"],casi:["Irme sin desayunar","plato"],retro:"Desayunar te da energía para aprender y jugar."},
+ {bien:["Tomar agua","agua"],casi:["Solo refresco","refresco"],retro:"El agua natural es de todos los días."},
+ {bien:["Moverme y jugar","mover"],casi:["Sentado todo el día","sentado"],retro:"Moverte y jugar te ayuda a crecer fuerte."}];
 let mananaIndice=0;
 function pintarManana(){
  const el=document.getElementById("elecciones"); const msg=document.getElementById("mensajeManana");
- if(mananaIndice>=MANANAS.length){el.innerHTML="";msg.textContent="¡Muy bien! Así empieza un día saludable. ⭐";return;}
+ if(mananaIndice>=MANANAS.length){el.innerHTML="";msg.textContent="¡Muy bien! Así empieza un día saludable.";return;}
  const m=MANANAS[mananaIndice];
  const opciones=Math.random()<.5?[[m.bien,true],[m.casi,false]]:[[m.casi,false],[m.bien,true]];
  el.innerHTML="";
  opciones.forEach(([op,esBien])=>{const b=document.createElement("button");b.type="button";b.className="eleccion";
-  b.innerHTML=`<span class="emoji" aria-hidden="true">${op[1]}</span>${op[0]}`;
-  b.onclick=()=>{if(esBien){b.classList.add("bien");msg.textContent=`¡Muy bien, color ${COLORES[turno].nombre}! ${m.retro} ⭐`;
+  b.innerHTML=`<span class="emoji" aria-hidden="true">${DIBUJOS[op[1]]}</span>${op[0]}`;
+  b.onclick=()=>{if(esBien){b.classList.add("bien");msg.textContent=`¡Muy bien! ${m.retro}`;
     el.querySelectorAll(".eleccion").forEach(x=>x.disabled=true);darEstrella();mananaIndice++;setTimeout(pintarManana,1800);}
    else{b.classList.add("casi");b.disabled=true;msg.textContent="Casi, mira bien las imágenes e inténtalo otra vez.";}};
   el.appendChild(b);});
@@ -266,10 +247,8 @@ document.getElementById("mostrarHabito").onclick=()=>{
  const texto=document.getElementById("habitoTexto").value.trim();
  const grande=document.getElementById("habitoGrande");
  if(!texto){grande.textContent="Escribe tu hábito primero ✏️";return;}
- grande.textContent="🌈 "+texto;
- document.getElementById("habitoColor").textContent="Color "+COLORES[turno].nombre;
- document.getElementById("habitoColor").style.color=COLORES[turno].hex;
- grande.scrollIntoView({behavior:"smooth",block:"center"});
+ grande.textContent=texto;
+  grande.scrollIntoView({behavior:"smooth",block:"center"});
 };
 </script>
 </body>

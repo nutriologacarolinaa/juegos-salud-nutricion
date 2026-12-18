@@ -128,25 +128,7 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 <body>
 <div class="papel" aria-hidden="true"></div>
 <main class="wrap">
-<a class="back" href="taller.html">← Volver a los juegos del taller</a><header class="hero"><span class="kicker">Juego 3 · Actividad física</span><h1>Ruleta <span class="rosa">muévete</span></h1><p class="lead">Gira la ruleta y a movernos 30 segundos, con cuidado y con espacio libre alrededor.</p></header><nav class="subnav" aria-label="Juegos del taller"><a href="taller-plato.html" class="">🥗 Plato</a><a href="taller-habitos.html" class="">🌈 Hábitos</a><a href="taller-movimiento.html" class="actual">🤸 Movimiento</a><a href="taller-quiz.html" class="">⭐ Mini quiz</a></nav><section class="turnos" aria-label="Colores y turnos">
-    <h2>Elige tu color</h2>
-    <div class="colores" id="colores"></div>
-    <p class="turno-actual" id="turnoActual" aria-live="polite"></p>
-  </section><section class="actividad movimiento" id="movimiento">
-    <h2><span class="num">3</span>Actividad física</h2>
-    <p class="intro"><strong>Ruleta muévete.</strong> Gira la ruleta y todos hacemos el movimiento durante 30 segundos, con cuidado y con espacio libre alrededor.</p>
-    <div class="ruleta-zona">
-      <div class="puntero" aria-hidden="true"></div>
-      <div class="ruleta" id="ruleta" aria-hidden="true"><span class="centro">★</span></div>
-      <p class="resultado" id="resultadoRuleta" aria-live="polite">¿Listos para moverse?</p>
-      <p class="temporizador" id="temporizador">0:30</p>
-      <div class="acciones">
-        <button class="btn azul" type="button" id="girar">Girar la ruleta</button>
-        <button class="btn secundario" type="button" id="iniciarTiempo">Empezar 30 segundos</button>
-      </div>
-    </div>
-  </section>
-</main>
+<a class="back" href="taller.html">← Volver a los juegos del taller</a><header class="hero"><span class="kicker">Juego 3 · Actividad física</span><h1>Ruleta <span class="rosa">muévete</span></h1><p class="lead">Gira la ruleta y a movernos 30 segundos, con cuidado y con espacio libre alrededor.</p></header><nav class="subnav" aria-label="Juegos del taller"><a href="taller-plato.html" class="">🥗 Plato</a><a href="taller-habitos.html" class="">🌈 Hábitos</a><a href="taller-movimiento.html" class="actual">🤸 Movimiento</a><a href="taller-quiz.html" class="">⭐ Mini quiz</a></nav></main>
 <footer>
   <p><strong>Dulce Carolina Abarca Martínez</strong> · Nutrióloga clínica</p>
   <p><a href="https://www.instagram.com/nutriologacarolinaa">@nutriologacarolinaa</a> · <a href="https://wa.me/5219982691057">WhatsApp 998 269 1057</a></p>
@@ -162,26 +144,8 @@ let turno=0;
 const estrellas=COLORES.map(()=>0);
 const coloresEl=document.getElementById("colores");
 const turnoEl=document.getElementById("turnoActual");
-function pintarTurnos(){
-  coloresEl.innerHTML="";
-  COLORES.forEach((c,i)=>{
-    const b=document.createElement("button");
-    b.type="button"; b.className="color-btn"+(i===turno?" activo":"");
-    b.style.color=c.hex;
-    b.innerHTML=`<span class="punto" style="background:${c.hex}"></span>${c.nombre}<span class="estrellas">★ ${estrellas[i]}</span>`;
-    b.setAttribute("aria-pressed",i===turno?"true":"false");
-    b.onclick=()=>{turno=i;pintarTurnos();};
-    coloresEl.appendChild(b);
-  });
-  turnoEl.textContent=`Turno del color ${COLORES[turno].nombre}`;
-  turnoEl.style.color=COLORES[turno].hex;
-}
-function darEstrella(){
-  estrellas[turno]++;
-  turno=(turno+1)%COLORES.length;
-  pintarTurnos();
-}
-pintarTurnos();
+function pintarTurnos(){}
+function darEstrella(){}
 
 /* 3 · Ruleta muévete */
 const MOVIMIENTOS=["¡A saltar como rana!","¡A bailar!","¡A caminar como oso!",
@@ -224,7 +188,7 @@ botonTiempo.onclick=()=>{
       clearInterval(intervalo); intervalo=null;
       botonTiempo.textContent="Empezar 30 segundos";
       document.getElementById("resultadoRuleta").textContent=
-        `¡Lo lograron! Estrellita para el color ${COLORES[turno].nombre} ⭐`;
+        "¡Lo lograron! Muy bien.";
       darEstrella(); segundos=30; pintarTiempo();
     }
   },1000);
