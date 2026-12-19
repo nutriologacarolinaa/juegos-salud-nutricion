@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/png" href="../logo-corazon-trigo.png">
+  <title>Laboratorio Nutritivo — Juegos de salud y nutrición</title>
+  <meta name="description" content="Nueva sección de juegos interactivos de salud y nutrición sin culpa ni miedo: Detective de Etiquetas NOM-051, Misión Tianguis, Chef Alquimista, Río de la Nutria y Mitos al Aire.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    .lab-hero { text-align: center; padding: 36px 16px 24px; background: linear-gradient(180deg, #fff8ee, #fffdf6); }
+    .lab-badge-bar { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 18px auto 0; max-width: 780px; }
+    .lab-pill { background: #fff; border: 2px solid #f0d8c8; border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: .92rem; color: #3a2e3a; display: inline-flex; align-items: center; gap: 6px; }
+    .lab-pill.earned { background: #e8f6ea; border-color: #3e844f; color: #245731; }
+    .lab-grid { display: grid; gap: 20px; grid-template-columns: 1fr; margin: 26px 0; }
+    @media (min-width: 780px) { .lab-grid { grid-template-columns: repeat(2, 1fr); } }
+    .lab-card { background: #fff; border-radius: 26px; overflow: hidden; box-shadow: 0 12px 30px rgba(120, 70, 90, .10); border: 2px solid #f0e4d8; display: flex; flex-direction: column; }
+    .lab-card--star { border-color: #b83684; box-shadow: 0 16px 38px rgba(184, 54, 132, .16); }
+    .lab-band { padding: 18px 20px; color: #fff; font-family: "Baloo 2", Poppins, sans-serif; font-size: 1.45rem; font-weight: 800; line-height: 1.15; }
+    .lab-band small { display: block; font-family: Poppins, sans-serif; font-size: .86rem; font-weight: 600; opacity: .94; margin-top: 4px; }
+    .lab-band--detective { background: linear-gradient(135deg, #a63d5c, #b83684); }
+    .lab-band--tianguis { background: linear-gradient(135deg, #3e844f, #5aa36a); }
+    .lab-band--alquimista { background: linear-gradient(135deg, #c98a12, #e0a526); color: #2b1d00; }
+    .lab-band--rio { background: linear-gradient(135deg, #2563c9, #4287f5); }
+    .lab-band--mitos { background: linear-gradient(135deg, #744ea8, #966ecd); }
+    .lab-body { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .lab-body p { margin: 0; color: #4f424d; }
+    .lab-meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: .84rem; font-weight: 700; color: #6d5a68; }
+    .lab-meta span { background: #fff8ee; border: 1px solid #f0d8c8; border-radius: 999px; padding: 4px 10px; }
+    .lab-foot { margin-top: auto; padding-top: 8px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .tag-ready { background: #e2f4e4; color: #245731; font-weight: 800; font-size: .82rem; padding: 5px 12px; border-radius: 999px; }
+    .tag-next { background: #fbe3ec; color: #a63d5c; font-weight: 800; font-size: .82rem; padding: 5px 12px; border-radius: 999px; }
+    .lab-reset { text-align: center; margin: 12px 0 36px; }
+    .lab-reset button { background: transparent; border: 2px solid #e8b7c3; color: #a63d5c; border-radius: 999px; padding: 8px 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html" aria-label="Juegos de salud y nutrición, inicio">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="../logo-corazon-trigo.png" alt="" width="42" height="42" decoding="async">
+        </span>
+        <span>Juegos de salud y nutrición<small>Dulce Carolina Abarca Martínez · Nutrióloga clínica</small></span>
+      </a>
+      <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu-principal">Menú ☰</button>
+      <nav class="site-nav" id="menu-principal" aria-label="Menú principal">
+        <ul>
+          <li><a href="../index.html">Inicio</a></li>
+          <li><a href="plato.html">Arma tu plato</a></li>
+          <li><a href="semaforo.html">Semáforo</a></li>
+          <li><a href="nutria.html">La nutria</a></li>
+          <li><a href="plato-ninos.html">Arma tu plato para niños</a></li>
+          <li><a href="taller.html">Taller</a></li>
+          <li><a href="laboratorio.html" aria-current="page">Laboratorio nutritivo</a></li>
+          <li><a href="../contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section class="lab-hero">
+      <div class="container">
+        <span class="kicker">Nueva sección · Juegos de primera calidad · Sin culpa</span>
+        <h1>Laboratorio Nutritivo</h1>
+        <p class="lead">Prueba, descubre y aprende jugando: aquí no hay alimentos prohibidos, solo pistas prácticas para elegir mejor cada día con la nutria exploradora.</p>
+        <div class="lab-badge-bar" id="badgeBar" aria-live="polite">
+          <span class="lab-pill" data-badge="detective"><span aria-hidden="true">🔍</span> Lupa Dorada</span>
+          <span class="lab-pill" data-badge="tianguis"><span aria-hidden="true">🧺</span> Campeón del Tianguis</span>
+          <span class="lab-pill" data-badge="alquimista"><span aria-hidden="true">🍲</span> Cuchara Alquimista</span>
+          <span class="lab-pill" data-badge="rio"><span aria-hidden="true">🌈</span> Arcoíris del Río</span>
+          <span class="lab-pill" data-badge="mitos"><span aria-hidden="true">⭐</span> Criterio Científico</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title">5 nuevos retos interactivos</h2>
+        <p class="section-sub">Mecánicas distintas a los juegos de inicio y taller. Todo corre en tu dispositivo, sin cookies ni rastreo.</p>
+
+        <div class="lab-grid">
+          <article class="lab-card lab-card--star">
+            <div class="lab-band lab-band--detective">
+              1 · Detective de Etiquetas: El Caso del Sello
+              <small>Usa la lupa, gira el empaque y descifra la NOM-051 sin miedo</small>
+            </div>
+            <div class="lab-body">
+              <p>Inspecciona 12 productos cotidianos de México (tabla nutrimental, ingredientes y porción), descubre qué sellos octagonales o leyendas llevan y elige cómo equilibrarlos sin prohibir nada.</p>
+              <div class="lab-meta">
+                <span>8–14 años y familia</span>
+                <span>3–5 min</span>
+                <span>NOM-051 Fase 2</span>
+              </div>
+              <div class="lab-foot">
+                <a class="btn btn-primary" href="detective-etiquetas.html">¡Jugar ahora! →</a>
+                <span class="tag-ready">Disponible hoy</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="lab-card">
+            <div class="lab-band lab-band--tianguis">
+              2 · Misión Tianguis: La Lonchera Inteligente
+              <small>Arma 3 loncheras reales cuidando energía, temporada y presupuesto</small>
+            </div>
+            <div class="lab-body">
+              <p>Recorre 4 puestos del tianguis mexicano con un presupuesto ficticio ($45–$60 MXN) y arma loncheras según la misión del día (educación física, examen o calor) priorizando agua natural y fruta de temporada.</p>
+              <div class="lab-meta">
+                <span>6–12 años y papás</span>
+                <span>4–6 min</span>
+                <span>Gestión y presupuesto</span>
+              </div>
+              <div class="lab-foot">
+                <span class="tag-next">Próximamente · Ficha lista</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="lab-card">
+            <div class="lab-band lab-band--alquimista">
+              3 · Chef Alquimista: ¡Súper Poderes del Plato!
+              <small>Combina ingredientes mexicanos y descubre dúos que se potencian</small>
+            </div>
+            <div class="lab-body">
+              <p>Mezcla ingredientes en el comal interactivo (frijol + tortilla, espinaca + limón, jitomate + aguacate) para desbloquear 12 Súper Dúos reales con recetas rápidas de 3 pasos para cocinar en casa.</p>
+              <div class="lab-meta">
+                <span>7–15 años</span>
+                <span>3–5 min</span>
+                <span>Alquimia culinaria</span>
+              </div>
+              <div class="lab-foot">
+                <span class="tag-next">Próximamente · Ficha lista</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="lab-card">
+            <div class="lab-band lab-band--rio">
+              4 · Río de la Nutria: Misión Arcoíris e Hidratación
+              <small>Navega en balsa recolectando 5 colores y gotas de agua natural</small>
+            </div>
+            <div class="lab-body">
+              <p>Acompaña a la nutria por un río en 3 carriles sin game over punitivo: junta los 5 colores de frutas y verduras y mantén tu hidratación en distintos climas y actividades.</p>
+              <div class="lab-meta">
+                <span>5–11 años</span>
+                <span>2–3 min</span>
+                <span>Arcade suave</span>
+              </div>
+              <div class="lab-foot">
+                <span class="tag-next">Próximamente · Ficha lista</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="lab-card">
+            <div class="lab-band lab-band--mitos">
+              5 · Mitos al Aire: ¿Verdad o Cuento?
+              <small>El show de la nutria con barra de confianza y evidencia clínica</small>
+            </div>
+            <div class="lab-body">
+              <p>Desmonta mitos comunes en México («la fruta engorda de noche», «quitar la cena baja mejor») apostando tu nivel de confianza de 1 a 3 estrellas, con modo sin reloj para familias y consulta.</p>
+              <div class="lab-meta">
+                <span>12+ años y adultos</span>
+                <span>3–4 min</span>
+                <span>Trivia con evidencia</span>
+              </div>
+              <div class="lab-foot">
+                <span class="tag-next">Próximamente · Ficha lista</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="lab-reset">
+          <button type="button" id="resetLab">Reiniciar mis insignias locales</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="foot-name">Dulce Carolina Abarca Martínez</p>
+      <p>Nutrióloga clínica · Diplomado en Educación en Diabetes</p>
+      <p class="foot-small">© <span data-year>2026</span> · Hecho con cariño para aprender jugando.</p>
+    </div>
+  </footer>
+
+  <script src="../js/main.js" defer></script>
+  <script>
+    (function () {
+      "use strict";
+      var KEY = "nutriaLab_v1";
+      function loadState() {
+        try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; }
+      }
+      function renderBadges() {
+        var st = loadState();
+        var badges = st.badges || {};
+        document.querySelectorAll("[data-badge]").forEach(function (el) {
+          var id = el.getAttribute("data-badge");
+          if (badges[id]) {
+            el.classList.add("earned");
+            el.setAttribute("title", "Insignia ganada");
+          } else {
+            el.classList.remove("earned");
+          }
+        });
+      }
+      renderBadges();
+      var btn = document.getElementById("resetLab");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          try { localStorage.removeItem(KEY); } catch (e) {}
+          renderBadges();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

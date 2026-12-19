@@ -1,26 +1,41 @@
 /* ============================================================
-   Juegos de salud y nutrición — JavaScript compartido
-   Solo: menú móvil y año del pie. Sin rastreo, sin cookies,
-   sin envío de datos. No se recoge ninguna información.
+   Juegos de salud y nutrición — JavaScript compartido (mejorado)
+   Solo: menú móvil, año del pie y nutria guía. Sin rastreo,
+   sin cookies, sin envío de datos.
    ============================================================ */
 (function () {
   "use strict";
 
-  // Menú móvil (hamburguesa)
+  // Menú móvil (hamburguesa) con soporte de Escape y clic fuera
   var toggle = document.querySelector("[data-menu-toggle]");
   var nav = document.getElementById("menu-principal");
 
   if (toggle && nav) {
+    function closeMenu(returnFocus) {
+      if (!nav.classList.contains("open")) return;
+      nav.classList.remove("open");
+      toggle.setAttribute("aria-expanded", "false");
+      if (returnFocus) toggle.focus();
+    }
+
     toggle.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
 
-    // Cerrar el menú al elegir una opción (móvil)
     nav.addEventListener("click", function (event) {
       if (event.target && event.target.tagName === "A") {
-        nav.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
+        closeMenu(false);
+      }
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") closeMenu(true);
+    });
+
+    document.addEventListener("pointerdown", function (event) {
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) {
+        closeMenu(false);
       }
     });
   }
@@ -33,10 +48,6 @@
 })();
 
 /* ---------- Nutria guía del inicio ---------- */
-/* La nutria descansa sobre la esquina de los juegos. Al tocar una
-   tarjeta, baja y se desliza hasta ese juego, dice su invitación
-   y luego abre el juego. Sin movimiento si el sistema pide
-   reducir animaciones. */
 (function () {
   "use strict";
   var guide = document.getElementById("otterGuide");
@@ -44,10 +55,16 @@
   var bubble = document.getElementById("otterBubble");
   if (!guide || !section || !bubble) return;
 
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   var coarse = window.matchMedia("(pointer: coarse)").matches;
   var timer = null;
+  var resizeRaf = null;
   var atHome = true;
+  var navigating = false;
+
+  function isReduced() {
+    return reducedQuery.matches;
+  }
 
   function otterSize() {
     return window.innerWidth < 720 ? 72 : 96;
@@ -57,9 +74,7 @@
     var grid = section.querySelector(".cards");
     var sr = section.getBoundingClientRect();
     var size = otterSize();
-    if (!grid) {
-      return { left: sr.width - size - 12, top: 0 };
-    }
+    if (!grid) return { left: sr.width - size - 12, top: 0 };
     var gr = grid.getBoundingClientRect();
     return {
       left: (gr.right - sr.left) - size * 0.5,
@@ -77,7 +92,7 @@
     if (instant) {
       guide.style.transition = "none";
       place(p.left, p.top);
-      void guide.offsetWidth; // reflow para que el cambio sea instantáneo
+      void guide.offsetWidth;
       guide.style.transition = "";
     } else {
       place(p.left, p.top);
@@ -90,39 +105,54 @@
 
   function walkTo(card, href, invite) {
     var sr = section.getBoundingClientRect();
-    /* La nutria baja hasta el botón "Jugar" de la tarjeta, que está
-       bien adentro de ella: así el descenso se ve claro en todas
-       las tarjetas, también en las de la fila de arriba. */
     var btn = card.querySelector("a.btn") || card.querySelector("a");
     var br = btn ? btn.getBoundingClientRect() : card.getBoundingClientRect();
     var size = otterSize();
     var x = (br.left - sr.left) + br.width / 2 - size / 2;
     var y = (br.top - sr.top) - size * 0.55;
-    /* En celular la tarjeta puede estar fuera de la vista: primero se
-       centra en pantalla para que el descenso de la nutria se vea. */
-    try { card.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" }); } catch (e) { card.scrollIntoView(); }
+    try { card.scrollIntoView({ behavior: isReduced() ? "auto" : "smooth", block: "center" }); } catch (e) { card.scrollIntoView(); }
     bubble.textContent = invite;
     guide.classList.add("show-bubble");
     guide.classList.add("walking");
     atHome = false;
+    navigating = true;
+    card.setAttribute("aria-busy", "true");
     place(x, y);
     if (timer) clearTimeout(timer);
     timer = setTimeout(function () {
       window.location.href = href;
-    }, reduced ? 0 : (coarse ? 1800 : 1100));
+    }, isReduced() ? 0 : (coarse ? 1800 : 1100));
   }
 
-  // Inicio: la nutria en su lugar, y se recoloca si cambia el tamaño
   goHome(true);
+
   window.addEventListener("resize", function () {
-    if (atHome) goHome(true);
+    if (!atHome || resizeRaf) return;
+    resizeRaf = window.requestAnimationFrame(function () {
+      resizeRaf = null;
+      if (atHome) goHome(true);
+    });
   });
+
   window.addEventListener("load", function () {
     if (atHome) goHome(true);
   });
 
-  // Tocar una tarjeta de juego (botón, imagen o la tarjeta misma)
+  // Restaurar estado al volver con el botón Atrás (bfcache)
+  window.addEventListener("pageshow", function () {
+    if (timer) { clearTimeout(timer); timer = null; }
+    navigating = false;
+    var busyCards = section.querySelectorAll("[aria-busy='true']");
+    for (var j = 0; j < busyCards.length; j++) {
+      busyCards[j].removeAttribute("aria-busy");
+    }
+    goHome(true);
+  });
+
   section.addEventListener("click", function (event) {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
+      return;
+    }
     var card = event.target.closest ? event.target.closest("article.card[data-game]") : null;
     if (!card) return;
     var link = card.querySelector("a.btn") || card.querySelector("a");
@@ -130,7 +160,11 @@
     var href = link.getAttribute("href");
     if (!href) return;
     event.preventDefault();
-    if (reduced) { window.location.href = href; return; }
+    if (navigating) return;
+    if (isReduced()) {
+      window.location.href = href;
+      return;
+    }
     walkTo(card, href, card.getAttribute("data-invite") || "¡Vamos a jugar!");
   });
 })();

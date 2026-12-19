@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" href="../logo-corazon-trigo.png">
 <title>Hábitos saludables — Taller en línea</title>
 <meta name="description" content="Taller en línea para niñas y niños: Plato del Bien Comer, hábitos saludables, actividad física y mini quiz de cierre. Sin nombres en las actividades; cada niño muestra su pantalla.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,6 +16,8 @@ html{scroll-behavior:smooth}
 body{margin:0;font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff8ee;color:#3a2e3a;line-height:1.5;-webkit-font-smoothing:antialiased}
 button{font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid #a63d5c;outline-offset:2px;border-radius:8px}
+.skip-link{position:absolute;left:-9999px;top:0;background:#a63d5c;color:#fff;padding:10px 16px;font-weight:800;border-radius:0 0 12px 0;text-decoration:none;z-index:100}
+.skip-link:focus{left:12px;top:12px}
 .papel{height:34px;background:repeating-linear-gradient(90deg,#e24848 0 54px,#f0b22c 54px 108px,#4aa05e 108px 162px,#4287f5 162px 216px,#e678aa 216px 270px,#966ecd 270px 324px);clip-path:polygon(0 0,100% 0,100% 55%,97% 100%,94% 55%,91% 100%,88% 55%,85% 100%,82% 55%,79% 100%,76% 55%,73% 100%,70% 55%,67% 100%,64% 55%,61% 100%,58% 55%,55% 100%,52% 55%,49% 100%,46% 55%,43% 100%,40% 55%,37% 100%,34% 55%,31% 100%,28% 55%,25% 100%,22% 55%,19% 100%,16% 55%,13% 100%,10% 55%,7% 100%,4% 55%,1% 100%,0 55%)}
 .wrap{max-width:1060px;margin:0 auto;padding:18px 16px 56px}
 .back{color:#a63d5c;font-weight:700;text-decoration:none}
@@ -39,7 +41,7 @@ h1 .rosa{color:#d96c85}
 .actividad.movimiento{border-top-color:#4287f5;background:linear-gradient(180deg,#fff,#eef6ff)}
 .actividad.quiz{border-top-color:#d96c85;background:linear-gradient(180deg,#fff,#fff0f4)}
 .num{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#fff;font-family:"Baloo 2",sans-serif;font-size:1.35rem;vertical-align:middle;margin-right:10px}
-.plato .num{background:#4aa05e}.habitos .num{background:#f0a22c}.movimiento .num{background:#4287f5}.quiz .num{background:#d96c85}
+.plato .num{background:#4aa05e}.habitos .num{background:#f0a22c;color:#3b2400}.movimiento .num{background:#4287f5}.quiz .num{background:#d96c85}
 .actividad h2{font-family:"Baloo 2",Poppins,sans-serif;font-size:clamp(1.7rem,4.5vw,2.5rem);margin:0 0 6px}
 .actividad .intro{color:#6d5a68;margin:0 0 18px;max-width:760px}
 .grid2{display:grid;gap:22px;align-items:start}
@@ -75,7 +77,7 @@ h1 .rosa{color:#d96c85}
 .habito h3{margin:0 0 10px;font-size:1.15rem}
 .opciones{display:flex;flex-wrap:wrap;gap:8px}
 .opcion{border:none;border-radius:999px;padding:10px 16px;font-weight:800;color:#fff}
-.opcion.verde{background:#4a9e5e}.opcion.amarillo{background:#d99a16}.opcion.rojo{background:#d64545}
+.opcion.verde{background:#4a9e5e}.opcion.amarillo{background:#d99a16;color:#3b2400}.opcion.rojo{background:#d64545}
 .opcion:disabled{opacity:.45;cursor:default}
 .habito .retro{font-weight:700;margin:10px 0 0;min-height:24px}
 .ruleta-zona{text-align:center}
@@ -103,7 +105,7 @@ h1 .rosa{color:#d96c85}
 footer{text-align:center;color:#6d5a68;padding:10px 16px 34px}
 footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 @media(max-width:719px){.turnos{padding:8px}.turnos h2{display:none}.colores{grid-template-columns:repeat(6,1fr);gap:5px}.color-btn{flex-direction:column;gap:2px;padding:7px 2px;font-size:.72rem}.color-btn .punto{width:14px;height:14px;flex-basis:14px}.turno-actual{margin-top:6px;font-size:.92rem}}
-@media(prefers-reduced-motion:reduce){.ruleta{transition:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.luz,.ruleta{transition:none}html{scroll-behavior:auto}}
 
 .menu-juegos{display:grid;gap:18px;margin:26px 0}
 @media(min-width:760px){.menu-juegos{grid-template-columns:1fr 1fr}}
@@ -133,8 +135,9 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
 <div class="papel" aria-hidden="true"></div>
-<main class="wrap">
+<main class="wrap" id="contenido" tabindex="-1">
 <a class="back" href="taller.html">← Volver a los juegos del taller</a><header class="hero"><span class="kicker">Juego 2 · Hábitos saludables</span><h1>Hábitos <span class="rosa">saludables</span></h1><p class="lead">El semáforo de mi día, tu vaso de agua, tu mañana saludable y tu hábito escrito para compartir pantalla.</p></header><nav class="subnav" aria-label="Juegos del taller"><a href="taller-plato.html" class="">🥗 Plato</a><a href="taller-habitos.html" class="actual">🌈 Hábitos</a><a href="taller-movimiento.html" class="">🤸 Movimiento</a><a href="taller-quiz.html" class="">⭐ Mini quiz</a><a href="taller-constancia.html" class="">🏅 Constancia</a></nav><section class="actividad habitos"><h2><span class="num">1</span>El semáforo de mi día</h2>
 <p class="intro">Toca el color de cada hábito: <strong>verde</strong> es de todos los días, <strong>amarillo</strong> es de vez en cuando y <strong>rojo</strong> es lo que ajustamos, sin culpa. Cuando aciertes, el semáforo se prenderá en el color correcto y te acompañará mientras bajas.</p>
 <div class="semaforo-wrap">
@@ -174,7 +177,7 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 </main>
 <footer>
   <p><strong>Dulce Carolina Abarca Martínez</strong> · Nutrióloga clínica</p>
-  <p><a href="https://www.instagram.com/nutriologacarolinaa">@nutriologacarolinaa</a> · <a href="https://wa.me/5219982691057">WhatsApp 998 269 1057</a></p>
+  <p><a href="https://www.instagram.com/nutriologacarolinaa" target="_blank" rel="noopener noreferrer">@nutriologacarolinaa</a> · <a href="https://wa.me/5219982691057" target="_blank" rel="noopener noreferrer">WhatsApp 998 269 1057</a></p>
   <p>Información general para aprender jugando. No sustituye una consulta.</p>
 </footer>
 <script>
@@ -182,21 +185,11 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 function darEstrella(){}
 let audioCtx=null, aciertos=0, luzTimer=null;
 function tonoHab(f,t0,dur){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=f;o.type="sine";g.gain.setValueAtTime(.18,t0);g.gain.exponentialRampToValueAtTime(.001,t0+dur);o.connect(g).connect(audioCtx.destination);o.start(t0);o.stop(t0+dur);}
-function sonidoAcierto(){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime;tonoHab(880,t,.18);tonoHab(1318,t+.14,.3);}
-function sonidoFinalHab(){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();const t=audioCtx.currentTime;[523,659,784,1046].forEach((f,i)=>tonoHab(f,t+i*.16,.36));}
+function sonidoAcierto(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();const t=audioCtx.currentTime;tonoHab(880,t,.18);tonoHab(1318,t+.14,.3);}catch(e){}}
+function sonidoFinalHab(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();const t=audioCtx.currentTime;[523,659,784,1046].forEach((f,i)=>tonoHab(f,t+i*.16,.36));}catch(e){}}
 
 
 /* 2 · Hábitos saludables */
-const HABITOS=[
- {texto:"Tomar agua natural",correcta:"verde",retro:"Verde: el agua nos ayuda todos los días."},
- {texto:"Dormir temprano",correcta:"verde",retro:"Verde: dormir bien ayuda a crecer y aprender."},
- {texto:"Cepillarse los dientes",correcta:"verde",retro:"Verde: cuida tu sonrisa todos los días."},
- {texto:"Comer dulces",correcta:"amarillo",retro:"Amarillo: de vez en cuando está bien, sin culpa."},
- {texto:"Tomar refresco",correcta:"amarillo",retro:"Amarillo: mejor de vez en cuando; el agua es de todos los días."},
- {texto:"Mucho celular antes de dormir",correcta:"rojo",retro:"Rojo: lo ajustamos para dormir mejor."},
- {texto:"Comer pastel de cumpleaños",correcta:"amarillo",retro:"Amarillo: en la fiesta se disfruta, sin culpa."},
- {texto:"Saltarse el desayuno",correcta:"rojo",retro:"Rojo: lo ajustamos, desayunar te da energía."},
- {texto:"Estar sentado todo el día sin moverse",correcta:"rojo",retro:"Rojo: lo ajustamos, tu cuerpo quiere moverse y jugar."}];
 document.querySelectorAll(".habito").forEach(tarjeta=>{
   const h={correcta:tarjeta.dataset.correcta,retro:tarjeta.dataset.retro};
   const retro=tarjeta.querySelector(".retro");
@@ -224,8 +217,8 @@ document.querySelectorAll(".habito").forEach(tarjeta=>{
 /* Hábitos extra: vaso de agua */
 const vasosEl=document.getElementById("vasos"); let vasosLlenos=0;
 for(let i=0;i<6;i++){const b=document.createElement("button");b.type="button";b.className="vaso";b.innerHTML='<svg width="54" height="72" viewBox="0 0 54 72" aria-hidden="true"><path d="M8 10 L14 66 Q15 70 20 70 L34 70 Q39 70 40 66 L46 10 Z" fill="#dff0ff" stroke="#4287f5" stroke-width="3"/><path d="M11 26 L15 64 Q16 67 20 67 L34 67 Q38 67 39 64 L43 26 Q35 20 27 26 Q19 32 11 26Z" fill="#6db9f2"/><ellipse cx="27" cy="10" rx="19" ry="4" fill="#bcd8f5"/></svg>';
- b.setAttribute("aria-label","Vaso de agua "+(i+1));
- b.onclick=()=>{const lleno=b.classList.toggle("lleno");vasosLlenos+=lleno?1:-1;
+ b.setAttribute("aria-label","Vaso de agua "+(i+1));b.setAttribute("aria-pressed","false");
+ b.onclick=()=>{const lleno=b.classList.toggle("lleno");b.setAttribute("aria-pressed",lleno?"true":"false");vasosLlenos+=lleno?1:-1;
   document.getElementById("mensajeAgua").textContent=vasosLlenos>=6?"¡Muy bien! Tu cuerpo tiene agua para jugar y aprender.":`Llevas ${vasosLlenos} vaso${vasosLlenos===1?"":"s"} de agua. ¡Sigue así!`;
   if(vasosLlenos>=6)darEstrella();};
  vasosEl.appendChild(b);}

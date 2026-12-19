@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="../logo-corazon-trigo.png">
+<title>Detective de Etiquetas: El Caso del Sello — Laboratorio Nutritivo</title>
+<meta name="description" content="Juego interactivo sin culpa ni miedo para aprender a leer los sellos y leyendas NOM-051 en productos mexicanos cotidianos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,-apple-system,sans-serif;background:#fff8ee;color:#3a2e3a;line-height:1.5}
+:focus-visible{outline:3px solid #b83684;outline-offset:2px;border-radius:10px}
+.skip-link{position:absolute;left:-9999px;top:0;background:#a63d5c;color:#fff;padding:10px 16px;font-weight:800;border-radius:0 0 12px 0;text-decoration:none;z-index:100}
+.skip-link:focus{left:12px;top:12px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 56px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.back{color:#a63d5c;font-weight:800;text-decoration:none}
+.btn-sound{background:#fff;border:2px solid #e8b7c3;color:#7a1f4d;border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit}
+.hero{text-align:center;padding:8px 0 16px}
+.kicker{display:inline-block;background:#fbe3ec;color:#a63d5c;font-weight:800;border-radius:999px;padding:6px 16px;font-size:.9rem}
+h1{font-family:"Baloo 2",Poppins,sans-serif;font-size:clamp(2rem,5.5vw,3.1rem);line-height:1.08;margin:10px 0 6px;color:#7a1f4d}
+.lead{max-width:700px;margin:0 auto;color:#5d4757}
+.panel{background:#fff;border:3px solid #f0d8c8;border-radius:28px;padding:22px 18px;box-shadow:0 14px 34px rgba(120,70,90,.10);margin:16px 0}
+.hidden{display:none!important}
+.modes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin:18px 0}
+.mode-btn{background:#fff8ee;border:3px solid #e8dccf;border-radius:22px;padding:18px 14px;text-align:left;cursor:pointer;font-family:inherit;color:#3a2e3a;transition:transform .14s,border-color .14s}
+.mode-btn:hover{transform:translateY(-3px);border-color:#b83684}
+.mode-btn strong{display:block;font-family:"Baloo 2",sans-serif;font-size:1.35rem;color:#a63d5c}
+.hud{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;background:#fff8ee;border-radius:18px;padding:10px 16px;font-weight:800;margin-bottom:16px}
+.game-grid{display:grid;gap:20px;align-items:start}
+@media(min-width:800px){.game-grid{grid-template-columns:330px 1fr}}
+/* Empaque 3D girable */
+.pack-stage{perspective:1000px}
+.pack-card{position:relative;width:100%;min-height:360px;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.22,.9,.3,1)}
+.pack-card.flipped{transform:rotateY(180deg)}
+.pack-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;border:4px solid #fff;box-shadow:0 12px 26px rgba(90,60,70,.16)}
+.pack-front{background:linear-gradient(160deg,#ffe6c7,#fff5e8);text-align:center}
+.pack-back{background:#fffdf8;transform:rotateY(180deg);border-color:#e8dccf}
+.pack-emoji{font-size:4.4rem;line-height:1.1;margin:8px 0}
+.pack-name{font-family:"Baloo 2",sans-serif;font-size:1.55rem;color:#3a2e3a;margin:0}
+.pack-type{display:inline-block;background:#fff;border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:700;color:#6d5a68;margin:4px auto}
+.mystery-box{background:rgba(58,46,58,.08);border:2px dashed #a63d5c;border-radius:16px;padding:10px;font-weight:700;font-size:.88rem;color:#7a1f4d}
+.btn-flip{width:100%;margin-top:12px;background:#fff;border:3px solid #b83684;color:#a63d5c;border-radius:999px;padding:11px 16px;font-weight:800;font-size:1rem;cursor:pointer;font-family:inherit}
+.btn-flip:hover{background:#fbe3ec}
+.clues-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.clue-btn{background:#fff8ee;border:2px solid #e8dccf;border-radius:14px;padding:9px 6px;font-size:.84rem;font-weight:800;color:#3a2e3a;cursor:pointer;font-family:inherit;min-height:46px}
+.clue-btn.found{background:#e2f4e4;border-color:#3e844f;color:#245731}
+.clue-readout{background:#fff8ee;border-radius:16px;padding:12px 14px;margin-top:10px;font-size:.92rem;min-height:76px;border:2px solid #f0d8c8}
+/* Sellos octagonales NOM-051 */
+.sec-label{font-family:"Baloo 2",sans-serif;font-size:1.25rem;color:#7a1f4d;margin:0 0 8px}
+.seals-grid{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.seal-btn{background:#231f20;color:#fff;border:3px solid #fff;box-shadow:0 0 0 2px #231f20;padding:10px 12px;min-width:96px;min-height:66px;clip-path:polygon(24% 0,76% 0,100% 24%,100% 76%,76% 100%,24% 100%,0 76%,0 24%);font-family:inherit;font-size:.72rem;font-weight:800;line-height:1.15;text-transform:uppercase;cursor:pointer;opacity:.42;transition:opacity .15s,transform .15s}
+.seal-btn[aria-pressed="true"]{opacity:1;transform:scale(1.06);box-shadow:0 0 0 3px #b83684}
+.seal-none{clip-path:none;border-radius:999px;background:#e8f6ea;color:#245731;border:2px solid #3e844f;box-shadow:none;min-height:46px;padding:8px 14px;opacity:.75;font-size:.86rem;text-transform:none}
+.seal-none[aria-pressed="true"]{opacity:1;background:#3e844f;color:#fff}
+.legends-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.legend-btn{background:#231f20;color:#fff;border:2px solid #231f20;border-radius:10px;padding:9px 12px;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit;opacity:.42;min-height:44px}
+.legend-btn[aria-pressed="true"]{opacity:1;outline:3px solid #b83684}
+.balance-list{display:grid;gap:8px;margin-bottom:16px}
+.bal-btn{background:#fff8ee;border:2px solid #e8dccf;border-radius:16px;padding:11px 14px;text-align:left;font-weight:700;color:#3a2e3a;cursor:pointer;font-family:inherit;min-height:46px}
+.bal-btn[aria-pressed="true"]{background:#fbe3ec;border-color:#b83684;color:#7a1f4d}
+.cta{width:100%;border:0;border-radius:999px;padding:15px 22px;font-family:inherit;font-size:1.1rem;font-weight:800;color:#fff;background:#b83684;cursor:pointer;min-height:52px}
+.cta:hover{background:#9b2b6e}
+.cta.green{background:#3e844f}
+.feedback-box{border-radius:20px;padding:16px;margin-top:14px;border:3px solid #3e844f;background:#eff9f0}
+.feedback-box.warm{border-color:#c98a12;background:#fff8e6}
+.feedback-box h3{font-family:"Baloo 2",sans-serif;margin:0 0 6px;font-size:1.4rem}
+.note{font-size:.84rem;color:#6d5a68;text-align:center;margin-top:14px}
+@media(prefers-reduced-motion:reduce){.pack-card,.mode-btn,.seal-btn{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<main class="wrap" id="contenido" tabindex="-1">
+  <div class="topbar">
+    <a class="back" href="laboratorio.html">← Volver al Laboratorio Nutritivo</a>
+    <button type="button" class="btn-sound" id="soundToggle" aria-pressed="true">🔊 Sonido activado</button>
+  </div>
+
+  <header class="hero">
+    <span class="kicker">🔍 Juego #1 · NOM-051 Fase 2 · Sin culpa ni miedo</span>
+    <h1>Detective de Etiquetas: El Caso del Sello</h1>
+    <p class="lead">Un sello no significa «comida prohibida»: es una pista para combinar mejor y cuidar tus porciones. Gira el empaque, usa tu lupa y resuelve cada caso.</p>
+  </header>
+
+  <section class="panel" id="screenIntro">
+    <h2 class="sec-label" style="text-align:center">Elige tu misión de detective</h2>
+    <div class="modes">
+      <button type="button" class="mode-btn" data-mode="rapido"><strong>⚡ Caso Rápido</strong>3 productos cotidianos · 2 minutos</button>
+      <button type="button" class="mode-btn" data-mode="exploracion"><strong>🔍 Exploración (recomendado)</strong>5 productos variados · 4 minutos</button>
+      <button type="button" class="mode-btn" data-mode="libre"><strong>🏆 Expediente Completo</strong>Los 12 productos mexicanos</button>
+    </div>
+    <p class="note">Valores ilustrativos basados en productos típicos de supermercado en México (NOM-051 Fase 2 vigente). Atajos de teclado: <strong>G</strong> girar empaque, <strong>1–5</strong> sellos, <strong>Enter</strong> confirmar.</p>
+  </section>
+
+  <section class="panel hidden" id="screenGame">
+    <div class="hud">
+      <span id="hudCase">Caso 1 de 5</span>
+      <span id="hudClues">Pistas leídas: 0/3</span>
+      <span id="hudScore">Puntos: 0</span>
+    </div>
+
+    <div class="game-grid">
+      <div>
+        <div class="pack-stage">
+          <div class="pack-card" id="packCard">
+            <div class="pack-face pack-front">
+              <div>
+                <span class="pack-type" id="packType">Sólido</span>
+                <div class="pack-emoji" id="packEmoji" aria-hidden="true">🥣</div>
+                <h2 class="pack-name" id="packName">Producto</h2>
+              </div>
+              <div class="mystery-box" id="mysteryBox">🔒 Sellos ocultos · Gira el empaque y revisa las 3 pistas con tu lupa</div>
+            </div>
+            <div class="pack-face pack-back">
+              <div>
+                <strong style="color:#7a1f4d;display:block;margin-bottom:6px">📋 Información nutrimental (por 100 g / 100 ml)</strong>
+                <div id="backFacts" style="font-size:.9rem"></div>
+              </div>
+              <div style="font-size:.82rem;color:#6d5a68;border-top:2px dashed #e8dccf;padding-top:8px">
+                <strong>Referencia Fase 2:</strong> Sólidos ≥275 kcal · Líquidos ≥70 kcal o ≥8 kcal azúcar · Azúcares ≥10% kcal · Sat. ≥10% kcal · Sodio ≥300 mg o ≥1 mg/kcal.
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="btn-flip" id="btnFlip">🔄 Girar empaque (Frente ↔ Reverso)</button>
+        <div class="clues-row" aria-label="Zonas de lupa">
+          <button type="button" class="clue-btn" data-clue="tabla">🔍 Tabla</button>
+          <button type="button" class="clue-btn" data-clue="ingredientes">🔍 Ingredientes</button>
+          <button type="button" class="clue-btn" data-clue="porcion">🔍 Contexto</button>
+        </div>
+        <div class="clue-readout" id="clueReadout" aria-live="polite">Toca una zona de lupa arriba para investigar pistas (+5 pts por pista).</div>
+      </div>
+
+      <div>
+        <h3 class="sec-label">1. ¿Qué sellos octagonales lleva?</h3>
+        <div class="seals-grid" id="sealsGrid">
+          <button type="button" class="seal-btn" data-seal="calorias" aria-pressed="false">Exceso<br>Calorías</button>
+          <button type="button" class="seal-btn" data-seal="azucares" aria-pressed="false">Exceso<br>Azúcares</button>
+          <button type="button" class="seal-btn" data-seal="sat" aria-pressed="false">Exceso<br>Grasas Sat.</button>
+          <button type="button" class="seal-btn" data-seal="trans" aria-pressed="false">Exceso<br>Grasas Trans</button>
+          <button type="button" class="seal-btn" data-seal="sodio" aria-pressed="false">Exceso<br>Sodio</button>
+          <button type="button" class="seal-btn seal-none" id="sealNone" aria-pressed="false">✅ Sin sellos</button>
+        </div>
+
+        <h3 class="sec-label">2. ¿Lleva leyenda precautoria? (opcional)</h3>
+        <div class="legends-row">
+          <button type="button" class="legend-btn" data-legend="edulcorantes" aria-pressed="false">Contiene edulcorantes</button>
+          <button type="button" class="legend-btn" data-legend="cafeina" aria-pressed="false">Contiene cafeína</button>
+        </div>
+
+        <h3 class="sec-label">3. Pregunta sin culpa: ¿cómo lo equilibras?</h3>
+        <div class="balance-list" id="balanceList"></div>
+
+        <button type="button" class="cta" id="btnConfirm">Confirmar dictamen de detective 🔎</button>
+        <div class="feedback-box hidden" id="feedbackBox" aria-live="polite"></div>
+        <button type="button" class="cta green hidden" id="btnNext" style="margin-top:12px">Siguiente caso →</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="screenSummary" style="text-align:center" aria-live="polite">
+    <div style="font-size:3.4rem" aria-hidden="true">🔍🏅</div>
+    <h2 id="sumRank" style="font-family:'Baloo 2',sans-serif;font-size:2.1rem;color:#7a1f4d;margin:6px 0"></h2>
+    <p id="sumText" style="font-size:1.1rem;font-weight:700"></p>
+    <p id="sumBadge" style="color:#245731;font-weight:800"></p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px">
+      <button type="button" class="cta" style="width:auto" id="btnPlayAgain">🔄 Jugar otra misión</button>
+      <a class="btn-flip" style="width:auto;text-decoration:none;display:inline-block" href="laboratorio.html">Volver al Laboratorio</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const CASES = [
+    { id:"01", name:"Yogur natural griego sin azúcar", type:"Sólido", emoji:"🥛",
+      facts:"73 kcal · Azúcares añadidos: 0 g · Grasas sat.: 2 g · Sodio: 38 mg",
+      ingredients:"Leche pasteurizada de vaca, cultivos lácticos.",
+      portion:"Porción habitual: ¾ de taza (150 g). Sin azúcares ni sodio añadidos.",
+      seals:[], legends:[],
+      options:["Sumarle fruta picada y avena o nueces","Tirarlo porque los lácteos engordan","Comerlo solo con mucha miel todos los días"],
+      best:0, tip:"Base proteica versátil sin sellos: combínalo con fruta fresca y un puñito de avena o nueces." },
+    { id:"02", name:"Refresco de cola regular", type:"Líquido", emoji:"🥤",
+      facts:"42 kcal · Azúcares libres: 10.6 g (42.4 kcal de azúcar) · Cafeína: ~10 mg/100 ml",
+      ingredients:"Agua carbonatada, azúcares añadidos, caramelo, ácido fosfórico, cafeína.",
+      portion:"En líquidos, ≥8 kcal de azúcares libres por 100 ml activa Exceso Calorías y Azúcares.",
+      seals:["calorias","azucares"], legends:["cafeina"],
+      options:["Dejarlo para ocasiones especiales y elegir agua natural a diario","Beberlo diario para tener energía","Sentir culpa si lo pruebas en una fiesta"],
+      best:0, tip:"Se disfruta de vez en cuando sin culpa; el resto del día, agua natural o mineral con limón." },
+    { id:"03", name:"Agua mineral natural sin sabor", type:"Líquido", emoji:"💧",
+      facts:"0 kcal · Azúcares: 0 g · Grasas: 0 g · Sodio: 2 mg",
+      ingredients:"Agua mineral natural carbonatada.",
+      portion:"Hidratación diaria sin azúcares ni edulcorantes añadidos.",
+      seals:[], legends:[],
+      options:["Añadirle rodajas de pepino o naranja natural si quieres sabor","Evitarla porque tiene burbujas","Sustituir toda tu comida por agua"],
+      best:0, tip:"Hidratación práctica y sin sellos. Un toque de limón o pepino la hace súper fresca." },
+    { id:"04", name:"Galletas sándwich de chocolate", type:"Sólido", emoji:"🍪",
+      facts:"485 kcal · Azúcares: 36 g · Grasas sat.: 11 g · Sodio: 340 mg",
+      ingredients:"Harina refinada, azúcar, aceite vegetal saturado, cocoa, sal, leudantes.",
+      portion:"Rebasa los umbrales de calorías, azúcares, grasas saturadas y sodio.",
+      seals:["calorias","azucares","sat","sodio"], legends:[],
+      options:["Disfrutar 2 galletas como antojo junto con fruta o un vaso de leche","Prohibirlas para siempre","Comer todo el paquete de una sentada"],
+      best:0, tip:"4 sellos solo avisan alta densidad: disfruta una porción pequeña acompañada de fruta o leche." },
+    { id:"05", name:"Frijoles negros cocidos (en bolsa)", type:"Sólido", emoji:"🫘",
+      facts:"115 kcal · Azúcares añadidos: 0 g · Grasas sat.: 0.2 g · Sodio: 420 mg",
+      ingredients:"Frijol negro, agua, sal yodada, aceite vegetal.",
+      portion:"Bajos en calorías y ricos en fibra; solo la sal añadida activa Exceso Sodio.",
+      seals:["sodio"], legends:[],
+      options:["Enjuagarlos brevemente y combinarlos con verduras sin sal extra","Dejar de comer frijoles por tener 1 sello","Ponerles todavía más sal"],
+      best:0, tip:"Excelente proteína y fibra: el sello de sodio solo te recuerda moderar la sal del resto del plato." },
+    { id:"06", name:"Cereal de caja azucarado", type:"Sólido", emoji:"🥣",
+      facts:"380 kcal · Azúcares: 33 g · Grasas sat.: 0.5 g · Sodio: 470 mg",
+      ingredients:"Maíz, azúcar, jarabe de maíz, sal, vitaminas y minerales.",
+      portion:"Rebasa calorías (≥275), azúcares (≥10% kcal) y sodio (≥300 mg).",
+      seals:["calorias","azucares","sodio"], legends:[],
+      options:["Servir media porción y mezclarla con avena natural, plátano y leche","Desayunar solo cereal azucarado sin proteína","Sentir culpa cada vez que te antoja"],
+      best:0, tip:"Mezclarlo con avena natural, leche y fruta te da más fibra y energía que dura toda la mañana." },
+    { id:"07", name:"Bebida de sabor «Cero / Light»", type:"Líquido", emoji:"🧃",
+      facts:"0 kcal · Azúcares: 0 g · Grasas: 0 g · Sodio: 15 mg",
+      ingredients:"Agua, ácido cítrico, sucralosa y acesulfame K (edulcorantes), saborizantes.",
+      portion:"No lleva sellos octagonales, pero sí leyenda por edulcorantes.",
+      seals:[], legends:["edulcorantes"],
+      options:["Priorizar agua natural en niños para cuidar su paladar","Darla en lugar de agua todos los días a niños pequeños","Pensar que es veneno"],
+      best:0, tip:"No aporta azúcar, pero en niños se recomienda priorizar agua natural para no acostumbrar el paladar a lo muy dulce." },
+    { id:"08", name:"Cacahuates salados enchilados", type:"Sólido", emoji:"🥜",
+      facts:"580 kcal · Azúcares: 4 g · Grasas sat.: 8 g · Sodio: 680 mg",
+      ingredients:"Cacahuate, aceite vegetal, sal, chile en polvo, ácido cítrico.",
+      portion:"Alto en energía, grasas saturadas (≥10% kcal) y sodio añadido.",
+      seals:["calorias","sat","sodio"], legends:[],
+      options:["Comer un puñito pequeño acompañado de jícama o zanahoria","Comer la bolsa gigante frente a la tele","Prohibir los cacahuates"],
+      best:0, tip:"Los cacahuates aportan proteína y grasas buenas: un puñito con verdura fresca es gran botana." },
+    { id:"09", name:"Jugo de cajita (néctar de mango)", type:"Líquido", emoji:"🥭",
+      facts:"48 kcal · Azúcares libres: 11.2 g (44.8 kcal de azúcar) · Fibra: 0.2 g",
+      ingredients:"Agua, puré de mango, azúcares añadidos, ácido cítrico.",
+      portion:"Al ser líquido con ≥8 kcal de azúcares libres/100 ml lleva Exceso Calorías y Azúcares.",
+      seals:["calorias","azucares"], legends:[],
+      options:["Preferir el mango entero (con fibra) y tomar agua natural","Tomar 3 cajitas al día en vez de fruta","Nunca volver a probar mango"],
+      best:0, tip:"La fruta entera conserva su fibra y te da más saciedad; acompaña tus comidas con agua natural." },
+    { id:"10", name:"Pan de caja integral", type:"Sólido", emoji:"🍞",
+      facts:"252 kcal · Azúcares añadidos: 3.5 g · Grasas sat.: 0.6 g · Sodio: 410 mg",
+      ingredients:"Harina de trigo integral, agua, levadura, sal, aceite vegetal.",
+      portion:"Menos de 275 kcal/100 g, pero supera 300 mg de sodio por la sal de panificación.",
+      seals:["sodio"], legends:[],
+      options:["Hacer un sándwich completo con pollo o huevo, aguacate y verdura","Quitar el pan de tu vida por tener 1 sello","Comerlo solo con mermelada y sin proteína"],
+      best:0, tip:"Un sello de sodio no hace malo al pan integral: úsalo como base de un sándwich balanceado." },
+    { id:"11", name:"Papas fritas de bolsa clásicas", type:"Sólido", emoji:"🥔",
+      facts:"536 kcal · Azúcares: 0.5 g · Grasas sat.: 10 g · Sodio: 550 mg",
+      ingredients:"Papa, aceite vegetal, sal yodada.",
+      portion:"Supera calorías (≥275), grasas saturadas (≥10% kcal) y sodio (≥300 mg).",
+      seals:["calorias","sat","sodio"], legends:[],
+      options:["Servirlas en un tazón pequeño en reunión junto con verdura rallada","Comerlas con culpa","Reemplazar la comida principal por papas"],
+      best:0, tip:"Para antojos o reuniones, servir una porción en tazón y sumar pepino o jícama ayuda a disfrutarlas en equilibrio." },
+    { id:"12", name:"Avena tradicional en hojuelas", type:"Sólido", emoji:"🌾",
+      facts:"367 kcal (naturales) · Azúcares añadidos: 0 g · Sodio: 4 mg",
+      ingredients:"100% hojuelas de avena de grano entero.",
+      portion:"¡Ojo de detective! Aunque tiene >275 kcal en seco, es un solo ingrediente SIN añadidos.",
+      seals:[], legends:[],
+      options:["Prepararla con leche o agua, fruta fresca y canela","Evitarla porque tiene más de 275 kcal en seco","Pensar que todos los alimentos secos llevan sello"],
+      best:0, tip:"¡Momento Ajá! En la NOM-051 los alimentos de un solo ingrediente sin azúcares, grasas ni sodio añadidos NO llevan sellos." }
+  ];
+
+  let deck = [], idx = 0, score = 0, clues = new Set(), selSeals = new Set(), selLegends = new Set(), selBal = null, answered = false, soundOn = true, ctx = null;
+
+  const $ = id => document.getElementById(id);
+  const sIntro = $("screenIntro"), sGame = $("screenGame"), sSum = $("screenSummary");
+  const packCard = $("packCard"), clueReadout = $("clueReadout"), feedbackBox = $("feedbackBox");
+
+  function beep(freqs) {
+    if (!soundOn) return;
+    try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      ctx.resume();
+      freqs.forEach((f, k) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.value = f; o.type = "triangle";
+        o.connect(g); g.connect(ctx.destination);
+        g.gain.setValueAtTime(0.14, ctx.currentTime + k * 0.11);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + k * 0.11 + 0.28);
+        o.start(ctx.currentTime + k * 0.11);
+        o.stop(ctx.currentTime + k * 0.11 + 0.3);
+      });
+    } catch (e) {}
+  }
+
+  $("soundToggle").onclick = () => {
+    soundOn = !soundOn;
+    $("soundToggle").setAttribute("aria-pressed", String(soundOn));
+    $("soundToggle").textContent = soundOn ? "🔊 Sonido activado" : "🔇 Sonido silenciado";
+  };
+
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function startMode(mode) {
+    const count = mode === "rapido" ? 3 : (mode === "exploracion" ? 5 : CASES.length);
+    deck = shuffle(CASES).slice(0, count);
+    idx = 0; score = 0;
+    sIntro.classList.add("hidden");
+    sSum.classList.add("hidden");
+    sGame.classList.remove("hidden");
+    beep([587, 880]);
+    loadCase();
+  }
+
+  document.querySelectorAll("[data-mode]").forEach(b => {
+    b.onclick = () => startMode(b.dataset.mode);
+  });
+
+  function loadCase() {
+    const c = deck[idx];
+    clues = new Set(); selSeals = new Set(); selLegends = new Set(); selBal = null; answered = false;
+    packCard.classList.remove("flipped");
+    $("packType").textContent = c.type;
+    $("packEmoji").textContent = c.emoji;
+    $("packName").textContent = c.name;
+    $("backFacts").innerHTML = "<p><strong>Por 100 g/ml:</strong> " + c.facts + "</p><p><strong>Ingredientes:</strong> " + c.ingredients + "</p>";
+    $("mysteryBox").textContent = "🔒 Sellos ocultos · Gira el empaque y revisa las 3 pistas con tu lupa";
+    $("hudCase").textContent = "Caso " + (idx + 1) + " de " + deck.length;
+    $("hudClues").textContent = "Pistas leídas: 0/3";
+    $("hudScore").textContent = "Puntos: " + score;
+    clueReadout.textContent = "Toca una zona de lupa arriba para investigar pistas (+5 pts por pista).";
+    feedbackBox.classList.add("hidden");
+    $("btnNext").classList.add("hidden");
+    $("btnConfirm").classList.remove("hidden");
+    $("btnConfirm").disabled = false;
+
+    document.querySelectorAll(".clue-btn").forEach(b => b.classList.remove("found"));
+    document.querySelectorAll(".seal-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+    document.querySelectorAll(".legend-btn").forEach(b => b.setAttribute("aria-pressed", "false"));
+
+    const bl = $("balanceList");
+    bl.innerHTML = "";
+    const order = shuffle([0, 1, 2]);
+    order.forEach(oi => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "bal-btn";
+      btn.dataset.oi = String(oi);
+      btn.setAttribute("aria-pressed", "false");
+      btn.textContent = c.options[oi];
+      btn.onclick = () => {
+        if (answered) return;
+        selBal = oi;
+        bl.querySelectorAll(".bal-btn").forEach(x => x.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+      };
+      bl.appendChild(btn);
+    });
+  }
+
+  $("btnFlip").onclick = () => {
+    packCard.classList.toggle("flipped");
+    beep([523]);
+  };
+
+  document.querySelectorAll(".clue-btn").forEach(b => {
+    b.onclick = () => {
+      const c = deck[idx], key = b.dataset.clue;
+      clues.add(key);
+      b.classList.add("found");
+      $("hudClues").textContent = "Pistas leídas: " + clues.size + "/3";
+      if (key === "tabla") clueReadout.textContent = "📊 Tabla: " + c.facts;
+      if (key === "ingredientes") clueReadout.textContent = "🧾 Ingredientes: " + c.ingredients;
+      if (key === "porcion") clueReadout.textContent = "💡 Contexto: " + c.portion;
+      beep([659]);
+    };
+  });
+
+  document.querySelectorAll("[data-seal]").forEach(b => {
+    b.onclick = () => {
+      if (answered) return;
+      const s = b.dataset.seal;
+      $("sealNone").setAttribute("aria-pressed", "false");
+      if (selSeals.has(s)) { selSeals.delete(s); b.setAttribute("aria-pressed", "false"); }
+      else { selSeals.add(s); b.setAttribute("aria-pressed", "true"); }
+    };
+  });
+
+  $("sealNone").onclick = () => {
+    if (answered) return;
+    selSeals.clear();
+    document.querySelectorAll("[data-seal]").forEach(b => b.setAttribute("aria-pressed", "false"));
+    const cur = $("sealNone").getAttribute("aria-pressed") === "true";
+    $("sealNone").setAttribute("aria-pressed", String(!cur));
+  };
+
+  document.querySelectorAll("[data-legend]").forEach(b => {
+    b.onclick = () => {
+      if (answered) return;
+      const l = b.dataset.legend;
+      if (selLegends.has(l)) { selLegends.delete(l); b.setAttribute("aria-pressed", "false"); }
+      else { selLegends.add(l); b.setAttribute("aria-pressed", "true"); }
+    };
+  });
+
+  const NAMES = {
+    calorias: "EXCESO CALORÍAS", azucares: "EXCESO AZÚCARES", sat: "EXCESO GRASAS SATURADAS",
+    trans: "EXCESO GRASAS TRANS", sodio: "EXCESO SODIO", edulcorantes: "EDULCORANTES", cafeina: "CAFEÍNA"
+  };
+
+  $("btnConfirm").onclick = () => {
+    if (answered) return;
+    answered = true;
+    const c = deck[idx];
+    const exp = new Set([...c.seals, ...c.legends]);
+    const got = new Set([...selSeals, ...selLegends]);
+
+    let sealPts = 0;
+    if (exp.size === 0 && got.size === 0) {
+      sealPts = 65;
+    } else {
+      let inter = 0;
+      got.forEach(x => { if (exp.has(x)) inter++; });
+      const union = new Set([...exp, ...got]).size || 1;
+      sealPts = Math.round(65 * (inter / union));
+    }
+    const cluePts = clues.size * 5;
+    const balPts = (selBal === c.best) ? 20 : 0;
+    const roundPts = sealPts + cluePts + balPts;
+    score += roundPts;
+    $("hudScore").textContent = "Puntos: " + score;
+
+    const expLabels = [...exp].length ? [...exp].map(k => NAMES[k]).join(" · ") : "Sin sellos ni leyendas";
+    $("mysteryBox").textContent = "✅ Dictamen oficial: " + expLabels;
+    packCard.classList.remove("flipped");
+
+    const exact = sealPts === 65 && balPts === 20;
+    feedbackBox.className = "feedback-box" + (exact ? "" : " warm");
+    feedbackBox.innerHTML =
+      "<h3>" + (exact ? "🎉 ¡Caso resuelto al 100%! (+" + roundPts + " pts)" : "🔎 ¡Buen trabajo de detective! (+" + roundPts + " pts)") + "</h3>" +
+      "<p><strong>Sellos/leyendas oficiales:</strong> " + expLabels + "</p>" +
+      "<p><strong>Tip sin culpa:</strong> " + c.tip + "</p>";
+    feedbackBox.classList.remove("hidden");
+    $("btnConfirm").classList.add("hidden");
+    $("btnNext").classList.remove("hidden");
+    $("btnNext").textContent = (idx < deck.length - 1) ? "Siguiente caso →" : "Ver mi insignia de detective 🏅";
+    beep(exact ? [784, 988, 1175] : [659, 784]);
+  };
+
+  $("btnNext").onclick = () => {
+    if (idx < deck.length - 1) { idx++; loadCase(); return; }
+    sGame.classList.add("hidden");
+    sSum.classList.remove("hidden");
+    const maxPts = deck.length * 100;
+    const pct = Math.round((score / maxPts) * 100);
+    const rank = pct >= 85 ? "Maestro de Etiquetas 🏆" : (pct >= 65 ? "Inspector Nutritivo 🔍" : "Detective Curioso 🌱");
+    $("sumRank").textContent = rank;
+    $("sumText").textContent = "Obtuviste " + score + " de " + maxPts + " puntos (" + pct + "%). Cada etiqueta que lees te da libertad para elegir sin culpa.";
+    try {
+      const KEY = "nutriaLab_v1";
+      const st = JSON.parse(localStorage.getItem(KEY) || "{}");
+      st.badges = st.badges || {};
+      st.badges.detective = true;
+      st.lastPlayed = new Date().toISOString().slice(0, 10);
+      localStorage.setItem(KEY, JSON.stringify(st));
+      $("sumBadge").textContent = "🏅 ¡Desbloqueaste la insignia Lupa Dorada en tu Laboratorio Nutritivo!";
+    } catch (e) {}
+    beep([523, 659, 784, 1046]);
+  };
+
+  $("btnPlayAgain").onclick = () => {
+    sSum.classList.add("hidden");
+    sIntro.classList.remove("hidden");
+  };
+
+  // Atajos de teclado
+  document.addEventListener("keydown", e => {
+    if (sGame.classList.contains("hidden")) return;
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+    if (e.key.toLowerCase() === "g") { $("btnFlip").click(); }
+    const sealMap = { "1":"calorias", "2":"azucares", "3":"sat", "4":"trans", "5":"sodio" };
+    if (sealMap[e.key]) {
+      const btn = document.querySelector('[data-seal="' + sealMap[e.key] + '"]');
+      if (btn) btn.click();
+    }
+  });
+})();
+</script>
+</body>
+</html>
