@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" href="../logo-corazon-trigo.png">
+<title>Encuentra los alimentos — Taller presencial</title>
+<meta name="description" content="Juego presencial para niños: encuentra los 5 alimentos de cada grupo entre 15, en equipo y sin culpa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,#fff3d6,#ffe9f2 55%,#e7f6e9);color:#3a2e3a;min-height:100vh;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #a63d5c;outline-offset:2px;border-radius:12px}
+.papel{height:34px;background:repeating-linear-gradient(90deg,#e24848 0 54px,#f0b22c 54px 108px,#4aa05e 108px 162px,#4287f5 162px 216px,#e678aa 216px 270px,#966ecd 270px 324px);clip-path:polygon(0 0,100% 0,100% 55%,97% 100%,94% 55%,91% 100%,88% 55%,85% 100%,82% 55%,79% 100%,76% 55%,73% 100%,70% 55%,67% 100%,64% 55%,61% 100%,58% 55%,55% 100%,52% 55%,49% 100%,46% 55%,43% 100%,40% 55%,37% 100%,34% 55%,31% 100%,28% 55%,25% 100%,22% 55%,19% 100%,16% 55%,13% 100%,10% 55%,7% 100%,4% 55%,1% 100%,0 55%)}
+.wrap{max-width:1120px;margin:0 auto;padding:16px 16px 56px}
+.back{color:#a63d5c;font-weight:800;text-decoration:none;display:inline-block;padding:6px 0;font-size:1.05rem}
+.hero{text-align:center;padding:8px 4px 4px}
+.kicker{display:inline-block;background:#e0007a;color:#fff;font-weight:800;border-radius:999px;padding:7px 20px;font-size:1rem;box-shadow:0 4px 0 #a8005c}
+h1{font-family:"Baloo 2",Poppins,sans-serif;font-size:clamp(2.3rem,6.5vw,3.8rem);line-height:1.05;margin:12px 0 6px;color:#7a1f4d;text-shadow:2px 2px 0 #ffd9e8}
+.lead{max-width:760px;margin:0 auto;color:#5d4757;font-size:1.12rem;font-weight:600}
+.panel{background:#fff;border:4px solid #f3c6d8;border-radius:32px;padding:20px 18px 24px;margin:20px 0;box-shadow:0 14px 34px rgba(150,60,100,.16)}
+.pasos{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 14px;padding:0;list-style:none}
+.pasos li{background:#fdf0f5;border:3px solid #f3c6d8;color:#8a5a70;font-weight:800;border-radius:999px;padding:7px 14px;font-size:.95rem}
+.pasos li.activo{background:#4aa05e;border-color:#2c6b3a;color:#fff}
+.pasos li.listo{background:#dff2e2;border-color:#4aa05e;color:#2c6b3a}
+.instruccion{text-align:center;font-family:"Baloo 2",Poppins,sans-serif;font-size:clamp(1.5rem,4.5vw,2.3rem);line-height:1.15;margin:4px 0 4px;color:#3a2e3a}
+.instruccion .grupo{color:#2c6b3a}
+.contador{text-align:center;font-weight:800;font-size:1.25rem;color:#a63d5c;margin:2px 0 4px}
+.mensaje{min-height:1.7em;text-align:center;font-weight:700;font-size:1.1rem;color:#6d5a68;margin:0 0 12px}
+.reticula{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(min-width:760px){.reticula{grid-template-columns:repeat(5,1fr);gap:16px}}
+.alimento{position:relative;background:#fffdf7;border:4px solid #f0d8c8;border-radius:24px;padding:10px 6px 8px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .15s,border-color .15s,background .15s;min-height:118px}
+.alimento:hover{transform:translateY(-3px);border-color:#e678aa}
+.alimento img,.alimento svg{width:78px;height:78px;object-fit:contain;pointer-events:none}
+@media(min-width:760px){.alimento img,.alimento svg{width:96px;height:96px}.alimento{min-height:142px}}
+.alimento .nombre{font-weight:800;font-size:1rem;line-height:1.15;pointer-events:none}
+.alimento.marcado{background:#dff2e2;border-color:#2c6b3a;cursor:default}
+.alimento.marcado:hover{transform:none}
+.alimento.marcado .palomita{opacity:1;transform:scale(1)}
+.palomita{position:absolute;top:-12px;right:-8px;width:40px;height:40px;border-radius:50%;background:#2c6b3a;color:#fff;font-size:1.45rem;font-weight:800;display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.4);transition:opacity .18s,transform .18s;box-shadow:0 4px 10px rgba(44,107,58,.4);pointer-events:none}
+@keyframes sacudida{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.alimento.sacudir{animation:sacudida .32s ease 2}
+@keyframes brinco{0%{transform:scale(1)}40%{transform:scale(1.1)}100%{transform:scale(1)}}
+.alimento.brincar{animation:brinco .35s ease}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:20px}
+.btn{border:0;border-radius:20px;padding:16px 26px;font-weight:800;font-size:1.15rem;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn-verde{background:linear-gradient(180deg,#5cb96e,#3d8b4f);color:#fff;box-shadow:0 6px 0 #2c6b3a;font-size:1.35rem;padding:18px 34px}
+.btn-suave{background:#fff;border:3px solid #f3c6d8;color:#a63d5c}
+.celebra{text-align:center;padding:12px 6px 4px}
+.celebra .estrellas{font-size:2.6rem;letter-spacing:.3em}
+.celebra h2{font-family:"Baloo 2",Poppins,sans-serif;font-size:clamp(2rem,6vw,3.2rem);margin:8px 0 6px;color:#2c6b3a}
+.celebra p{font-size:1.2rem;font-weight:600;color:#5d4757;margin:0 0 8px}
+.oculto{display:none!important}
+footer{text-align:center;color:#6d5a68;padding:10px 16px 34px}
+footer a{color:#a63d5c;font-weight:800;text-decoration:none}
+@media(prefers-reduced-motion:reduce){.alimento,.btn{transition:none}.alimento.sacudir,.alimento.brincar{animation:none}}
+</style>
+</head>
+<body>
+<div class="papel" aria-hidden="true"></div>
+<main class="wrap">
+<a class="back" href="taller.html#presencial">← Volver al taller presencial</a>
+<header class="hero">
+  <span class="kicker">🏫 Taller presencial · Jugamos en equipo</span>
+  <h1>Encuentra los alimentos 🔎</h1>
+  <p class="lead">Cada niño busca uno: toquen los <strong>5 alimentos</strong> del grupo que se pide, entre los 15 de la pantalla.</p>
+</header>
+
+<section class="panel" aria-labelledby="instruccion">
+  <ol class="pasos" id="pasos" aria-label="Grupos del juego"></ol>
+  <div id="zona-juego">
+    <h2 class="instruccion" id="instruccion"></h2>
+    <p class="contador" id="contador" aria-live="polite"></p>
+    <p class="mensaje" id="mensaje" aria-live="polite"></p>
+    <div class="reticula" id="reticula"></div>
+    <div class="acciones">
+      <button type="button" class="btn btn-suave" id="btn-reiniciar">↺ Reiniciar este grupo</button>
+    </div>
+  </div>
+  <div id="zona-celebra" class="celebra oculto">
+    <div class="estrellas" aria-hidden="true">⭐⭐⭐</div>
+    <h2 id="celebra-titulo"></h2>
+    <p id="celebra-texto"></p>
+    <div class="acciones">
+      <button type="button" class="btn btn-verde" id="btn-siguiente"></button>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <p><strong>Dulce Carolina Abarca Martínez</strong> · Nutrióloga clínica · <a href="https://www.instagram.com/nutriologacarolinaa" target="_blank" rel="noopener noreferrer">@nutriologacarolinaa</a></p>
+  <p>Información general para aprender jugando. No sustituye una consulta.</p>
+</footer>
+
+<script>
+"use strict";
+/* Dibujos que faltaban en img/alimentos, en el mismo estilo colorido */
+const SVG_HABAS = '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="78" rx="34" ry="7" fill="#e8d9c4"/><path d="M18 62 Q50 88 82 62 L78 78 Q50 94 22 78 Z" fill="#d96c85"/><path d="M18 62 Q50 76 82 62 Q50 52 18 62Z" fill="#b84a68"/><ellipse cx="36" cy="52" rx="13" ry="10" fill="#e8cf9e" transform="rotate(-18 36 52)"/><ellipse cx="56" cy="46" rx="14" ry="11" fill="#f0dcb2" transform="rotate(10 56 46)"/><ellipse cx="70" cy="56" rx="11" ry="9" fill="#e3c48c" transform="rotate(24 70 56)"/><circle cx="52" cy="45" r="2.4" fill="#3a2e3a"/><circle cx="62" cy="45" r="2.4" fill="#3a2e3a"/><path d="M53 51 Q57 55 61 51" stroke="#3a2e3a" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="47" cy="50" r="3" fill="#f4a7b9" opacity=".8"/><circle cx="67" cy="50" r="3" fill="#f4a7b9" opacity=".8"/></svg>';
+const SVG_ALUBIAS = '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="78" rx="34" ry="7" fill="#e8d9c4"/><path d="M18 62 Q50 88 82 62 L78 78 Q50 94 22 78 Z" fill="#4287f5"/><path d="M18 62 Q50 76 82 62 Q50 52 18 62Z" fill="#2f66c4"/><ellipse cx="35" cy="53" rx="11" ry="8" fill="#fff6e8" transform="rotate(-24 35 53)"/><ellipse cx="55" cy="47" rx="12" ry="9" fill="#fffaf0" transform="rotate(8 55 47)"/><ellipse cx="70" cy="56" rx="10" ry="8" fill="#f7ead2" transform="rotate(28 70 56)"/><circle cx="51" cy="46" r="2.4" fill="#3a2e3a"/><circle cx="61" cy="46" r="2.4" fill="#3a2e3a"/><path d="M52 52 Q56 56 60 52" stroke="#3a2e3a" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="46" cy="51" r="3" fill="#f4a7b9" opacity=".8"/><circle cx="66" cy="51" r="3" fill="#f4a7b9" opacity=".8"/></svg>';
+const SVG_ALMENDRAS = '<svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="84" rx="32" ry="6" fill="#e8d9c4"/><path d="M38 22 Q52 44 50 68 Q49 84 38 84 Q27 84 27 66 Q27 42 38 22Z" fill="#c98a4b"/><path d="M64 26 Q76 46 74 68 Q73 82 63 82 Q53 82 54 65 Q55 44 64 26Z" fill="#b5763a"/><path d="M50 34 Q60 54 58 76 Q57 88 48 88 Q39 88 40 72 Q41 52 50 34Z" fill="#dda25e"/><circle cx="45" cy="64" r="2.4" fill="#3a2e3a"/><circle cx="54" cy="64" r="2.4" fill="#3a2e3a"/><path d="M46 70 Q50 74 54 70" stroke="#3a2e3a" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="41" cy="69" r="3" fill="#f4a7b9" opacity=".85"/><circle cx="59" cy="69" r="3" fill="#f4a7b9" opacity=".85"/></svg>';
+
+const img = (n) => "../img/alimentos/" + n + ".webp";
+const GRUPOS = [
+  { id:"verduras", nombre:"Verduras y frutas", corto:"Verduras y frutas", alimentos:[
+    ["manzana","Manzana"],["platano","Plátano"],["fresas","Fresas"],["naranja","Naranja"],
+    ["mango","Mango"],["guayaba","Guayaba"],["brocoli","Brócoli"],["zanahoria","Zanahoria"],
+    ["jitomate","Jitomate"],["pepino","Pepino"],["espinaca","Espinaca"],["nopal","Nopal"]
+  ].map(([n,t]) => ({nombre:t, src:img(n)})) },
+  { id:"cereales", nombre:"Cereales, granos y tubérculos", corto:"Cereales y granos", alimentos:[
+    ["tortilla","Tortilla"],["pan","Pan"],["arroz","Arroz"],["avena","Avena"],["pasta","Pasta"],["elote","Elote"]
+  ].map(([n,t]) => ({nombre:t, src:img(n)})) },
+  { id:"leguminosas", nombre:"Leguminosas", corto:"Leguminosas", alimentos:[
+    {nombre:"Frijoles", src:img("frijoles")},{nombre:"Lentejas", src:img("lentejas")},
+    {nombre:"Garbanzos", src:img("garbanzo")},{nombre:"Habas", svg:SVG_HABAS},
+    {nombre:"Alubias", svg:SVG_ALUBIAS}
+  ] },
+  { id:"animal", nombre:"Alimentos de origen animal", corto:"Origen animal", alimentos:[
+    ["huevo","Huevo"],["leche","Leche"],["queso","Queso"],["yogur","Yogur"],["pollo","Pollo"],["pescado","Pescado"]
+  ].map(([n,t]) => ({nombre:t, src:img(n)})) },
+  { id:"grasas", nombre:"Grasas buenas", corto:"Grasas buenas", alimentos:[
+    {nombre:"Aguacate", src:img("aguacate")},{nombre:"Aceite", src:img("aceite")},
+    {nombre:"Nueces", src:img("nueces")},{nombre:"Cacahuate", src:img("cacahuate")},
+    {nombre:"Almendras", svg:SVG_ALMENDRAS}
+  ] }
+];
+
+let grupoActual = 0, encontrados = 0, bloqueado = false;
+const $ = (id) => document.getElementById(id);
+
+function mezclar(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+/* Sonidos con WebAudio, sin archivos externos */
+let audioCtx = null;
+function tono(freq, dur, tipo, vol, cuando){
+  try{
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const t = audioCtx.currentTime + (cuando || 0);
+    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = tipo || "sine"; osc.frequency.setValueAtTime(freq, t);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.18, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    osc.connect(g).connect(audioCtx.destination);
+    osc.start(t); osc.stop(t + dur + 0.05);
+  }catch(e){ /* sin sonido no pasa nada */ }
+}
+const sonidoBien = () => { tono(660,.16,"sine",.2,0); tono(880,.22,"sine",.2,.09); };
+const sonidoOtro = () => { tono(300,.18,"triangle",.12,0); tono(260,.2,"triangle",.1,.1); };
+const sonidoFiesta = () => { [523,659,784,1047].forEach((f,i)=>tono(f,.28,"sine",.2,i*.13)); tono(1319,.45,"sine",.18,.55); };
+
+function pintarPasos(){
+  $("pasos").innerHTML = GRUPOS.map((g,i) =>
+    `<li class="${i===grupoActual?"activo":i<grupoActual?"listo":""}">${i<grupoActual?"✓ ":""}${g.corto}</li>`
+  ).join("");
+}
+
+function nuevaRonda(){
+  bloqueado = false; encontrados = 0;
+  const grupo = GRUPOS[grupoActual];
+  const correctos = mezclar(grupo.alimentos).slice(0,5).map(a => ({...a, correcto:true}));
+  const otros = GRUPOS.filter((_,i) => i !== grupoActual)
+    .flatMap(g => g.alimentos).map(a => ({...a, correcto:false}));
+  const distractores = mezclar(otros).slice(0,10);
+  const cartas = mezclar([...correctos, ...distractores]);
+
+  $("zona-celebra").classList.add("oculto");
+  $("zona-juego").classList.remove("oculto");
+  $("instruccion").innerHTML =
+    `Toca los 5 alimentos del grupo:<br><span class="grupo">${grupo.nombre}</span>`;
+  $("mensaje").textContent = "Cada niño busca uno. ¡A buscar en equipo!";
+  actualizarContador();
+  pintarPasos();
+
+  $("reticula").innerHTML = "";
+  cartas.forEach(carta => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "alimento";
+    b.dataset.correcto = carta.correcto ? "1" : "0";
+    b.setAttribute("aria-label", carta.nombre);
+    b.innerHTML = (carta.svg || `<img src="${carta.src}" alt="" loading="lazy" decoding="async">`) +
+      `<span class="nombre">${carta.nombre}</span><span class="palomita" aria-hidden="true">✓</span>`;
+    b.addEventListener("click", () => tocar(b, carta));
+    $("reticula").appendChild(b);
+  });
+}
+
+function actualizarContador(){
+  $("contador").textContent = `Van ${encontrados} de 5`;
+}
+
+function tocar(boton, carta){
+  if (bloqueado || boton.classList.contains("marcado")) return;
+  if (carta.correcto){
+    boton.classList.add("marcado","brincar");
+    boton.setAttribute("aria-pressed","true");
+    encontrados++;
+    actualizarContador();
+    sonidoBien();
+    if (encontrados >= 5){
+      bloqueado = true;
+      setTimeout(celebrarGrupo, 650);
+    } else {
+      $("mensaje").textContent = `¡Muy bien! Ese sí es de ${GRUPOS[grupoActual].corto.toLowerCase()}. Sigan buscando.`;
+    }
+  } else {
+    boton.classList.remove("sacudir");
+    void boton.offsetWidth;
+    boton.classList.add("sacudir");
+    sonidoOtro();
+    $("mensaje").textContent = "Ese es de otro grupo. ¡Sigue buscando, tú puedes!";
+  }
+}
+
+function celebrarGrupo(){
+  sonidoFiesta();
+  $("zona-juego").classList.add("oculto");
+  $("zona-celebra").classList.remove("oculto");
+  const ultimo = grupoActual === GRUPOS.length - 1;
+  if (ultimo){
+    $("celebra-titulo").textContent = "🎉 ¡Felicidades! Encontraron todos los grupos";
+    $("celebra-texto").textContent = "¡Lo hicieron increíble en equipo! Ya conocen los grupos de alimentos del plato.";
+    $("btn-siguiente").textContent = "↺ Jugar otra vez";
+  } else {
+    $("celebra-titulo").textContent = "🎉 ¡Felicidades! Lo hicieron correcto";
+    $("celebra-texto").textContent =
+      `Encontraron los 5 de ${GRUPOS[grupoActual].nombre}. ¿Listos para el siguiente grupo?`;
+    $("btn-siguiente").textContent = `Siguiente grupo: ${GRUPOS[grupoActual+1].corto} →`;
+  }
+  pintarPasos();
+  $("btn-siguiente").focus();
+}
+
+$("btn-siguiente").addEventListener("click", () => {
+  grupoActual = grupoActual === GRUPOS.length - 1 ? 0 : grupoActual + 1;
+  nuevaRonda();
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+$("btn-reiniciar").addEventListener("click", nuevaRonda);
+
+nuevaRonda();
+</script>
+</body>
+</html>
