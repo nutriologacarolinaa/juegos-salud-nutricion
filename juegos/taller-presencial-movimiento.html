@@ -135,30 +135,42 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 .secuencia-pantalla .dibujo{width:min(280px,72vw);height:auto;border-radius:22px}
 .barra{height:18px;background:#e8dccf;border-radius:999px;overflow:hidden;margin:16px auto;max-width:560px}
 .barra i{display:block;height:100%;width:0;background:#4aa05e;transition:width .3s linear}
+.jugadores{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:860px;margin:16px auto 6px}
+@media(min-width:760px){.jugadores{grid-template-columns:repeat(5,1fr)}}
+.jugador{background:#fff8ee;border:3px solid #e8dccf;border-radius:20px;padding:10px 8px;text-align:center}
+.jugador.turno{border-color:#2c6b3a;background:#e2f4e4;box-shadow:0 8px 18px rgba(44,107,58,.18)}
+.jugador label{display:block;font-weight:800;font-size:.85rem;color:#6d5a68;margin-bottom:4px}
+.jugador input{width:100%;border:3px solid #bcd8f5;border-radius:12px;padding:9px 6px;font-family:inherit;font-weight:800;font-size:1.05rem;text-align:center;color:#3a2e3a}
+.jugador .contador{font-family:"Baloo 2",Poppins,sans-serif;font-size:1.5rem;color:#2c6b3a;margin-top:4px}
+.jugador .contador small{display:block;font-family:Poppins,sans-serif;font-size:.78rem;font-weight:800;color:#6d5a68}
+.turno-actual-memo{text-align:center;font-family:"Baloo 2",Poppins,sans-serif;font-size:1.6rem;color:#a63d5c;margin:8px 0 0}
 </style>
 </head>
 <body>
 <div class="papel" aria-hidden="true"></div>
 <main class="wrap">
-<a class="back" href="taller.html">← Volver a los juegos del taller</a><header class="hero"><span class="kicker">Juego 3 · Actividad física</span><h1>A movernos <span class="rosa">jugando</span></h1><p class="lead">Dos actividades para reforzar y aprender, sin competencia: un memorama de ejercicios y una secuencia de movimientos de 1 minuto.</p></header><section style="background:#fff;border:3px solid #e678aa;border-radius:24px;padding:18px;margin:18px 0;text-align:center"><h2 style="font-family:'Baloo 2',Poppins,sans-serif;margin:0 0 8px">Taller presencial · Máximo 6 niños</h2><p style="margin:0 0 12px;font-weight:700">Jugamos juntos en el salón, en la pantalla grande o proyector. Turnos: <span id="turno-presencial">Niño 1</span></p><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"><button type="button" onclick="document.getElementById('turno-presencial').textContent='Niño 1'" style="border:none;border-radius:999px;padding:12px 18px;font-weight:800;background:#fbe3ec;color:#a63d5c">Niño 1</button><button type="button" onclick="document.getElementById('turno-presencial').textContent='Niño 2'" style="border:none;border-radius:999px;padding:12px 18px;font-weight:800;background:#fbe3ec;color:#a63d5c">Niño 2</button><button type="button" onclick="document.getElementById('turno-presencial').textContent='Niño 3'" style="border:none;border-radius:999px;padding:12px 18px;font-weight:800;background:#fbe3ec;color:#a63d5c">Niño 3</button><button type="button" onclick="document.getElementById('turno-presencial').textContent='Niño 4'" style="border:none;border-radius:999px;padding:12px 18px;font-weight:800;background:#fbe3ec;color:#a63d5c">Niño 4</button><button type="button" onclick="document.getElementById('turno-presencial').textContent='Niño 5'" style="border:none;border-radius:999px;padding:12px 18px;font-weight:800;background:#fbe3ec;color:#a63d5c">Niño 5</button><button type="button" onclick="document.getElementById('turno-presencial').textContent='Niño 6'" style="border:none;border-radius:999px;padding:12px 18px;font-weight:800;background:#fbe3ec;color:#a63d5c">Niño 6</button><button type="button" onclick="var e=document.getElementById('turno-presencial');var n=parseInt(e.textContent.split(' ')[1]);e.textContent='Niño '+((n%6)+1)" style="border:none;border-radius:999px;padding:12px 18px;font-weight:800;background:#a63d5c;color:#fff">Siguiente turno →</button></div></section><nav class="subnav" aria-label="Juegos del taller"><a href="taller-presencial-plato.html" class="">🥗 Plato</a><a href="taller-presencial-habitos.html" class="">🌈 Hábitos</a><a href="taller-presencial-movimiento.html" class="actual">🤸 Movimiento</a><a href="taller-presencial-quiz.html" class="">⭐ Mini quiz</a><a href="taller-presencial-constancia.html" class="">🏅 Constancia</a></nav>
+<a class="back" href="taller.html">← Volver a los juegos del taller</a><header class="hero"><span class="kicker">Juego 3 · Actividad física</span><h1>A movernos <span class="rosa">jugando</span></h1><p class="lead">Dos actividades para reforzar y aprender, sin competencia: un memorama de ejercicios y una secuencia de movimientos de 35 segundos.</p></header><section style="background:#fff;border:3px solid #e678aa;border-radius:24px;padding:18px;margin:18px 0;text-align:center"><h2 style="font-family:'Baloo 2',Poppins,sans-serif;margin:0 0 8px">Taller presencial · Máximo 6 niños</h2><p style="margin:0 0 12px;font-weight:700">Jugamos juntos en el salón, en la pantalla grande o proyector. Turnos: <span id="turno-presencial">Niño 1</span></p><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center"><button type="button" onclick="document.getElementById('turno-presencial').textContent='Niño 1'" style="border:none;border-radius:999px;padding:12px 18px;font-weight:800;background:#fbe3ec;color:#a63d5c">Niño 1</button><button type="button" onclick="document.getElementById('turno-presencial').textContent='Niño 2'" style="border:none;border-radius:999px;padding:12px 18px;font-weight:800;background:#fbe3ec;color:#a63d5c">Niño 2</button><button type="button" onclick="document.getElementById('turno-presencial').textContent='Niño 3'" style="border:none;border-radius:999px;padding:12px 18px;font-weight:800;background:#fbe3ec;color:#a63d5c">Niño 3</button><button type="button" onclick="document.getElementById('turno-presencial').textContent='Niño 4'" style="border:none;border-radius:999px;padding:12px 18px;font-weight:800;background:#fbe3ec;color:#a63d5c">Niño 4</button><button type="button" onclick="document.getElementById('turno-presencial').textContent='Niño 5'" style="border:none;border-radius:999px;padding:12px 18px;font-weight:800;background:#fbe3ec;color:#a63d5c">Niño 5</button><button type="button" onclick="document.getElementById('turno-presencial').textContent='Niño 6'" style="border:none;border-radius:999px;padding:12px 18px;font-weight:800;background:#fbe3ec;color:#a63d5c">Niño 6</button><button type="button" onclick="var e=document.getElementById('turno-presencial');var n=parseInt(e.textContent.split(' ')[1]);e.textContent='Niño '+((n%6)+1)" style="border:none;border-radius:999px;padding:12px 18px;font-weight:800;background:#a63d5c;color:#fff">Siguiente turno →</button></div></section><nav class="subnav" aria-label="Juegos del taller"><a href="taller-presencial-plato.html" class="">🥗 Plato</a><a href="taller-presencial-habitos.html" class="">🌈 Hábitos</a><a href="taller-presencial-movimiento.html" class="actual">🤸 Movimiento</a><a href="taller-presencial-quiz.html" class="">⭐ Mini quiz</a><a href="taller-presencial-constancia.html" class="">🏅 Constancia</a></nav>
 <section class="actividad movimiento">
 <h2><span class="num">1</span>Memorama de ejercicios</h2>
-<p class="intro">Voltea dos cartas: una tiene el <strong>dibujo</strong> y la otra el <strong>nombre</strong> de la actividad, como fútbol o natación. Son 10 parejas. Sin prisa y sin competencia: es para reforzar y aprender. Se juega <strong>una sola vez en grupo</strong> para registrar el tiempo del grupo real: al terminar, enséñale la pantalla grande a la nutrióloga.</p>
+<p class="intro">Voltea dos cartas: una tiene el <strong>dibujo</strong> y la otra el <strong>nombre</strong> de la actividad, como fútbol o natación. Son 10 parejas y juegan <strong>solo 5 niños</strong>: escribe el nombre de cada uno en su contador y por turnos voltean dos cartas. Si encuentran la pareja, suman 1 a su contador y siguen; si no, pasa el turno. Todos ganan aprendiendo.</p>
+<div class="jugadores" id="jugadores"></div>
+<p class="turno-actual-memo" id="turnoMemorama" aria-live="polite"></p>
 <div class="memorama" id="memorama"></div>
 <p class="mensaje" id="mensajeMemorama">Parejas encontradas: 0 de 10</p>
+<div class="acciones"><button class="btn secundario" id="reiniciarMemorama">↺ Jugar otra vez</button></div>
 </section>
 <section class="actividad movimiento">
-<h2><span class="num">2</span>Secuencia de movimientos · 1 minuto</h2>
-<p class="intro">Sigue la secuencia con tu cuerpo: arriba, abajo, salto, me agacho, esquí y baile. Elige la velocidad y a movernos durante 1 minuto, con espacio libre alrededor.</p>
+<h2><span class="num">2</span>Secuencia de movimientos · 35 segundos</h2>
+<p class="intro">Sigue la secuencia con tu cuerpo: arriba, abajo, salto, me agacho, esquí y baile. Elige la velocidad y a movernos rápido durante 35 segundos, con espacio libre alrededor.</p>
 <div class="acciones">
-<button class="btn verde velocidad" data-seg="3">Lenta</button>
-<button class="btn azul velocidad" data-seg="2">Media</button>
-<button class="btn rosa velocidad" data-seg="1.5">Rápida</button>
+<button class="btn verde velocidad" data-seg="2">Lenta</button>
+<button class="btn azul velocidad" data-seg="1.4">Media</button>
+<button class="btn rosa velocidad" data-seg="1">Rápida</button>
 </div>
 <div class="secuencia-pantalla">
 <div id="dibujoSecuencia"></div>
 <p class="mov" id="movSecuencia">Elige una velocidad para empezar</p>
-<p id="tiempoSecuencia" style="font-weight:800">1:00</p>
+<p id="tiempoSecuencia" style="font-weight:800">0:35</p>
 <div class="barra"><i id="barraSecuencia"></i></div>
 <div class="acciones"><button class="btn secundario" id="pausarSecuencia" disabled>Pausa</button></div>
 </div>
@@ -206,6 +218,31 @@ function sonidoFinal(){
   const t=audioCtx.currentTime;[523,659,784,1046].forEach((f,i)=>tono(f,t+i*.16,.34));
 }
 let primera=null, bloqueo=false, parejas=0, inicioMemo=null, relojMemo=null, terminado=false;
+let turno=0; const puntos=[0,0,0,0,0];
+const COLORES_JUG=["#e24848","#4287f5","#4aa05e","#f0a22c","#e678aa"];
+const jugadoresEl=document.getElementById("jugadores"), turnoEl=document.getElementById("turnoMemorama");
+function nombreJugador(i){const inp=document.getElementById("nombre"+i);const v=inp?inp.value.trim():"";return v||("Niño "+(i+1));}
+function pintarJugadores(){
+  for(let i=0;i<5;i++){
+    const card=document.getElementById("jugador"+i);
+    if(card)card.classList.toggle("turno",i===turno&&!terminado);
+    const c=document.getElementById("puntos"+i);
+    if(c)c.innerHTML="⭐ "+puntos[i]+"<small>parejas</small>";
+  }
+  turnoEl.textContent=terminado?"🎉 ¡Todos ganaron aprendiendo!":"Turno de: "+nombreJugador(turno);
+}
+function crearJugadores(){
+  jugadoresEl.innerHTML="";
+  for(let i=0;i<5;i++){
+    const d=document.createElement("div");d.className="jugador";d.id="jugador"+i;
+    d.style.borderTop="8px solid "+COLORES_JUG[i];
+    d.innerHTML='<label for="nombre'+i+'">Nombre '+(i+1)+'</label>'+
+      '<input id="nombre'+i+'" type="text" maxlength="18" placeholder="Niño '+(i+1)+'" autocomplete="off">'+
+      '<div class="contador" id="puntos'+i+'"></div>';
+    jugadoresEl.appendChild(d);
+    d.querySelector("input").addEventListener("input",pintarJugadores);
+  }
+}
 const tablero=document.getElementById("memorama"), mensaje=document.getElementById("mensajeMemorama");
 function mezclar(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function tiempoTexto(seg){return Math.floor(seg/60)+":"+String(seg%60).padStart(2,"0");}
@@ -216,6 +253,7 @@ function pintarMensaje(){
 }
 function nuevoMemorama(){
   primera=null;bloqueo=false;parejas=0;inicioMemo=null;clearInterval(relojMemo);
+  terminado=false;turno=0;for(let i=0;i<5;i++)puntos[i]=0;
   const cartas=mezclar(ACTIVIDADES.flatMap(([clave,nombre],i)=>[{clave,tipo:"dibujo",nombre,color:COLORES_PAR[i]},{clave,tipo:"nombre",nombre,color:COLORES_PAR[i]}]));
   tablero.innerHTML="";
   cartas.forEach(c=>{
@@ -228,22 +266,24 @@ function nuevoMemorama(){
       b.innerHTML=c.tipo==="dibujo"?`<img class="dibujo" src="${IMG_ACT[{futbol:"futbol",natacion:"natacion",correr:"correr",cuerda:"cuerda",baile:"bailar",yoga:"yoga",bici:"bicicleta",esqui:"esqui",patinar:"patinar",caminar:"caminar"}[c.clave]]}" alt="${c.nombre}" width="512" height="512">`:c.nombre;
       if(!primera){primera={b,c};return;}
       if(primera.c.clave===c.clave&&primera.c.tipo!==c.tipo){
-        primera.b.classList.add("par");b.classList.add("par");parejas++;primera=null;sonidoPar();
+        primera.b.classList.add("par");b.classList.add("par");parejas++;puntos[turno]++;primera=null;sonidoPar();pintarJugadores();
         if(parejas===10){clearInterval(relojMemo);terminado=true;sonidoFinal();}
         pintarMensaje();
       }else{
         bloqueo=true;const otra=primera;primera=null;
-        setTimeout(()=>{otra.b.classList.remove("volteada");otra.b.textContent="?";otra.b.style.borderColor="";otra.b.style.boxShadow="";b.classList.remove("volteada");b.textContent="?";b.style.borderColor="";b.style.boxShadow="";bloqueo=false;},1100);
+        setTimeout(()=>{otra.b.classList.remove("volteada");otra.b.textContent="?";otra.b.style.borderColor="";otra.b.style.boxShadow="";b.classList.remove("volteada");b.textContent="?";b.style.borderColor="";b.style.boxShadow="";bloqueo=false;turno=(turno+1)%5;pintarJugadores();},1100);
       }
     };
     tablero.appendChild(b);
   });
-  pintarMensaje();
+  pintarMensaje();pintarJugadores();
 }
+crearJugadores();
+document.getElementById("reiniciarMemorama").onclick=nuevoMemorama;
 nuevoMemorama();
 
 const SECUENCIA=[["arriba","¡Arriba!"],["abajo","¡Abajo!"],["salto","¡Salto!"],["agacho","¡Me agacho!"],["esqui","¡Esquí!"],["baile","¡Baile!"]];
-let secTimer=null, secPausa=false, secRestante=60, secIndice=0, secCada=4, secCuenta=0;
+let secTimer=null, secPausa=false, secRestante=35, secIndice=0, secCada=2, secCuenta=0;
 const movEl=document.getElementById("movSecuencia"), dibEl=document.getElementById("dibujoSecuencia"),
  tiempoEl=document.getElementById("tiempoSecuencia"), barraEl=document.getElementById("barraSecuencia"),
  pausaBtn=document.getElementById("pausarSecuencia");
@@ -253,7 +293,7 @@ function mostrarMov(){
 }
 function pintarSec(){
   tiempoEl.textContent=tiempoTexto(Math.ceil(secRestante));
-  barraEl.style.width=((60-secRestante)/60*100)+"%";
+  barraEl.style.width=((35-secRestante)/35*100)+"%";
 }
 function detenerSec(texto){
   clearInterval(secTimer);secTimer=null;pausaBtn.disabled=true;pausaBtn.textContent="Pausa";
@@ -261,12 +301,12 @@ function detenerSec(texto){
 }
 document.querySelectorAll(".velocidad").forEach(btn=>{
   btn.onclick=()=>{
-    secCada=parseFloat(btn.dataset.seg);secRestante=60;secIndice=0;secCuenta=0;secPausa=false;
+    secCada=parseFloat(btn.dataset.seg);secRestante=35;secIndice=0;secCuenta=0;secPausa=false;
     detenerSec();pausaBtn.disabled=false;mostrarMov();pintarSec();
     secTimer=setInterval(()=>{
       if(secPausa)return;
       secRestante-=0.25;secCuenta+=0.25;
-      if(secRestante<=0){secRestante=0;pintarSec();detenerSec("¡Terminaste el minuto! Muy bien.");return;}
+      if(secRestante<=0){secRestante=0;pintarSec();detenerSec("¡Terminaron los 35 segundos! Muy bien.");return;}
       if(secCuenta>=secCada){secCuenta=0;mostrarMov();}
       pintarSec();
     },250);
