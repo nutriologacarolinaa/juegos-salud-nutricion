@@ -149,7 +149,7 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 </section>
 <section class="actividad movimiento">
 <h2><span class="num">2</span>Secuencia de movimientos · 1 minuto</h2>
-<p class="intro">Sigue la secuencia con tu cuerpo: arriba, abajo, salto, me agacho, esquí y baile. Elige la velocidad y a movernos durante 1 minuto, con espacio libre alrededor.</p>
+<p class="intro">Sigue la secuencia con tu cuerpo: arriba, abajo, brinca, a un lado y al otro lado. Elige la velocidad y a movernos durante 1 minuto, con espacio libre alrededor.</p>
 <div class="acciones">
 <button class="btn verde velocidad" data-seg="3">Lenta</button>
 <button class="btn azul velocidad" data-seg="2">Media</button>
@@ -242,7 +242,7 @@ function nuevoMemorama(){
 }
 nuevoMemorama();
 
-const SECUENCIA=[["arriba","¡Arriba!"],["abajo","¡Abajo!"],["salto","¡Salto!"],["agacho","¡Me agacho!"],["esqui","¡Esquí!"],["baile","¡Baile!"]];
+const SECUENCIA=[["arriba","¡Arriba!"],["abajo","¡Abajo!"],["salto","¡Brinca!"],["esqui","¡A un lado!"],["esqui","¡Al otro lado!"],["agacho","¡Me agacho!"]];
 let secTimer=null, secPausa=false, secRestante=60, secIndice=0, secCada=4, secCuenta=0;
 const movEl=document.getElementById("movSecuencia"), dibEl=document.getElementById("dibujoSecuencia"),
  tiempoEl=document.getElementById("tiempoSecuencia"), barraEl=document.getElementById("barraSecuencia"),
