@@ -140,7 +140,7 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 <body>
 <div class="papel" aria-hidden="true"></div>
 <main class="wrap">
-<a class="back" href="taller.html">← Volver a los juegos del taller</a><header class="hero"><span class="kicker">Juego 3 · Actividad física</span><h1>A movernos <span class="rosa">jugando</span></h1><p class="lead">Dos actividades para reforzar y aprender, sin competencia: un memorama de ejercicios y una secuencia de movimientos de 1 minuto.</p></header><nav class="subnav" aria-label="Juegos del taller"><a href="taller-plato.html" class="">🥗 Plato</a><a href="taller-habitos.html" class="">🌈 Hábitos</a><a href="taller-movimiento.html" class="actual">🤸 Movimiento</a><a href="taller-quiz.html" class="">⭐ Mini quiz</a><a href="taller-constancia.html" class="">🏅 Constancia</a></nav>
+<a class="back" href="taller.html">← Volver a los juegos del taller</a><header class="hero"><span class="kicker">Juego 3 · Actividad física</span><h1>A movernos <span class="rosa">jugando</span></h1><p class="lead">Dos actividades para reforzar y aprender, sin competencia: un memorama de ejercicios y una secuencia de movimientos de 30 segundos.</p></header><nav class="subnav" aria-label="Juegos del taller"><a href="taller-plato.html" class="">🥗 Plato</a><a href="taller-habitos.html" class="">🌈 Hábitos</a><a href="taller-movimiento.html" class="actual">🤸 Movimiento</a><a href="taller-quiz.html" class="">⭐ Mini quiz</a><a href="taller-constancia.html" class="">🏅 Constancia</a></nav>
 <section class="actividad movimiento">
 <h2><span class="num">1</span>Memorama de ejercicios</h2>
 <p class="intro">Voltea dos cartas: una tiene el <strong>dibujo</strong> y la otra el <strong>nombre</strong> de la actividad, como fútbol o natación. Son 10 parejas. Sin prisa y sin competencia: es para reforzar y aprender. Se juega <strong>una sola vez</strong> para registrar tu tiempo real: al terminar, enséñale tu pantalla a la nutrióloga.</p>
@@ -148,8 +148,8 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 <p class="mensaje" id="mensajeMemorama">Parejas encontradas: 0 de 10</p>
 </section>
 <section class="actividad movimiento">
-<h2><span class="num">2</span>Secuencia de movimientos · 1 minuto</h2>
-<p class="intro">Sigue la secuencia con tu cuerpo: arriba, abajo, brinca, a un lado y al otro lado. Elige la velocidad y a movernos durante 1 minuto, con espacio libre alrededor.</p>
+<h2><span class="num">2</span>Secuencia de movimientos · 30 segundos</h2>
+<p class="intro">Sigue la secuencia con tu cuerpo: arriba, abajo, brinco y toco mi cabeza, a un lado y al otro lado. Elige la velocidad y a movernos durante 30 segundos, con espacio libre alrededor.</p>
 <div class="acciones">
 <button class="btn verde velocidad" data-seg="3">Lenta</button>
 <button class="btn azul velocidad" data-seg="2">Media</button>
@@ -158,7 +158,7 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 <div class="secuencia-pantalla">
 <div id="dibujoSecuencia"></div>
 <p class="mov" id="movSecuencia">Elige una velocidad para empezar</p>
-<p id="tiempoSecuencia" style="font-weight:800">1:00</p>
+<p id="tiempoSecuencia" style="font-weight:800">0:30</p>
 <div class="barra"><i id="barraSecuencia"></i></div>
 <div class="acciones"><button class="btn secundario" id="pausarSecuencia" disabled>Pausa</button></div>
 </div>
@@ -242,8 +242,8 @@ function nuevoMemorama(){
 }
 nuevoMemorama();
 
-const SECUENCIA=[["arriba","¡Arriba!"],["abajo","¡Abajo!"],["salto","¡Brinca!"],["esqui","¡A un lado!"],["esqui","¡Al otro lado!"],["agacho","¡Me agacho!"]];
-let secTimer=null, secPausa=false, secRestante=60, secIndice=0, secCada=4, secCuenta=0;
+const SECUENCIA=[["arriba","¡Arriba!"],["abajo","¡Abajo!"],["salto","¡Brinco y toco mi cabeza!"],["baile","¡A un lado!"],["baile","¡Al otro lado!"],["agacho","¡Me agacho!"]];
+let secTimer=null, secPausa=false, secRestante=30, secIndice=0, secCada=4, secCuenta=0;
 const movEl=document.getElementById("movSecuencia"), dibEl=document.getElementById("dibujoSecuencia"),
  tiempoEl=document.getElementById("tiempoSecuencia"), barraEl=document.getElementById("barraSecuencia"),
  pausaBtn=document.getElementById("pausarSecuencia");
@@ -253,7 +253,7 @@ function mostrarMov(){
 }
 function pintarSec(){
   tiempoEl.textContent=tiempoTexto(Math.ceil(secRestante));
-  barraEl.style.width=((60-secRestante)/60*100)+"%";
+  barraEl.style.width=((30-secRestante)/30*100)+"%";
 }
 function detenerSec(texto){
   clearInterval(secTimer);secTimer=null;pausaBtn.disabled=true;pausaBtn.textContent="Pausa";
@@ -261,7 +261,7 @@ function detenerSec(texto){
 }
 document.querySelectorAll(".velocidad").forEach(btn=>{
   btn.onclick=()=>{
-    secCada=parseFloat(btn.dataset.seg);secRestante=60;secIndice=0;secCuenta=0;secPausa=false;
+    secCada=parseFloat(btn.dataset.seg);secRestante=30;secIndice=0;secCuenta=0;secPausa=false;
     detenerSec();pausaBtn.disabled=false;mostrarMov();pintarSec();
     secTimer=setInterval(()=>{
       if(secPausa)return;
