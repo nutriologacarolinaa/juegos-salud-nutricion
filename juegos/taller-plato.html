@@ -137,5 +137,22 @@ footer a{color:#a63d5c;font-weight:800;text-decoration:none}
   <p><strong>Dulce Carolina Abarca Martínez</strong> · Nutrióloga clínica</p>
   <p><a href="https://www.instagram.com/nutriologacarolinaa">@nutriologacarolinaa</a> · <a href="https://wa.me/5219982691057">WhatsApp 998 269 1057</a></p>
   <p>Información general para aprender jugando. No sustituye una consulta.</p>
-</footer></body>
+</footer><script>
+/* Modo solo-taller (?solo=1): volver y subnav se quedan dentro del taller, sin regresar al inicio. Sin el parámetro, la página se comporta como siempre. */
+(function(){try{
+  if(new URLSearchParams(location.search).get('solo')!=='1')return;
+  document.querySelectorAll('a[href]').forEach(function(a){
+    var h=a.getAttribute('href'); if(!h)return;
+    if(h==='taller.html'||h.indexOf('taller.html#')===0){a.setAttribute('href','taller-solo.html');}
+    else if(/^taller-[a-z-]+\.html$/.test(h)){a.setAttribute('href',h+'?solo=1');}
+    else if(h.indexOf('plato-ninos.html')===0){a.setAttribute('href',h+(h.indexOf('?')>-1?'&':'?')+'solo=1');}
+    else if(h.indexOf('index.html')>-1){a.setAttribute('href','taller-solo.html');}
+  });
+  document.querySelectorAll('iframe[src]').forEach(function(f){
+    var s=f.getAttribute('src');
+    if(s&&s.indexOf('plato-ninos.html')===0){f.setAttribute('src',s+(s.indexOf('?')>-1?'&':'?')+'solo=1');}
+  });
+}catch(e){}})();
+</script>
+</body>
 </html>

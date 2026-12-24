@@ -179,5 +179,22 @@ document.getElementById("generar").onclick=generar;
 document.getElementById("nombreNino").addEventListener("input",()=>{const n=document.getElementById("nombreNino").value.trim();document.getElementById("nombreConstancia").textContent=n||"Tu nombre aquí";});
 document.getElementById("imprimir").onclick=()=>{generar();setTimeout(()=>window.print(),350);};
 </script>
+<script>
+/* Modo solo-taller (?solo=1): volver y subnav se quedan dentro del taller, sin regresar al inicio. Sin el parámetro, la página se comporta como siempre. */
+(function(){try{
+  if(new URLSearchParams(location.search).get('solo')!=='1')return;
+  document.querySelectorAll('a[href]').forEach(function(a){
+    var h=a.getAttribute('href'); if(!h)return;
+    if(h==='taller.html'||h.indexOf('taller.html#')===0){a.setAttribute('href','taller-solo.html#presencial');}
+    else if(/^taller-[a-z-]+\.html$/.test(h)){a.setAttribute('href',h+'?solo=1');}
+    else if(h.indexOf('plato-ninos.html')===0){a.setAttribute('href',h+(h.indexOf('?')>-1?'&':'?')+'solo=1');}
+    else if(h.indexOf('index.html')>-1){a.setAttribute('href','taller-solo.html');}
+  });
+  document.querySelectorAll('iframe[src]').forEach(function(f){
+    var s=f.getAttribute('src');
+    if(s&&s.indexOf('plato-ninos.html')===0){f.setAttribute('src',s+(s.indexOf('?')>-1?'&':'?')+'solo=1');}
+  });
+}catch(e){}})();
+</script>
 </body>
 </html>
