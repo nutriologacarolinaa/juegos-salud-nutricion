@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tu microbiota</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:Verdana,system-ui,sans-serif;background:linear-gradient(180deg,#fff3d6,#e3f6ff 55%,#e9fbe7);color:#243b53}
-header,main{max-width:980px;margin:auto;padding:14px}h1{text-align:center;color:#d6336c;margin:6px}
+*{box-sizing:border-box}body{margin:0;font-family:Verdana,system-ui,sans-serif;background:radial-gradient(circle at 15% 0,#ffe3ec 0,transparent 34%),radial-gradient(circle at 88% 8%,#d3f9d8 0,transparent 36%),linear-gradient(180deg,#fff8e7,#e7f5ff 55%,#e9fbe7);color:#243b53}
+header,main{max-width:980px;margin:auto;padding:14px}h1{text-align:center;color:#c2255c;margin:6px;font-size:2.2rem;text-shadow:0 3px 0 #ffd6e7;letter-spacing:.5px}
 .mision{text-align:center;background:#fff;border:3px solid #f0b22c;border-radius:22px;padding:12px;max-width:660px;margin:auto;box-shadow:0 10px 26px rgba(0,0,0,.08)}
 #contador{font-size:1.35rem;margin:8px}
 .escena{position:relative;max-width:620px;margin:14px auto;background:linear-gradient(180deg,#8fd8ff,#dff6ff 45%,#fff3cf 78%);border-radius:34px;overflow:hidden;box-shadow:0 18px 42px rgba(0,0,0,.16);border:4px solid #fff}
@@ -28,7 +28,7 @@ header,main{max-width:980px;margin:auto;padding:14px}h1{text-align:center;color:
 .barra div{height:100%;width:50%;background:linear-gradient(90deg,#e24848,#f0b22c,#4aa05e);transition:width .8s;border-radius:99px}
 #estado{text-align:center;font-weight:900;font-size:1.15rem}
 .alimentos{display:grid;grid-template-columns:repeat(auto-fit,minmax(116px,1fr));gap:12px}
-.alimento{border:3px solid #ffd6e7;background:#fff;border-radius:22px;padding:10px;font-weight:800;cursor:pointer;transition:.15s}
+.alimento{border:3px solid #ffd6e7;background:linear-gradient(180deg,#fff,#fff5f8);border-radius:24px;padding:12px;font-weight:900;cursor:pointer;transition:.15s;box-shadow:0 8px 18px rgba(194,37,92,.10)}
 .alimento:hover:not(:disabled){transform:translateY(-5px) scale(1.04);box-shadow:0 12px 24px rgba(0,0,0,.14)}
 .alimento:disabled{opacity:.45;cursor:default}
 .alimento img{width:84px;height:84px;object-fit:contain;display:block;margin:auto}.emoji{font-size:62px;display:block}
@@ -58,22 +58,37 @@ header,main{max-width:980px;margin:auto;padding:14px}h1{text-align:center;color:
 <linearGradient id="pelo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6b4226"/><stop offset="100%" stop-color="#3c2415"/></linearGradient>
 </defs>
 <circle cx="92" cy="86" r="42" fill="#ffe066"/><circle cx="92" cy="86" r="58" fill="#ffe066" opacity=".28"/><circle cx="508" cy="74" r="30" fill="#fff" opacity=".9"/><ellipse cx="470" cy="86" rx="52" ry="26" fill="#fff" opacity=".9"/>
- <g id="cuerpo">
+ <g>
+ <circle cx="508" cy="74" r="30" fill="#fff"/><ellipse cx="470" cy="86" rx="58" ry="28" fill="#fff"/><ellipse cx="132" cy="70" rx="54" ry="24" fill="#fff" opacity=".92"/>
+ <path d="M28 620 Q60 430 44 300" stroke="#7a4a21" stroke-width="26" fill="none" stroke-linecap="round"/>
+ <circle cx="52" cy="262" r="72" fill="#69b84d"/><circle cx="112" cy="292" r="52" fill="#7ecb57"/><circle cx="6" cy="306" r="46" fill="#5aa843"/>
+ <circle cx="548" cy="300" r="58" fill="#69b84d"/><circle cx="500" cy="330" r="42" fill="#7ecb57"/>
+ <g fill="#ff8fab"><circle cx="70" cy="560" r="8"/><circle cx="118" cy="592" r="7"/><circle cx="492" cy="566" r="8"/><circle cx="536" cy="596" r="7"/></g>
+ <g fill="#ffd166"><circle cx="92" cy="584" r="6"/><circle cx="516" cy="590" r="6"/></g>
+ <path d="M0 560 Q150 520 300 552 T600 548 V620 H0Z" fill="#8ed45f"/>
+ <path d="M0 586 Q180 552 360 580 T600 576 V620 H0Z" fill="#74c94e"/>
+</g><g id="cuerpo">
   <ellipse cx="300" cy="586" rx="138" ry="24" fill="rgba(0,0,0,.13)"/>
   <path d="M252 500 L244 566" stroke="#3570b3" stroke-width="42" stroke-linecap="round"/>
   <path d="M348 500 L356 566" stroke="#3570b3" stroke-width="42" stroke-linecap="round"/>
-  <ellipse cx="232" cy="578" rx="42" ry="17" fill="#e24848"/><ellipse cx="368" cy="578" rx="42" ry="17" fill="#e24848"/>
+  <ellipse cx="232" cy="578" rx="44" ry="18" fill="#e24848"/><ellipse cx="368" cy="578" rx="44" ry="18" fill="#e24848"/>
+<path d="M192 586 Q232 598 272 586 M328 586 Q368 598 408 586" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M216 566 L248 566 M352 566 L384 566" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
   <g id="brazoIzq"><path d="M202 326 Q132 300 112 228" stroke="#eda26e" stroke-width="34" fill="none" stroke-linecap="round"/><circle cx="110" cy="220" r="25" fill="url(#piel)"/><path d="M206 306 Q168 292 148 258" stroke="#ffc93c" stroke-width="46" fill="none" stroke-linecap="round"/></g>
   <path d="M196 300 Q300 262 404 300 L424 500 Q300 536 176 500 Z" fill="url(#playera)"/>
   <path d="M196 300 Q300 262 404 300 L410 352 Q300 322 190 352 Z" fill="#ffb020"/>
-  <ellipse id="pancita" cx="300" cy="430" rx="96" ry="82" fill="url(#panza)" stroke="#f0b22c" stroke-width="7"/>
+  <path d="M252 286 Q300 312 348 286 L338 268 Q300 288 262 268Z" fill="#f08c00"/>
+<path d="M196 452 Q300 486 404 452 L410 500 Q300 536 190 500Z" fill="#ffb020" opacity=".55"/>
+<rect x="356" y="330" width="42" height="36" rx="8" fill="#ffd43b" stroke="#f08c00" stroke-width="4"/>
+<ellipse id="pancita" cx="300" cy="430" rx="96" ry="82" fill="url(#panza)" stroke="#f0b22c" stroke-width="7"/>
   <g id="bacterias"></g>
   <g id="brazoDer"><path d="M398 326 Q472 356 492 432" stroke="#eda26e" stroke-width="34" fill="none" stroke-linecap="round"/><path d="M394 306 Q438 322 458 356" stroke="#ffc93c" stroke-width="46" fill="none" stroke-linecap="round"/><circle id="mano" cx="494" cy="442" r="27" fill="url(#piel)"/></g>
   <circle cx="300" cy="178" r="112" fill="url(#piel)"/>
   <circle cx="190" cy="184" r="24" fill="url(#piel)"/><circle cx="410" cy="184" r="24" fill="url(#piel)"/>
   <circle cx="190" cy="184" r="11" fill="#e5986f"/><circle cx="410" cy="184" r="11" fill="#e5986f"/>
   <path d="M188 168 Q184 58 300 54 Q420 58 412 172 Q386 104 338 122 Q356 84 300 92 Q238 80 232 126 Q202 108 188 168Z" fill="url(#pelo)"/>
-  <path d="M232 148 Q258 136 282 148 M318 148 Q344 136 368 148" stroke="#4a2c1a" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path d="M224 104 Q268 72 330 82 M252 88 Q300 66 356 92" stroke="#8a5a33" stroke-width="9" fill="none" stroke-linecap="round" opacity=".8"/>
+<path d="M232 148 Q258 136 282 148 M318 148 Q344 136 368 148" stroke="#4a2c1a" stroke-width="8" fill="none" stroke-linecap="round"/>
   <g class="ojo"><ellipse cx="258" cy="180" rx="17" ry="22" fill="#fff"/><circle cx="258" cy="184" r="10" fill="#263238"/><circle cx="262" cy="179" r="3.5" fill="#fff"/></g>
   <g class="ojo"><ellipse cx="342" cy="180" rx="17" ry="22" fill="#fff"/><circle cx="342" cy="184" r="10" fill="#263238"/><circle cx="346" cy="179" r="3.5" fill="#fff"/></g>
   <path d="M300 196 Q292 216 306 220" stroke="#d98a5f" stroke-width="6" fill="none" stroke-linecap="round"/>
@@ -102,7 +117,7 @@ function caras(animo){
   <ellipse rx="30" ry="27" fill="${colores[i]}" stroke="#fff" stroke-width="3"/>${cejas}
   <circle cx="-10" cy="-3" r="4" fill="#333"/><circle cx="10" cy="-3" r="4" fill="#333"/>
   <path d="${boca}" stroke="#333" stroke-width="4" fill="none" stroke-linecap="round"/>
-  <circle cx="-17" cy="6" r="5" fill="#ffb3c1" opacity=".85"/><circle cx="17" cy="6" r="5" fill="#ffb3c1" opacity=".85"/>
+  <ellipse cx="-12" cy="-14" rx="10" ry="6" fill="#fff" opacity=".55"/><circle cx="-17" cy="6" r="5" fill="#ffb3c1" opacity=".85"/><circle cx="17" cy="6" r="5" fill="#ffb3c1" opacity=".85"/>
  </g>`).join('');
 }
 caras(0);
