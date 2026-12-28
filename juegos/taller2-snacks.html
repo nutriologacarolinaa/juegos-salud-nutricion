@@ -9,7 +9,10 @@
 .plato .dentro{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;max-width:78%}.plato img{width:86px;height:86px;object-fit:contain}
 .vaso{width:92px;height:140px;margin:10px auto 0;background:linear-gradient(180deg,#fff,#ffe9b8);border:4px solid #f0b22c;clip-path:polygon(0 0,100% 0,88% 100%,12% 100%);display:grid;place-items:center;font-weight:800;color:#8a5a00}
 .confeti{position:fixed;top:-10px;width:12px;height:18px;z-index:60;animation:caer 1.6s ease-in forwards}@keyframes caer{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}
-</style></head><body><main class="wrap">
+.reaccion{position:fixed;inset:0;display:grid;place-items:center;font-size:min(34vw,220px);z-index:70;pointer-events:none;animation:explotar 1.4s ease forwards}
+@keyframes explotar{0%{transform:scale(.2);opacity:0}35%{transform:scale(1.25);opacity:1}100%{transform:scale(1.1) translateY(-60px);opacity:0}}
+@keyframes brincar{0%,100%{transform:translateY(0)}35%{transform:translateY(-20px) scale(1.03)}70%{transform:translateY(0)}}
+.brinca{animation:brincar .8s ease 2}</style></head><body><main class="wrap">
 <a class="volver" href="taller2.html">← Volver al Taller 2</a><h1>🎒 Arma tu <span class="rosa">snack completo</span></h1>
 <p>Elige 3 alimentos. Un snack completo tiene <strong>un color</strong> (fruta o verdura), <strong>algo que te llene</strong> (proteína) y <strong>energía</strong> (cereal o grasa buena).</p>
 <section><div class="modos"><button id="modoEscuela" class="activo" onclick="modo('escuela')">🎒 Para la escuela</button><button id="modoTarde" onclick="modo('tarde')">🏠 Por la tarde en casa</button></div>
@@ -61,4 +64,10 @@ function sonidoBien(){[523,659,784,1047].forEach((f,i)=>tono(f,i*.11,.28))}
 function sonidoMal(){tono(240,0,.22);tono(200,.15,.28)}
 function confeti(){for(let i=0;i<50;i++){let c=document.createElement('div');c.className='confeti';c.style.left=Math.random()*100+'vw';c.style.background=['#e24848','#f0b22c','#4aa05e','#4287f5','#e678aa'][i%5];c.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),2300)}}
 pintarEscena();
+
+const _eval2=evaluar;evaluar=function(){_eval2();
+ if(elegidos.length==3){let tipos=new Set(elegidos.map(e=>e.t));
+  let d=document.createElement('div');d.className='reaccion';
+  d.textContent=tipos.size==3?'🏆':'🧩';document.body.appendChild(d);setTimeout(()=>d.remove(),1450);
+  let esc=document.getElementById('escena');esc.classList.remove('brinca');void esc.offsetWidth;esc.classList.add('brinca')}};
 </script></body></html>
