@@ -80,6 +80,22 @@
     @keyframes nutriaPulse{0%,100%{box-shadow:0 0 0 0 rgba(201,162,39,.35)}50%{box-shadow:0 0 0 6px rgba(201,162,39,0)}}
     @keyframes momentSlideIn{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
     @keyframes segPop{0%{transform:scale(1)}50%{transform:scale(1.28)}100%{transform:scale(1)}}
+  
+    /* === Mejora rápida: Pasaporte 11 sellitos + accesorios desbloqueables === */
+    .nutria-passport{background:#fffdf6;border:2.5px dashed #C9A227;border-radius:20px;padding:14px 16px;margin:14px 0 6px}
+    .nutria-passport h3{margin:0 0 4px;font-family:var(--font-display);font-size:1.15rem;color:#5a4300;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .nutria-passport p{margin:0 0 10px;font-size:.86rem;color:#6d5a68}
+    .passport-stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}
+    .stamp{aspect-ratio:1;border-radius:50%;border:2px dashed #d8c8be;background:#faf7f4;display:grid;place-items:center;font-size:1.35rem;color:#b8aa9e;position:relative;transition:transform .25s ease,background .25s ease,border-color .25s ease}
+    .stamp.is-stamped{border-style:solid;border-color:#2F5D33;background:#eef5ee;color:#2F5D33;box-shadow:0 4px 10px rgba(47,93,51,.15);animation:segPop .38s ease}
+    .stamp.is-tomorrow{border-style:solid;border-color:#C9A227;background:#fff8e1;color:#7a5b00}
+    .passport-acc{margin-top:12px;padding-top:10px;border-top:1.5px dotted #e6d8b5;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .acc-pill{background:#fff;border:2px solid #e6d8b5;border-radius:999px;padding:7px 14px;font:inherit;font-size:.86rem;font-weight:700;color:#6d5a68;cursor:pointer;display:inline-flex;align-items:center;gap:5px;min-height:42px}
+    .acc-pill.unlocked{border-color:#b83684;color:#7a1f56;background:#fdeef5}
+    .acc-pill.active{background:#b83684;color:#fff;border-color:#b83684}
+    .acc-pill:disabled{opacity:.55;cursor:default}
+    .nutria-acc-badge{display:none;position:absolute;top:12px;right:12px;z-index:2;background:rgba(255,255,255,.92);border:2px solid #b83684;color:#7a1f56;border-radius:999px;padding:5px 11px;font-weight:800;font-size:.82rem;box-shadow:0 4px 12px rgba(0,0,0,.10)}
+    .nutria-acc-badge.show{display:inline-flex;align-items:center;gap:4px}
   </style>
 </head>
 <body>
@@ -132,7 +148,7 @@
               <span class="bubble-n" aria-hidden="true">N</span>
               <p id="nutria-dice-texto"><strong>LA NUTRIA DICE</strong><br>¡Buenos días! Ya me puse mi batita. ¿Me acompañas en mi día?</p>
             </div>
-            <div class="nutria-scene-wrap"><span class="nutria-sky-badge" id="nutria-sky-badge" aria-hidden="true">☀️ Amanecer</span><div class="nutria-scene" id="nutria-scene" data-tod="morning" role="img" aria-label="La nutria despierta con su batita y su gorrito verde, junto al río, al amanecer">
+            <div class="nutria-scene-wrap"><span class="nutria-sky-badge" id="nutria-sky-badge" aria-hidden="true">☀️ Amanecer</span><span class="nutria-acc-badge" id="nutria-acc-badge" aria-hidden="true"></span><div class="nutria-scene" id="nutria-scene" data-tod="morning" role="img" aria-label="La nutria despierta con su batita y su gorrito verde, junto al río, al amanecer">
               <svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg">
                 <rect width="600" height="360" fill="#FDE3C8"/>
                 <circle cx="520" cy="52" r="30" fill="#F6C453"/>
@@ -189,6 +205,17 @@
               <span class="day-pill">Hábitos listos: <strong id="dia-habitos">0 de 11</strong></span>
               <span class="day-pill">Pasos hoy: <strong id="dia-pasos">0</strong></span>
               <span class="day-pill">Ánimo: <strong id="dia-animo">Despertando</strong></span>
+            </div>
+            <div class="nutria-passport" id="nutria-passport">
+              <h3>🛂 Pasaporte de sellitos <span id="passport-count" style="color:#2F5D33">(0/11)</span></h3>
+              <p>Cada hábito completado te regala un sellito. ¡Completa tu día para desbloquear un accesorio para tu nutria!</p>
+              <div class="passport-stamps" id="passport-stamps"></div>
+              <div class="passport-acc" id="passport-acc">
+                <span style="font-size:.82rem;font-weight:700;color:#5a4300">Premio del día:</span>
+                <button type="button" class="acc-pill" data-acc="batita" disabled>🔒 Batita brillante</button>
+                <button type="button" class="acc-pill" data-acc="lentes" disabled>🔒 Lentes de sol</button>
+                <button type="button" class="acc-pill" data-acc="termo" disabled>🔒 Termo arcoíris</button>
+              </div>
             </div>
           </div>
 
@@ -1001,5 +1028,92 @@
     renderMomento();
   })();
   </script>
+
+<script>
+(function(){
+  var KEY_P = "nutria_pasaporte_v1";
+  var ICONOS_P = ["☀️","💧","🥣","🤸","🍎","🍽️","👣","💧","🌙","🕯️","😴"];
+  var ACC_LABELS = { batita:"✨ Batita brillante", lentes:"😎 Lentes de sol", termo:"🌈 Termo arcoíris" };
+  var state = { dias: 0, unlocked: [], activeAcc: "" };
+  try { var raw = localStorage.getItem(KEY_P); if(raw) state = Object.assign(state, JSON.parse(raw)); } catch(e){}
+  function save(){ try{ localStorage.setItem(KEY_P, JSON.stringify(state)); }catch(e){} }
+
+  function renderAcc(){
+    var pills = document.querySelectorAll("#passport-acc .acc-pill");
+    var allDone = document.querySelectorAll("#nutria-linea li.done").length;
+    pills.forEach(function(p){
+      var id = p.getAttribute("data-acc");
+      var isU = state.unlocked.indexOf(id) !== -1;
+      p.disabled = !isU;
+      p.classList.toggle("unlocked", isU);
+      p.classList.toggle("active", state.activeAcc === id);
+      p.textContent = (isU ? ACC_LABELS[id] : ("🔒 " + ACC_LABELS[id].replace(/^.+?\s/, "")));
+    });
+    var badge = document.getElementById("nutria-acc-badge");
+    if(badge){
+      if(state.activeAcc && ACC_LABELS[state.activeAcc]){
+        badge.textContent = ACC_LABELS[state.activeAcc];
+        badge.classList.add("show");
+      } else {
+        badge.classList.remove("show");
+      }
+    }
+    var pc = document.getElementById("passport-count");
+    if(pc) pc.textContent = "(" + allDone + "/11)";
+  }
+
+  function renderStamps(){
+    var box = document.getElementById("passport-stamps");
+    var lis = document.querySelectorAll("#nutria-linea li");
+    if(!box || !lis.length) return;
+    var doneCount = 0;
+    box.innerHTML = Array.prototype.map.call(lis, function(li, i){
+      var done = li.classList.contains("done");
+      var skip = li.classList.contains("skipped");
+      if(done) doneCount++;
+      var cls = "stamp" + (done ? " is-stamped" : skip ? " is-tomorrow" : "");
+      var sym = done ? ICONOS_P[i] : skip ? "💛" : (i+1);
+      var lbl = done ? "Sellito listo" : skip ? "Para mañana" : "Momento " + (i+1);
+      return '<div class="' + cls + '" title="' + lbl + '">' + sym + '</div>';
+    }).join("");
+
+    // Unlock an accessory when the day reaches summary (all 11 visited)
+    var res = document.getElementById("nutria-resumen");
+    if(res && !res.classList.contains("hidden") && doneCount >= 5){
+      var order = ["batita","lentes","termo"];
+      var next = order.find(function(k){ return state.unlocked.indexOf(k) === -1; });
+      if(next){
+        state.unlocked.push(next);
+        state.activeAcc = next;
+        state.dias++;
+        save();
+      }
+    }
+    renderAcc();
+  }
+
+  document.addEventListener("click", function(e){
+    var p = e.target.closest("#passport-acc .acc-pill");
+    if(p && !p.disabled){
+      var id = p.getAttribute("data-acc");
+      state.activeAcc = state.activeAcc === id ? "" : id;
+      save();
+      renderAcc();
+    }
+  });
+
+  var linea = document.getElementById("nutria-linea");
+  if(linea){
+    var mo = new MutationObserver(renderStamps);
+    mo.observe(linea, { attributes: true, subtree: true, attributeFilter: ["class"] });
+  }
+  var resEl = document.getElementById("nutria-resumen");
+  if(resEl){
+    var mo2 = new MutationObserver(renderStamps);
+    mo2.observe(resEl, { attributes: true, attributeFilter: ["class"] });
+  }
+  renderStamps();
+})();
+</script>
 </body>
 </html>

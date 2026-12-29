@@ -1,11 +1,55 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>¿Hambre o antojo?</title><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;font-family:Poppins,sans-serif;background:linear-gradient(180deg,#fff7ec,#ffeef4);color:#3a2e3a}.wrap{max-width:900px;margin:auto;padding:18px 16px 60px}h1{font-family:"Baloo 2";font-size:clamp(2.2rem,7vw,3.6rem);margin:.2em 0}.rosa{color:#d6336c}.volver{color:#a63d5c;font-weight:800;text-decoration:none}section{background:#fff;border:3px solid #f3d9e2;border-radius:28px;padding:22px;margin:20px 0}button{font:inherit;font-weight:800;border:0;border-radius:16px;padding:12px 16px;cursor:pointer;background:#f3e8ee}.msg{font-weight:700;min-height:1.6em}footer{text-align:center;color:#6d5a68}.situacion{font-size:1.4rem;font-weight:700;background:#fff8ec;border:3px dashed #f0b22c;border-radius:22px;padding:24px;text-align:center}.dibujo{font-size:5rem;text-align:center}.opciones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.opciones button{font-size:1.25rem;padding:18px}.correcto{background:#d9f2dc!important;box-shadow:0 0 0 4px #4aa05e,0 0 30px #7ed491}.mal{background:#ffe1e1!important;box-shadow:0 0 0 4px #e24848}.confeti{position:fixed;top:-10px;width:12px;height:18px;z-index:60;animation:caer 1.6s ease-in forwards}@keyframes caer{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}.situacion{box-shadow:0 12px 30px rgba(240,162,44,.25)}section{background:linear-gradient(180deg,#fff,#fff8ec)}.reaccion{position:fixed;inset:0;display:grid;place-items:center;font-size:min(34vw,220px);z-index:70;pointer-events:none;animation:explotar 1.4s ease forwards}
 @keyframes explotar{0%{transform:scale(.2);opacity:0}35%{transform:scale(1.25);opacity:1}100%{transform:scale(1.1) translateY(-60px);opacity:0}}
 @keyframes temblar{0%,100%{transform:translateX(0)}25%{transform:translateX(-12px)}50%{transform:translateX(12px)}75%{transform:translateX(-8px)}}
-.tiembla{animation:temblar .55s ease 2}.opciones button{min-height:60px}.voz-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 4px}.voz-btn{background:#fff;border:2px solid #d6336c;color:#a63d5c;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;font-size:.92rem;min-height:46px;cursor:pointer}.voz-btn[aria-pressed="false"]{border-color:#ccc;color:#666}</style></head><body><main class="wrap">
+.tiembla{animation:temblar .55s ease 2}.opciones button{min-height:60px}.voz-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 4px}.voz-btn{background:#fff;border:2px solid #d6336c;color:#a63d5c;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;font-size:.92rem;min-height:46px;cursor:pointer}.voz-btn[aria-pressed="false"]{border-color:#ccc;color:#666}
+/* === Mejora rápida: Pancita y Boquita + niveles Fácil / Reto === */
+.niveles-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px}
+.nivel-btn{background:#fff;border:2px solid #f0b22c;color:#5a4300;border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;font-size:.92rem;min-height:46px;cursor:pointer}
+.nivel-btn.activo{background:#f0b22c;color:#3a2400}
+.personajes-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0 14px}
+.pj-btn{background:#fffdf6;border:3px solid #f3d9e2;border-radius:24px;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;min-height:142px}
+.pj-btn:hover:not(:disabled){transform:translateY(-3px)}
+.pj-btn--hambre{border-color:#9ad1a3;background:#f3fbf4}
+.pj-btn--antojo{border-color:#f2a7c3;background:#fff4f8}
+.pj-btn strong{font-size:1.1rem;color:#3a2e3a}
+.pj-btn small{font-size:.82rem;color:#6d5a68;font-weight:600}
+.pj-btn svg{width:76px;height:76px}
+.pj-hop{animation:pjHop .45s ease}
+.insignia-final{display:inline-block;background:#fff8ec;border:3px solid #f0b22c;color:#5a4300;border-radius:999px;padding:8px 18px;font-weight:800;margin:10px 0}
+@keyframes pjHop{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-10px) scale(1.06)}}
+</style></head><body><main class="wrap">
 <a class="volver" href="taller2.html">← Volver al Taller 2</a><h1>🍦 ¿Hambre o <span class="rosa">antojo?</span></h1>
 <p>Lee la situación y elige. Hambre de pancita: la pancita pide comida. Antojo de boca: la boca quiere un sabor.</p>
 <section><p><strong id="contador"></strong></p><div class="voz-bar"><button type="button" class="voz-btn" id="btnLeerHambre">▶️ Leer situación</button><button type="button" class="voz-btn" id="btnVozHambre" aria-pressed="true">🗣️ Voz: sí</button></div><div class="dibujo" id="dibujo"></div><div class="situacion" id="situacion"></div>
-<div class="opciones"><button id="btnHambre" onclick="responder('hambre')">Hambre de pancita</button><button id="btnAntojo" onclick="responder('antojo')">Antojo de boca</button></div>
+<div class="niveles-bar" role="group" aria-label="Elegir nivel">
+  <button type="button" class="nivel-btn" id="nivFacil">🌱 Fácil (6–7 años · 5)</button>
+  <button type="button" class="nivel-btn activo" id="nivReto">⭐ Reto (8–10 años · 10)</button>
+</div>
+<div class="personajes-row">
+  <button type="button" class="pj-btn pj-btn--hambre" id="btnHambre" onclick="responder('hambre')">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="54" r="36" fill="#BFE6C5" stroke="#4AA05E" stroke-width="5"/>
+      <circle cx="38" cy="48" r="4.5" fill="#2E3A2F"/><circle cx="62" cy="48" r="4.5" fill="#2E3A2F"/>
+      <circle cx="36.5" cy="46" r="1.5" fill="#fff"/><circle cx="60.5" cy="46" r="1.5" fill="#fff"/>
+      <path d="M38 62 Q50 72 62 62" stroke="#2E3A2F" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M18 32 Q24 22 32 26" stroke="#4AA05E" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M82 32 Q76 22 68 26" stroke="#4AA05E" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg>
+    <strong>Pancita</strong>
+    <small>Hambre de pancita</small>
+  </button>
+  <button type="button" class="pj-btn pj-btn--antojo" id="btnAntojo" onclick="responder('antojo')">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="36" fill="#FBDCE8" stroke="#D6336C" stroke-width="5"/>
+      <circle cx="37" cy="42" r="4.5" fill="#3A2E3A"/><circle cx="63" cy="42" r="4.5" fill="#3A2E3A"/>
+      <circle cx="35.5" cy="40" r="1.5" fill="#fff"/><circle cx="61.5" cy="40" r="1.5" fill="#fff"/>
+      <path d="M30 56 Q50 78 70 56 Q50 64 30 56 Z" fill="#E678AA" stroke="#A63D5C" stroke-width="3" stroke-linejoin="round"/>
+      <circle cx="26" cy="54" r="5" fill="#F2A7C3" opacity="0.8"/><circle cx="74" cy="54" r="5" fill="#F2A7C3" opacity="0.8"/>
+    </svg>
+    <strong>Boquita</strong>
+    <small>Antojo de boca</small>
+  </button>
+</div>
 <p class="msg" id="msg"></p><button id="btnSig" onclick="avanzar()" style="display:none;background:#4aa05e;color:#fff">Siguiente situación →</button></section>
 <footer><p><strong>Dulce Carolina Abarca Martínez</strong> · Nutrióloga clínica · @nutriologacarolinaa</p></footer></main><script>
 const S=[
@@ -66,6 +110,71 @@ const _resp2=responder;responder=function(r){let antes=aciertos;_resp2(r);
   if (bv) bv.onclick = function(){ _vozActiva = !_vozActiva; bv.setAttribute("aria-pressed", String(_vozActiva)); bv.textContent = _vozActiva ? "🗣️ Voz: sí" : "🤐 Voz: no"; if (!_vozActiva && "speechSynthesis" in window) window.speechSynthesis.cancel(); };
   var sig = document.getElementById("btnSig");
   if (sig) sig.addEventListener("click", function(){ setTimeout(leerSit, 250); });
+})();
+</script>
+
+<script>
+(function(){
+  var totalNivel = 10;
+  function actualizarTexto(){
+    if(idx < totalNivel) contador.textContent = "Situación " + (idx+1) + " de " + totalNivel + " · Aciertos: " + aciertos;
+  }
+  function setNivel(n){
+    totalNivel = n;
+    document.getElementById("nivFacil").classList.toggle("activo", n === 5);
+    document.getElementById("nivReto").classList.toggle("activo", n === 10);
+    idx = 0; aciertos = 0;
+    mostrar();
+    actualizarTexto();
+  }
+  document.getElementById("nivFacil")?.addEventListener("click", function(){ setNivel(5); });
+  document.getElementById("nivReto")?.addEventListener("click", function(){ setNivel(10); });
+
+  function sfxPancita(){
+    if(typeof tono !== "function") return;
+    tono(130, 0, 0.14); tono(110, 0.1, 0.18); tono(145, 0.22, 0.14);
+  }
+  function sfxBoquita(){
+    if(typeof tono !== "function") return;
+    tono(784, 0, 0.14); tono(988, 0.08, 0.2);
+  }
+
+  var _prevAvanzar = avanzar;
+  avanzar = function(){
+    idx++;
+    if(idx >= totalNivel){
+      dibujo.textContent = "🎉";
+      situacion.textContent = "¡Terminaste! Acertaste " + aciertos + " de " + totalNivel + ".";
+      contador.textContent = "";
+      msg.innerHTML = '<span class="insignia-final">🏅 Experto en escuchar mi cuerpo</span><br>Recuerda: si es hambre, comemos. Si es antojo, también se vale a veces: primero agua, esperamos un poquito y decidimos.';
+      btnSig.style.display = "none";
+      [btnHambre, btnAntojo].forEach(function(b){ b.disabled = true; });
+      if(typeof confeti === "function") confeti();
+      return;
+    }
+    mostrar();
+    actualizarTexto();
+    btnSig.textContent = idx === totalNivel - 1 ? "Ver mi resultado" : "Siguiente situación →";
+  };
+
+  var _prevMostrar = mostrar;
+  mostrar = function(){
+    _prevMostrar();
+    actualizarTexto();
+  };
+
+  document.getElementById("btnHambre")?.addEventListener("click", function(){
+    this.classList.remove("pj-hop"); void this.offsetWidth; this.classList.add("pj-hop");
+    sfxPancita();
+    setTimeout(actualizarTexto, 30);
+  });
+  document.getElementById("btnAntojo")?.addEventListener("click", function(){
+    this.classList.remove("pj-hop"); void this.offsetWidth; this.classList.add("pj-hop");
+    sfxBoquita();
+    setTimeout(actualizarTexto, 30);
+  });
+
+  actualizarTexto();
 })();
 </script>
 </body></html>
