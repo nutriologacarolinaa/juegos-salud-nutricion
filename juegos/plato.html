@@ -433,10 +433,12 @@ footer b{color:var(--ink)}
       <nav class="site-nav" id="menu-principal" aria-label="Menú principal">
         <ul>
           <li><a href="../index.html">Inicio</a></li>
-          <li><a href="plato.html" aria-current="page">Arma tu plato</a></li>
+          <li><a href="plato.html" aria-current="page">Plato</a></li>
+          <li><a href="plato-ninos.html">Niños</a></li>
           <li><a href="semaforo.html">Semáforo</a></li>
-          <li><a href="nutria.html">La nutria</a></li>
-          <li><a href="../beber.html">B.E.B.E.R.</a></li>
+          <li><a href="nutria.html">Nutria</a></li>
+          <li><a href="taller.html">Taller</a></li>
+          <li><a href="laboratorio.html">Laboratorio</a></li>
           <li><a href="../contacto.html">Contacto</a></li>
         </ul>
       </nav>
@@ -907,7 +909,7 @@ var LEVELS=[
   {pts:0,icon:'🌱',name:'Semilla'},
   {pts:120,icon:'🌿',name:'Brote'},
   {pts:300,icon:'★',name:'Cocina en marcha'},
-  {pts:550,icon:'✦',name:'Chef saludable'},
+  {pts:550,icon:'⭐',name:'Chef saludable'},
   {pts:900,icon:'⭐',name:'Estrella de la cocina'}
 ];
 var BADGES=[
@@ -1122,7 +1124,7 @@ function buildCatalog(){
         +'<span class="name">'+f.n+'</span>'
         +'<span class="portion">1 equivalente: '+f.por+'</span>'
         +'<span class="meta">'+SUBS[f.sub].label+': '+f.k+' kcal · '+f.p+' g proteína · '+f.g+' g grasa · '+f.hc+' g de carbohidratos</span>'
-        +(PLUS[f.img]?'<span class="plus">✦ '+PLUS[f.img]+'</span>':'')
+        +(PLUS[f.img]?'<span class="plus"><svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true" style="vertical-align:-1px;margin-right:3px;fill:currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>'+PLUS[f.img]+'</span>':'')
         +'<span class="stepper"><button type="button" class="step-minus" data-step="-1" aria-label="Quitar una porción de '+f.n+'">−</button><span class="step-count">×1</span><button type="button" class="step-plus" data-step="1" aria-label="Agregar otra porción de '+f.n+'">＋</button></span>'
         +'<span class="step-hint">¿Quieres más porciones? Toca ＋</span></div>';
     }).join('');

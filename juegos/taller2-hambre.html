@@ -22,7 +22,7 @@ const S=[
 let idx=0,aciertos=0;
 function mostrar(){contador.textContent=`Situación ${idx+1} de 10 · Aciertos: ${aciertos}`;dibujo.textContent=S[idx][0];situacion.textContent=S[idx][1];msg.textContent='';btnSig.style.display='none';[btnHambre,btnAntojo].forEach(b=>{b.className='';b.disabled=false})}
 function responder(r){const btn=r=='hambre'?btnHambre:btnAntojo;
- if(r==S[idx][2]){btn.className='correcto';aciertos++;msg.textContent='✨ ¡Correcto! '+S[idx][3];[btnHambre,btnAntojo].forEach(b=>b.disabled=true);btnSig.style.display='inline-block';btnSig.textContent=idx==9?'Ver mi resultado':'Siguiente situación →'}
+ if(r==S[idx][2]){btn.className='correcto';aciertos++;contador.textContent=`Situación ${idx+1} de 10 · Aciertos: ${aciertos}`;msg.textContent='✨ ¡Correcto! '+S[idx][3];[btnHambre,btnAntojo].forEach(b=>b.disabled=true);btnSig.style.display='inline-block';btnSig.textContent=idx==9?'Ver mi resultado':'Siguiente situación →'}
  else{btn.className='mal';msg.textContent='Inténtalo de nuevo 💚 Piensa: ¿lo pide tu pancita o tu boca?';setTimeout(()=>btn.className='',900)}}
 function avanzar(){idx++;if(idx>=10){dibujo.textContent='🎉';situacion.textContent=`¡Terminaste! Acertaste ${aciertos} de 10.`;contador.textContent='';msg.textContent='Recuerda: si es hambre, comemos. Si es antojo, también se vale a veces: primero agua, esperamos un poquito y decidimos.';btnSig.style.display='none';[btnHambre,btnAntojo].forEach(b=>b.disabled=true);return}mostrar()}
 

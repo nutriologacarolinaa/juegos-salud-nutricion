@@ -10,6 +10,21 @@
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/juegos.css">
+  <style>
+    .nutria-audio-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px}
+    .nutria-audio-btn{background:#fff;border:2px solid #7A9B7E;color:#2F5D33;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;box-shadow:0 4px 12px rgba(47,93,51,.08);transition:transform .12s ease,background .15s ease}
+    .nutria-audio-btn:hover{background:#EEF5EE;transform:translateY(-1px)}
+    .nutria-audio-btn[aria-pressed="false"]{border-color:#d8c8be;color:#6d5a68;background:#faf7f4}
+    .nutria-react-burst{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+    .nutria-react-pop{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.4);font-size:3.2rem;opacity:0;animation:nutriaPop 1.05s ease forwards;filter:drop-shadow(0 6px 12px rgba(0,0,0,.14))}
+    .nutria-react-chip{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#2F5D33;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:.96rem;box-shadow:0 10px 26px rgba(47,93,51,.28);opacity:0;z-index:81;pointer-events:none;max-width:calc(100vw - 32px);text-align:center;animation:nutriaToast 1.6s ease forwards}
+    .nutria-react-chip--gentle{background:#7B5E52}
+    .nutria-player-inner.nutria-hop{animation:nutriaHop .45s ease}
+    .nutria-bubble p{transition:opacity .2s ease}
+    @keyframes nutriaPop{0%{transform:translate(-50%,-50%) scale(.35);opacity:0}30%{transform:translate(-50%,-55%) scale(1.22);opacity:1}100%{transform:translate(-50%,-115%) scale(1);opacity:0}}
+    @keyframes nutriaToast{0%{opacity:0;transform:translateX(-50%) translateY(16px)}18%{opacity:1;transform:translateX(-50%) translateY(0)}80%{opacity:1;transform:translateX(-50%) translateY(0)}100%{opacity:0;transform:translateX(-50%) translateY(-8px)}}
+    @keyframes nutriaHop{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-14px) scale(1.06)}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -26,10 +41,12 @@
       <nav class="site-nav" id="menu-principal" aria-label="Menú principal">
         <ul>
           <li><a href="../index.html">Inicio</a></li>
-          <li><a href="plato.html">Arma tu plato</a></li>
+          <li><a href="plato.html">Plato</a></li>
+          <li><a href="plato-ninos.html">Niños</a></li>
           <li><a href="semaforo.html">Semáforo</a></li>
-          <li><a href="nutria.html" aria-current="page">La nutria</a></li>
-          <li><a href="../beber.html">B.E.B.E.R.</a></li>
+          <li><a href="nutria.html" aria-current="page">Nutria</a></li>
+          <li><a href="taller.html">Taller</a></li>
+          <li><a href="laboratorio.html">Laboratorio</a></li>
           <li><a href="../contacto.html">Contacto</a></li>
         </ul>
       </nav>
@@ -42,6 +59,11 @@
         <h1>El día de la nutria 🦦</h1>
         <p class="lead">Acompaña a la nutria en sus 11 momentos del día: despertar, tomar agua, desayunar, moverse, comer, caminar, cenar y dormir. Cada pasito suma.</p>
         <p class="nutria-howto">🎮 <strong>Ahora la nutria se mueve:</strong> usa las flechas del teclado (← ↑ ↓ →) o los botones de abajo para llevarla hasta la opción y pulsa Enter para elegirla.</p>
+        <div class="nutria-audio-bar" role="group" aria-label="Controles de sonido y voz">
+          <button type="button" class="nutria-audio-btn" id="btn-sonido" aria-pressed="true">🔊 Sonido: sí</button>
+          <button type="button" class="nutria-audio-btn" id="btn-voz" aria-pressed="true">🗣️ Voz: sí</button>
+          <button type="button" class="nutria-audio-btn" id="btn-leer-ahora">▶️ Escuchar momento</button>
+        </div>
       </div>
       <div class="tip-box">
         <strong>Sin culpa:</strong> si un hábito se te pasa, lo marcas como “para mañana” y la nutria lo intenta al día siguiente. La constancia es lo que suma, no la perfección.
@@ -52,7 +74,7 @@
           <div class="nutria-scene-card">
             <div class="nutria-bubble">
               <span class="bubble-n" aria-hidden="true">N</span>
-              <p><strong>LA NUTRIA DICE</strong><br>¡Buenos días! Ya me puse mi batita. ¿Me acompañas en mi día?</p>
+              <p id="nutria-dice-texto"><strong>LA NUTRIA DICE</strong><br>¡Buenos días! Ya me puse mi batita. ¿Me acompañas en mi día?</p>
             </div>
             <div class="nutria-scene" role="img" aria-label="La nutria despierta con su batita y su gorrito verde, junto al río, al amanecer">
               <svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg">
@@ -118,7 +140,7 @@
             <h2>Los momentos de su día</h2>
             <p class="timeline-sub">En orden, como pasa un día de verdad. Lo que se pase queda anotado para mañana, sin regaños.</p>
             <ol class="timeline" id="nutria-linea"></ol>
-            <a class="timeline-restart" href="#" id="btn-reiniciar-dia">Empezar el día de nuevo ↺</a>
+            <a class="timeline-restart" href="#" id="btn-reiniciar-dia">Empezar el día de nuevo <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-3px;margin-left:3px"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></a>
           </div>
 
           <div class="nutria-detail">
@@ -634,6 +656,194 @@
       e.preventDefault();
       reiniciar();
       window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // ---------- Fase 1: Voz amable, sonidos suaves y reacciones visibles ----------
+    var sonidoOn = true;
+    var vozOn = true;
+    var AC = null;
+    var FRASES_NUTRIA = [
+      "¡Buenos días! Ya me puse mi batita. ¿Me acompañas en mi día?",
+      "Un sorbito de agua fresca para despertar mi cuerpecito.",
+      "¡Qué rico! Elige el desayuno que más se te antoje hoy.",
+      "Vamos a estirarnos y mover el cuerpo un poquito.",
+      "¡Hora de una colación rica para seguir con energía!",
+      "A comer tranquilo, saboreando cada bocado.",
+      "Cada pasito cuenta. ¡Vamos por 100 pasos juntos!",
+      "Otro vaso de agua para seguir contenta en la tarde.",
+      "Una cena rica y tranquila para descansar a gusto.",
+      "Apago pantallas y preparo todo para dormir rico.",
+      "¡Buenas noches! Descansar también es cuidarme."
+    ];
+    var EMOJI_REACCION = ["☀️","💧","🥣","🤸","🍎","🍽️","🐾","💧","🌙","🕯️","⭐"];
+
+    function getAC() {
+      try {
+        AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+        if (AC.state === "suspended") AC.resume();
+      } catch (e) {}
+      return AC;
+    }
+    function tonoSuave(freq, delay, dur, vol, type) {
+      if (!sonidoOn) return;
+      var ctx = getAC();
+      if (!ctx) return;
+      try {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = type || "sine";
+        o.frequency.value = freq;
+        var t0 = ctx.currentTime + (delay || 0);
+        g.gain.setValueAtTime(0.001, t0);
+        g.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.001, t0 + (dur || 0.25));
+        o.connect(g).connect(ctx.destination);
+        o.start(t0);
+        o.stop(t0 + (dur || 0.25) + 0.02);
+      } catch (e) {}
+    }
+    function sfxPaso() { tonoSuave(340, 0, 0.08, 0.07, "triangle"); }
+    function sfxAgua() { [520, 680, 820].forEach(function (f, i) { tonoSuave(f, i * 0.06, 0.16, 0.09, "sine"); }); }
+    function sfxBien(iMomento) {
+      if (iMomento === 1 || iMomento === 7) { sfxAgua(); return; }
+      [523, 659, 784].forEach(function (f, i) { tonoSuave(f, i * 0.08, 0.22, 0.1, "sine"); });
+    }
+    function sfxManana() {
+      tonoSuave(392, 0, 0.18, 0.07, "sine");
+      tonoSuave(440, 0.12, 0.24, 0.06, "sine");
+    }
+    function sfxFinal() {
+      [523, 659, 784, 1047].forEach(function (f, i) { tonoSuave(f, i * 0.12, 0.35, 0.11, "sine"); });
+    }
+
+    function elegirVozEs() {
+      try {
+        var voces = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+        var pref = voces.find(function (v) { return /es[-_]MX/i.test(v.lang); }) ||
+                   voces.find(function (v) { return /es[-_]419|es[-_]US/i.test(v.lang); }) ||
+                   voces.find(function (v) { return /^es/i.test(v.lang); });
+        return pref || null;
+      } catch (e) { return null; }
+    }
+    function leerTexto(txt) {
+      if (!vozOn || !("speechSynthesis" in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(txt);
+        u.lang = "es-MX";
+        u.rate = 0.94;
+        u.pitch = 1.08;
+        var v = elegirVozEs();
+        if (v) u.voice = v;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+    function leerMomentoActual() {
+      if (idx >= total) {
+        leerTexto("¡Terminaste el día de la nutria! Completaste " + hechos.length + " de " + total + " momentos. Cada pasito suma.");
+        return;
+      }
+      var m = momentos[idx];
+      leerTexto(m.t + ". " + m.x);
+    }
+
+    function mostrarReaccion(emoji, texto, suave) {
+      var pop = document.createElement("div");
+      pop.className = "nutria-react-pop";
+      pop.textContent = emoji;
+      document.body.appendChild(pop);
+      setTimeout(function () { pop.remove(); }, 1100);
+
+      if (texto) {
+        var chip = document.createElement("div");
+        chip.className = "nutria-react-chip" + (suave ? " nutria-react-chip--gentle" : "");
+        chip.textContent = texto;
+        document.body.appendChild(chip);
+        setTimeout(function () { chip.remove(); }, 1650);
+      }
+
+      var inner = document.querySelector(".nutria-player-inner");
+      if (inner) {
+        inner.classList.remove("nutria-hop");
+        void inner.offsetWidth;
+        inner.classList.add("nutria-hop");
+      }
+    }
+
+    function actualizarBurbuja() {
+      var b = document.getElementById("nutria-dice-texto");
+      if (!b) return;
+      var msg = idx >= total
+        ? "¡Gracias por acompañarme hoy! Mañana volvemos a intentarlo juntos."
+        : (FRASES_NUTRIA[idx] || momentos[idx].x);
+      b.innerHTML = "<strong>LA NUTRIA DICE</strong><br>" + esc(msg);
+    }
+
+    var btnSonido = document.getElementById("btn-sonido");
+    var btnVoz = document.getElementById("btn-voz");
+    var btnLeer = document.getElementById("btn-leer-ahora");
+    if (btnSonido) btnSonido.addEventListener("click", function () {
+      sonidoOn = !sonidoOn;
+      btnSonido.setAttribute("aria-pressed", String(sonidoOn));
+      btnSonido.textContent = sonidoOn ? "🔊 Sonido: sí" : "🔇 Sonido: no";
+      if (sonidoOn) sfxPaso();
+    });
+    if (btnVoz) btnVoz.addEventListener("click", function () {
+      vozOn = !vozOn;
+      btnVoz.setAttribute("aria-pressed", String(vozOn));
+      btnVoz.textContent = vozOn ? "🗣️ Voz: sí" : "🤐 Voz: no";
+      if (!vozOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (vozOn) leerMomentoActual();
+    });
+    if (btnLeer) btnLeer.addEventListener("click", function () {
+      var estabaApagada = !vozOn;
+      vozOn = true;
+      if (btnVoz) { btnVoz.setAttribute("aria-pressed", "true"); btnVoz.textContent = "🗣️ Voz: sí"; }
+      leerMomentoActual();
+    });
+
+    // Envolver renderMomento para actualizar la burbuja siempre
+    var _origRender = renderMomento;
+    renderMomento = function () {
+      _origRender();
+      actualizarBurbuja();
+    };
+    var _origResumen = mostrarResumen;
+    mostrarResumen = function () {
+      _origResumen();
+      actualizarBurbuja();
+      sfxFinal();
+      mostrarReaccion("🎉", "¡Día de la nutria completo!", false);
+    };
+    var _origReiniciar = reiniciar;
+    reiniciar = function () {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      _origReiniciar();
+    };
+
+    // Reacciones sonoras y visibles al tocar opciones
+    actual.addEventListener("click", function (e) {
+      var dCard = e.target.closest("[data-desayuno]");
+      if (dCard) {
+        sfxPaso();
+        mostrarReaccion("🥣", "¡Qué rico desayuno elegiste!", false);
+        return;
+      }
+      var b = e.target.closest("[data-accion]");
+      if (!b || b.disabled) return;
+      var a = b.getAttribute("data-accion");
+      if (a === "pasito") {
+        sfxPaso();
+        mostrarReaccion("🐾", "¡+10 pasitos! Tú puedes", false);
+      } else if (a === "desayuno" || a === "hecho") {
+        var prevIdx = Math.max(0, idx - 1);
+        sfxBien(prevIdx);
+        mostrarReaccion(EMOJI_REACCION[prevIdx] || "✨", "¡Muy bien! Un hábito listo", false);
+        if (idx < total) setTimeout(leerMomentoActual, 320);
+      } else if (a === "manana") {
+        sfxManana();
+        mostrarReaccion("💛", "Sin culpa: queda para mañana", true);
+        if (idx < total) setTimeout(leerMomentoActual, 320);
+      }
     });
 
     renderMomento();

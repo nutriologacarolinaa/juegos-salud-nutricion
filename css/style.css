@@ -683,3 +683,13 @@ p { margin: 0 0 1em; }
     scroll-behavior: auto !important;
   }
 }
+
+/* === Fase 0: Menú único en 1 línea + tarjeta Laboratorio + alineación uniforme === */
+.card-band--lab { background: linear-gradient(135deg, #a63d5c, #b83684); }
+.card-body { display: flex; flex-direction: column; }
+.card-body .btn { align-self: flex-start; }
+.card-body .card-preview { margin-top: auto; }
+@media (min-width: 900px) {
+  .site-nav ul { gap: 2px; flex-wrap: nowrap; }
+  .site-nav a { padding: 8px 11px; font-size: 0.92rem; white-space: nowrap; }
+}
