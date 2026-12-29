@@ -11,19 +11,75 @@
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/juegos.css">
   <style>
-    .nutria-audio-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px}
-    .nutria-audio-btn{background:#fff;border:2px solid #7A9B7E;color:#2F5D33;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px;box-shadow:0 4px 12px rgba(47,93,51,.08);transition:transform .12s ease,background .15s ease}
+    /* === Fase 1 completa: calidad, atmósfera por hora, animaciones y móvil === */
+    .nutria-audio-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 8px}
+    .nutria-audio-btn{background:#fff;border:2px solid #7A9B7E;color:#2F5D33;border-radius:999px;padding:11px 18px;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:48px;box-shadow:0 4px 12px rgba(47,93,51,.10);transition:transform .14s ease,background .18s ease,box-shadow .18s ease;touch-action:manipulation}
     .nutria-audio-btn:hover{background:#EEF5EE;transform:translateY(-1px)}
-    .nutria-audio-btn[aria-pressed="false"]{border-color:#d8c8be;color:#6d5a68;background:#faf7f4}
-    .nutria-react-burst{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
-    .nutria-react-pop{position:fixed;left:50%;top:42%;transform:translate(-50%,-50%) scale(.4);font-size:3.2rem;opacity:0;animation:nutriaPop 1.05s ease forwards;filter:drop-shadow(0 6px 12px rgba(0,0,0,.14))}
-    .nutria-react-chip{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#2F5D33;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:.96rem;box-shadow:0 10px 26px rgba(47,93,51,.28);opacity:0;z-index:81;pointer-events:none;max-width:calc(100vw - 32px);text-align:center;animation:nutriaToast 1.6s ease forwards}
-    .nutria-react-chip--gentle{background:#7B5E52}
-    .nutria-player-inner.nutria-hop{animation:nutriaHop .45s ease}
+    .nutria-audio-btn:active{transform:scale(.96)}
+    .nutria-audio-btn[aria-pressed="false"]{border-color:#d8c8be;color:#6d5a68;background:#faf7f4;box-shadow:none}
+    .nutria-audio-btn.is-speaking{background:#FFF3C4;border-color:#C9A227;color:#5A4300;animation:nutriaPulse 1.1s ease-in-out infinite}
+    .nutria-audio-btn--primary{background:#2F5D33;border-color:#2F5D33;color:#fff}
+    .nutria-audio-btn--primary:hover{background:#244927;color:#fff}
+
+    /* Etiqueta de momento del día dentro de la tarjeta de la escena */
+    .nutria-scene-wrap{position:relative}
+    .nutria-sky-badge{position:absolute;top:12px;left:12px;z-index:2;background:rgba(255,255,255,.88);backdrop-filter:blur(4px);color:#2F5D33;font-weight:800;font-size:.82rem;padding:6px 12px;border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.10);border:1.5px solid rgba(122,155,126,.35);display:inline-flex;align-items:center;gap:5px;transition:all .4s ease}
+
+    /* Filtros suaves de hora del día sin modificar la nutria SVG aprobada */
+    .nutria-scene{position:relative;transition:filter .55s ease,box-shadow .4s ease}
+    .nutria-scene::after{content:"";position:absolute;inset:0;pointer-events:none;transition:background .6s ease,opacity .6s ease;opacity:0}
+    .nutria-scene[data-tod="morning"]::after{background:linear-gradient(180deg,rgba(255,244,214,.22),transparent);opacity:1}
+    .nutria-scene[data-tod="noon"]::after{background:linear-gradient(180deg,rgba(255,255,240,.14),rgba(191,227,240,.12));opacity:1}
+    .nutria-scene[data-tod="afternoon"]::after{background:linear-gradient(180deg,rgba(253,196,130,.24),rgba(242,167,195,.12));opacity:1}
+    .nutria-scene[data-tod="evening"]::after{background:linear-gradient(180deg,rgba(217,122,166,.26),rgba(116,78,168,.18));opacity:1}
+    .nutria-scene[data-tod="night"]::after{background:linear-gradient(180deg,rgba(44,58,107,.38),rgba(25,35,68,.24));opacity:1}
+
+    /* Zona de juego con gradiente que acompaña la hora del día */
+    .nutria-play{transition:background .6s ease,border-color .25s ease}
+    .nutria-play[data-tod="morning"]{background:linear-gradient(180deg,#FDE3C8 0%,#FDF6D8 45%,#D8EFE0 100%)}
+    .nutria-play[data-tod="noon"]{background:linear-gradient(180deg,#E6F4FB 0%,#F9FBE7 48%,#D8EFE0 100%)}
+    .nutria-play[data-tod="afternoon"]{background:linear-gradient(180deg,#FDE2B8 0%,#FCE4EC 52%,#D8EFE0 100%)}
+    .nutria-play[data-tod="evening"]{background:linear-gradient(180deg,#F3D8EC 0%,#FDE8D2 50%,#CDE8D6 100%)}
+    .nutria-play[data-tod="night"]{background:linear-gradient(180deg,#DCE2F2 0%,#EAEAF6 55%,#D4E4DC 100%)}
+
+    /* Detalles y animaciones suaves */
+    .moment-card{border:2px solid #E3EADF;transition:transform .2s ease,box-shadow .25s ease}
+    .moment-card.moment-enter{animation:momentSlideIn .32s ease}
+    .day-segments i.done{animation:segPop .35s ease}
     .nutria-bubble p{transition:opacity .2s ease}
-    @keyframes nutriaPop{0%{transform:translate(-50%,-50%) scale(.35);opacity:0}30%{transform:translate(-50%,-55%) scale(1.22);opacity:1}100%{transform:translate(-50%,-115%) scale(1);opacity:0}}
-    @keyframes nutriaToast{0%{opacity:0;transform:translateX(-50%) translateY(16px)}18%{opacity:1;transform:translateX(-50%) translateY(0)}80%{opacity:1;transform:translateX(-50%) translateY(0)}100%{opacity:0;transform:translateX(-50%) translateY(-8px)}}
-    @keyframes nutriaHop{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-14px) scale(1.06)}}
+    .nutria-player-inner.nutria-hop{animation:nutriaHop .5s ease}
+
+    /* Botones más grandes y cómodos para el celular de Carolina */
+    .nutria-target{min-height:54px;padding:12px 18px;font-size:.96rem;touch-action:manipulation}
+    .nutria-target.t-food{min-height:92px;padding:10px 12px}
+    .dpad-btn{min-width:60px;min-height:56px}
+
+    /* Reacciones visibles: lluvia de íconos + mensaje flotante cálido */
+    .nutria-react-pop{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.4);font-size:3.5rem;opacity:0;z-index:82;pointer-events:none;animation:nutriaPop 1.05s ease forwards;filter:drop-shadow(0 8px 14px rgba(0,0,0,.16))}
+    .nutria-confetti{position:fixed;top:-24px;font-size:1.55rem;z-index:80;pointer-events:none;animation:nutriaFall 1.85s ease-in forwards}
+    .nutria-react-chip{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(16px);background:#2F5D33;color:#fff;padding:13px 22px;border-radius:999px;font-weight:700;font-size:.98rem;box-shadow:0 12px 28px rgba(47,93,51,.30);opacity:0;z-index:83;pointer-events:none;max-width:calc(100vw - 28px);text-align:center;animation:nutriaToast 1.8s ease forwards}
+    .nutria-react-chip--gentle{background:#7B5E52}
+
+    @media (max-width: 600px){
+      .nutria-audio-bar{gap:8px}
+      .nutria-audio-btn{flex:1 1 calc(50% - 4px);justify-content:center;font-size:.9rem;padding:10px 12px}
+      .nutria-audio-btn--primary{flex:1 1 100%}
+      .nutria-dpad{grid-template-columns:repeat(3,72px);grid-template-rows:repeat(3,64px);gap:10px}
+      .dpad-btn{font-size:1.75rem;border-radius:20px}
+      .nutria-play{height:162px}
+      .nutria-play--tall{height:244px}
+      .nutria-target{font-size:.9rem;padding:10px 12px;max-width:48%}
+      .nutria-target.t-food img{width:54px;height:40px}
+      .timeline-restart{font-size:.96rem;padding:10px 0}
+    }
+
+    @keyframes nutriaPop{0%{transform:translate(-50%,-50%) scale(.35);opacity:0}28%{transform:translate(-50%,-58%) scale(1.25);opacity:1}100%{transform:translate(-50%,-120%) scale(1);opacity:0}}
+    @keyframes nutriaFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(108vh) rotate(260deg);opacity:0}}
+    @keyframes nutriaToast{0%{opacity:0;transform:translateX(-50%) translateY(16px)}15%{opacity:1;transform:translateX(-50%) translateY(0)}82%{opacity:1;transform:translateX(-50%) translateY(0)}100%{opacity:0;transform:translateX(-50%) translateY(-8px)}}
+    @keyframes nutriaHop{0%,100%{transform:translateY(0) scale(1)}38%{transform:translateY(-16px) scale(1.08)}70%{transform:translateY(-4px) scale(1.02)}}
+    @keyframes nutriaPulse{0%,100%{box-shadow:0 0 0 0 rgba(201,162,39,.35)}50%{box-shadow:0 0 0 6px rgba(201,162,39,0)}}
+    @keyframes momentSlideIn{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes segPop{0%{transform:scale(1)}50%{transform:scale(1.28)}100%{transform:scale(1)}}
   </style>
 </head>
 <body>
@@ -62,7 +118,7 @@
         <div class="nutria-audio-bar" role="group" aria-label="Controles de sonido y voz">
           <button type="button" class="nutria-audio-btn" id="btn-sonido" aria-pressed="true">🔊 Sonido: sí</button>
           <button type="button" class="nutria-audio-btn" id="btn-voz" aria-pressed="true">🗣️ Voz: sí</button>
-          <button type="button" class="nutria-audio-btn" id="btn-leer-ahora">▶️ Escuchar momento</button>
+          <button type="button" class="nutria-audio-btn nutria-audio-btn--primary" id="btn-leer-ahora">▶️ Escuchar momento</button>
         </div>
       </div>
       <div class="tip-box">
@@ -76,7 +132,7 @@
               <span class="bubble-n" aria-hidden="true">N</span>
               <p id="nutria-dice-texto"><strong>LA NUTRIA DICE</strong><br>¡Buenos días! Ya me puse mi batita. ¿Me acompañas en mi día?</p>
             </div>
-            <div class="nutria-scene" role="img" aria-label="La nutria despierta con su batita y su gorrito verde, junto al río, al amanecer">
+            <div class="nutria-scene-wrap"><span class="nutria-sky-badge" id="nutria-sky-badge" aria-hidden="true">☀️ Amanecer</span><div class="nutria-scene" id="nutria-scene" data-tod="morning" role="img" aria-label="La nutria despierta con su batita y su gorrito verde, junto al río, al amanecer">
               <svg viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg">
                 <rect width="600" height="360" fill="#FDE3C8"/>
                 <circle cx="520" cy="52" r="30" fill="#F6C453"/>
@@ -119,7 +175,7 @@
                 <ellipse cx="276" cy="132" rx="8" ry="11" fill="#5D4037"/><circle cx="279" cy="128" r="2.5" fill="#fff"/>
                 <ellipse cx="324" cy="132" rx="8" ry="11" fill="#5D4037"/><circle cx="327" cy="128" r="2.5" fill="#fff"/>
               </svg>
-            </div>
+            </div></div>
             <p style="font-weight:700;color:var(--sage);margin:16px 0 0">Así va su día</p>
             <div class="day-segments" id="nutria-segmentos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <p class="progress-text" id="nutria-progreso">Estás en el momento 1 de 11 · Despertar · Te faltan 11 momentitos</p>
@@ -658,10 +714,23 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    // ---------- Fase 1: Voz amable, sonidos suaves y reacciones visibles ----------
+    // ---------- Fase 1 completa: Voz amable, sonidos suaves y reacciones por momento ----------
     var sonidoOn = true;
     var vozOn = true;
     var AC = null;
+
+    var TOD_POR_MOMENTO = [
+      "morning","morning","morning","morning",
+      "noon","noon",
+      "afternoon","afternoon",
+      "evening","night","night"
+    ];
+    var TOD_ETIQUETA = [
+      "☀️ Amanecer","💧 Mañana","🥣 Desayuno","🤸 Mañana activa",
+      "🍎 Mediodía","🍽️ Hora de comer",
+      "👣 Tarde","💧 Tarde fresca",
+      "🌅 Atardecer","🕯️ Noche tranquila","🌙 Hora de dormir"
+    ];
     var FRASES_NUTRIA = [
       "¡Buenos días! Ya me puse mi batita. ¿Me acompañas en mi día?",
       "Un sorbito de agua fresca para despertar mi cuerpecito.",
@@ -675,7 +744,33 @@
       "Apago pantallas y preparo todo para dormir rico.",
       "¡Buenas noches! Descansar también es cuidarme."
     ];
+    var CELEBRA_POR_MOMENTO = [
+      "¡Qué rico estirarse! Buen día",
+      "¡Glug, glug! Agüita fresca lista",
+      "¡Yum! Desayuno elegido con calma",
+      "¡Súper! Tu cuerpo sonríe al moverse",
+      "¡Energía rica para seguir jugando!",
+      "¡Qué buena comida, sin prisa!",
+      "¡Bravo! Completaste tus 100 pasitos",
+      "¡Muy bien! Agüita de la tarde lista",
+      "¡Cena tranquila, pancita contenta!",
+      "¡Lista la noche para descansar rico!",
+      "¡Buenas noches! Qué buen día lograste"
+    ];
     var EMOJI_REACCION = ["☀️","💧","🥣","🤸","🍎","🍽️","🐾","💧","🌙","🕯️","⭐"];
+    var LLUVIA_POR_MOMENTO = [
+      ["☀️","✨","🌼"],
+      ["💧","💦","✨"],
+      ["🥣","🍓","✨"],
+      ["🤸","⭐","🌿"],
+      ["🍎","🍐","✨"],
+      ["🍽️","🥗","💚"],
+      ["🐾","✨","🌿"],
+      ["💧","💦","💙"],
+      ["🌅","💛","✨"],
+      ["🕯️","🌙","✨"],
+      ["🌙","⭐","💤"]
+    ];
 
     function getAC() {
       try {
@@ -694,35 +789,48 @@
         o.frequency.value = freq;
         var t0 = ctx.currentTime + (delay || 0);
         g.gain.setValueAtTime(0.001, t0);
-        g.gain.exponentialRampToValueAtTime(vol || 0.12, t0 + 0.02);
+        g.gain.exponentialRampToValueAtTime(vol || 0.11, t0 + 0.02);
         g.gain.exponentialRampToValueAtTime(0.001, t0 + (dur || 0.25));
         o.connect(g).connect(ctx.destination);
         o.start(t0);
-        o.stop(t0 + (dur || 0.25) + 0.02);
+        o.stop(t0 + (dur || 0.25) + 0.03);
       } catch (e) {}
     }
-    function sfxPaso() { tonoSuave(340, 0, 0.08, 0.07, "triangle"); }
-    function sfxAgua() { [520, 680, 820].forEach(function (f, i) { tonoSuave(f, i * 0.06, 0.16, 0.09, "sine"); }); }
+    function sfxPaso(nivel) {
+      var f = 310 + Math.min(220, (nivel || 0) * 2.2);
+      tonoSuave(f, 0, 0.085, 0.075, "triangle");
+    }
+    function sfxAgua() {
+      [480, 620, 790, 920].forEach(function (f, i) { tonoSuave(f, i * 0.055, 0.16, 0.085, "sine"); });
+    }
     function sfxBien(iMomento) {
       if (iMomento === 1 || iMomento === 7) { sfxAgua(); return; }
-      [523, 659, 784].forEach(function (f, i) { tonoSuave(f, i * 0.08, 0.22, 0.1, "sine"); });
+      if (iMomento === 0) { [392, 494, 587, 784].forEach(function (f, i) { tonoSuave(f, i * 0.07, 0.24, 0.085, "sine"); }); return; }
+      if (iMomento === 3 || iMomento === 6) { [523, 659, 784, 880].forEach(function (f, i) { tonoSuave(f, i * 0.06, 0.18, 0.09, "triangle"); }); return; }
+      if (iMomento === 9 || iMomento === 10) { [523, 440, 392, 523].forEach(function (f, i) { tonoSuave(f, i * 0.11, 0.28, 0.07, "sine"); }); return; }
+      [523, 659, 784].forEach(function (f, i) { tonoSuave(f, i * 0.08, 0.22, 0.095, "sine"); });
     }
     function sfxManana() {
-      tonoSuave(392, 0, 0.18, 0.07, "sine");
-      tonoSuave(440, 0.12, 0.24, 0.06, "sine");
+      tonoSuave(392, 0, 0.18, 0.065, "sine");
+      tonoSuave(440, 0.12, 0.26, 0.06, "sine");
     }
     function sfxFinal() {
-      [523, 659, 784, 1047].forEach(function (f, i) { tonoSuave(f, i * 0.12, 0.35, 0.11, "sine"); });
+      [523, 659, 784, 988, 1047].forEach(function (f, i) { tonoSuave(f, i * 0.11, 0.36, 0.105, "sine"); });
     }
 
     function elegirVozEs() {
       try {
         var voces = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
-        var pref = voces.find(function (v) { return /es[-_]MX/i.test(v.lang); }) ||
-                   voces.find(function (v) { return /es[-_]419|es[-_]US/i.test(v.lang); }) ||
-                   voces.find(function (v) { return /^es/i.test(v.lang); });
-        return pref || null;
+        return voces.find(function (v) { return /es[-_]MX/i.test(v.lang); }) ||
+               voces.find(function (v) { return /es[-_]419|es[-_]US/i.test(v.lang); }) ||
+               voces.find(function (v) { return /^es/i.test(v.lang); }) || null;
       } catch (e) { return null; }
+    }
+    function setSpeakingUI(on) {
+      var b = document.getElementById("btn-leer-ahora");
+      if (!b) return;
+      b.classList.toggle("is-speaking", !!on);
+      b.textContent = on ? "🗣️ Leyendo..." : "▶️ Escuchar momento";
     }
     function leerTexto(txt) {
       if (!vozOn || !("speechSynthesis" in window)) return;
@@ -730,12 +838,15 @@
         window.speechSynthesis.cancel();
         var u = new SpeechSynthesisUtterance(txt);
         u.lang = "es-MX";
-        u.rate = 0.94;
+        u.rate = 0.92;
         u.pitch = 1.08;
         var v = elegirVozEs();
         if (v) u.voice = v;
+        u.onstart = function () { setSpeakingUI(true); };
+        u.onend = function () { setSpeakingUI(false); };
+        u.onerror = function () { setSpeakingUI(false); };
         window.speechSynthesis.speak(u);
-      } catch (e) {}
+      } catch (e) { setSpeakingUI(false); }
     }
     function leerMomentoActual() {
       if (idx >= total) {
@@ -743,22 +854,40 @@
         return;
       }
       var m = momentos[idx];
-      leerTexto(m.t + ". " + m.x);
+      var frase = FRASES_NUTRIA[idx] ? (" " + FRASES_NUTRIA[idx]) : "";
+      leerTexto(m.t + ". " + m.x + frase);
     }
 
-    function mostrarReaccion(emoji, texto, suave) {
+    function lanzarLluvia(simbolos, cantidad) {
+      var n = cantidad || 10;
+      for (var i = 0; i < n; i++) {
+        var el = document.createElement("span");
+        el.className = "nutria-confetti";
+        el.textContent = simbolos[i % simbolos.length];
+        el.style.left = (6 + Math.random() * 88) + "vw";
+        el.style.animationDelay = (Math.random() * 0.35) + "s";
+        document.body.appendChild(el);
+        (function (node) { setTimeout(function () { node.remove(); }, 2200); })(el);
+      }
+    }
+
+    function mostrarReaccion(emoji, texto, suave, lluvia) {
       var pop = document.createElement("div");
       pop.className = "nutria-react-pop";
       pop.textContent = emoji;
       document.body.appendChild(pop);
       setTimeout(function () { pop.remove(); }, 1100);
 
+      if (lluvia && lluvia.length) lanzarLluvia(lluvia, 10);
+
       if (texto) {
+        var prev = document.querySelector(".nutria-react-chip");
+        if (prev) prev.remove();
         var chip = document.createElement("div");
         chip.className = "nutria-react-chip" + (suave ? " nutria-react-chip--gentle" : "");
         chip.textContent = texto;
         document.body.appendChild(chip);
-        setTimeout(function () { chip.remove(); }, 1650);
+        setTimeout(function () { chip.remove(); }, 1850);
       }
 
       var inner = document.querySelector(".nutria-player-inner");
@@ -769,13 +898,22 @@
       }
     }
 
-    function actualizarBurbuja() {
+    function actualizarAtmosferaYBurbuja() {
+      var tod = idx >= total ? "night" : (TOD_POR_MOMENTO[idx] || "morning");
+      var scene = document.getElementById("nutria-scene");
+      if (scene) scene.setAttribute("data-tod", tod);
+      var pe = playEl();
+      if (pe) pe.setAttribute("data-tod", tod);
+      var badge = document.getElementById("nutria-sky-badge");
+      if (badge) badge.textContent = idx >= total ? "🎉 Día completo" : (TOD_ETIQUETA[idx] || "☀️ Día");
+
       var b = document.getElementById("nutria-dice-texto");
-      if (!b) return;
-      var msg = idx >= total
-        ? "¡Gracias por acompañarme hoy! Mañana volvemos a intentarlo juntos."
-        : (FRASES_NUTRIA[idx] || momentos[idx].x);
-      b.innerHTML = "<strong>LA NUTRIA DICE</strong><br>" + esc(msg);
+      if (b) {
+        var msg = idx >= total
+          ? "¡Gracias por acompañarme hoy! Mañana volvemos a intentarlo juntos."
+          : (FRASES_NUTRIA[idx] || momentos[idx].x);
+        b.innerHTML = "<strong>LA NUTRIA DICE</strong><br>" + esc(msg);
+      }
     }
 
     var btnSonido = document.getElementById("btn-sonido");
@@ -785,64 +923,78 @@
       sonidoOn = !sonidoOn;
       btnSonido.setAttribute("aria-pressed", String(sonidoOn));
       btnSonido.textContent = sonidoOn ? "🔊 Sonido: sí" : "🔇 Sonido: no";
-      if (sonidoOn) sfxPaso();
+      if (sonidoOn) sfxPaso(10);
     });
     if (btnVoz) btnVoz.addEventListener("click", function () {
       vozOn = !vozOn;
       btnVoz.setAttribute("aria-pressed", String(vozOn));
       btnVoz.textContent = vozOn ? "🗣️ Voz: sí" : "🤐 Voz: no";
-      if (!vozOn && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (!vozOn && "speechSynthesis" in window) { window.speechSynthesis.cancel(); setSpeakingUI(false); }
       if (vozOn) leerMomentoActual();
     });
     if (btnLeer) btnLeer.addEventListener("click", function () {
-      var estabaApagada = !vozOn;
       vozOn = true;
       if (btnVoz) { btnVoz.setAttribute("aria-pressed", "true"); btnVoz.textContent = "🗣️ Voz: sí"; }
       leerMomentoActual();
     });
 
-    // Envolver renderMomento para actualizar la burbuja siempre
+    // Envolver renderMomento, mostrarResumen y reiniciar
     var _origRender = renderMomento;
     renderMomento = function () {
       _origRender();
-      actualizarBurbuja();
+      actualizarAtmosferaYBurbuja();
+      actual.classList.remove("moment-enter");
+      void actual.offsetWidth;
+      actual.classList.add("moment-enter");
     };
     var _origResumen = mostrarResumen;
     mostrarResumen = function () {
       _origResumen();
-      actualizarBurbuja();
+      actualizarAtmosferaYBurbuja();
       sfxFinal();
-      mostrarReaccion("🎉", "¡Día de la nutria completo!", false);
+      mostrarReaccion("🎉", "¡Día completo! Cada pasito suma", false, ["🎉","⭐","✨","🦦","💛"]);
     };
     var _origReiniciar = reiniciar;
     reiniciar = function () {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); setSpeakingUI(false); }
       _origReiniciar();
     };
 
-    // Reacciones sonoras y visibles al tocar opciones
+    // Reacciones sonoras y visibles diferenciadas en cada uno de los 11 momentos
     actual.addEventListener("click", function (e) {
       var dCard = e.target.closest("[data-desayuno]");
       if (dCard) {
-        sfxPaso();
-        mostrarReaccion("🥣", "¡Qué rico desayuno elegiste!", false);
+        sfxPaso(25);
+        var dIdx = parseInt(dCard.getAttribute("data-desayuno"), 10);
+        var dNom = desayunos[dIdx] ? desayunos[dIdx].n : "tu desayuno";
+        mostrarReaccion("🥣", "¡Qué rico! " + dNom, false, ["🥣","✨"]);
         return;
       }
       var b = e.target.closest("[data-accion]");
       if (!b || b.disabled) return;
       var a = b.getAttribute("data-accion");
       if (a === "pasito") {
-        sfxPaso();
-        mostrarReaccion("🐾", "¡+10 pasitos! Tú puedes", false);
+        sfxPaso(pasos);
+        var msgPaso = pasos >= 100
+          ? "¡Llegaste a 100 pasos! Ahora toca completar"
+          : pasos === 50
+            ? "¡Vas a la mitad! 50 pasos"
+            : ("¡+10 pasitos! Llevas " + pasos);
+        mostrarReaccion("🐾", msgPaso, false, pasos >= 100 ? ["🐾","🎉","✨"] : ["🐾"]);
       } else if (a === "desayuno" || a === "hecho") {
         var prevIdx = Math.max(0, idx - 1);
         sfxBien(prevIdx);
-        mostrarReaccion(EMOJI_REACCION[prevIdx] || "✨", "¡Muy bien! Un hábito listo", false);
-        if (idx < total) setTimeout(leerMomentoActual, 320);
+        mostrarReaccion(
+          EMOJI_REACCION[prevIdx] || "✨",
+          CELEBRA_POR_MOMENTO[prevIdx] || "¡Muy bien! Un hábito listo",
+          false,
+          LLUVIA_POR_MOMENTO[prevIdx] || ["✨","⭐"]
+        );
+        if (idx < total) setTimeout(leerMomentoActual, 340);
       } else if (a === "manana") {
         sfxManana();
-        mostrarReaccion("💛", "Sin culpa: queda para mañana", true);
-        if (idx < total) setTimeout(leerMomentoActual, 320);
+        mostrarReaccion("💛", "Sin culpa: queda para mañana", true, ["💛","🌿"]);
+        if (idx < total) setTimeout(leerMomentoActual, 340);
       }
     });
 
