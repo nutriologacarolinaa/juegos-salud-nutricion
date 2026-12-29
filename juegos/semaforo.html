@@ -231,7 +231,7 @@
       <div class="page-head" style="text-align:center">
         <h1>El semáforo de los alimentos</h1>
         <p style="margin:0 auto;max-width:560px">Un alimento a la vez, una decisión a la vez. Van apareciendo alimentos con su foto real. Tú decides cada cuándo van mejor en tu semana: seguido, a veces o de vez en cuando. Sin culpa, sin prohibidos — solo frecuencia.</p>
-        <p class="sema-motto">sin prohibido, sin culpas, sin prohibiciones</p>
+        <p class="sema-motto">sin culpa y sin prohibiciones</p>
       </div>
       <div class="traffic-light" aria-hidden="true">
         <span class="light"></span><span class="light"></span><span class="light"></span>
@@ -271,7 +271,8 @@
         <!-- ============ INICIO ============ -->
         <div id="vista-inicio">
           <p class="config-label">¿Cómo se juega?</p>
-          <p class="config-facts">12 alimentos por ronda · 10 segundos por alimento · 55 alimentos en total.<br><strong>El reto es la rapidez:</strong> mientras más rápido aciertes, más puntos sumas.<br>Tu mejor puntaje queda guardado en este dispositivo.</p>
+          <label style="display:inline-flex;align-items:center;gap:8px;background:#eef5ee;border:2px solid #7a9b7e;color:#2f5d33;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer;margin:0 auto 12px"><input type="checkbox" id="modo-sin-prisa" style="width:20px;height:20px;accent-color:#2f5d33"> 🐢 Modo sin prisa (sin reloj, ideal para 6–7 años)</label>
+          <p class="config-facts">12 alimentos por ronda · 10 segundos por alimento (o sin reloj en <em>Modo sin prisa</em>) · 55 alimentos en total.<br>Tu mejor puntaje queda guardado en este dispositivo.</p>
           <p class="top10-note" id="aviso-datos" role="status"></p>
           <div class="share-row">
             <button class="btn btn-start" id="btn-empezar" type="button">▶ ¡A jugar!</button>
@@ -567,7 +568,24 @@
       $("timer-fill").style.width = Math.max(0, restante / SEGUNDOS * 100) + "%";
       $("timer-wrap").classList.toggle("low", restante <= 3);
     }
+    function esSinPrisa() {
+      var cb = document.getElementById("modo-sin-prisa");
+      return !!(cb && cb.checked);
+    }
     function iniciarTemporizador() {
+      if (esSinPrisa()) {
+        clearInterval(timerId);
+        segundosRestantes = SEGUNDOS;
+        var tc = document.querySelector(".sema-timer-chip");
+        if (tc) tc.textContent = "🐢 Sin prisa";
+        var tf = document.getElementById("timer-fill");
+        if (tf) tf.style.width = "100%";
+        return;
+      }
+      var tc2 = document.querySelector(".sema-timer-chip");
+      if (tc2 && tc2.innerHTML.indexOf("timer-segundos") === -1) {
+        tc2.innerHTML = '<span id="timer-segundos">' + SEGUNDOS + '</span>s';
+      }
       clearInterval(timerId);
       var inicio = Date.now();
       var ultimoSegundo = SEGUNDOS;
@@ -856,7 +874,7 @@
       c.fillText("El semáforo de los alimentos", W / 2, 92);
       c.fillStyle = "#C2185B";
       c.font = "700 54px Caveat, cursive";
-      c.fillText("sin prohibido, sin culpas, sin prohibiciones", W / 2, 232);
+      c.fillText("sin culpa y sin prohibiciones", W / 2, 232);
       // Semáforo dibujado (los 3 colores encendidos, como el logo del juego)
       var cx = W / 2, top = 268, ancho = 190, alto = 300;
       c.fillStyle = "#263238";
@@ -1028,5 +1046,36 @@
     pintarInsignias();
   })();
   </script>
+
+<script>
+(function(){
+  
+    var _vozActiva = true;
+    function _hablarEs(txt) {
+      if (!_vozActiva || !("speechSynthesis" in window) || !txt) return;
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(String(txt));
+        u.lang = "es-MX"; u.rate = 0.96; u.pitch = 1.0;
+        var vs = window.speechSynthesis.getVoices() || [];
+        var v = vs.find(function (x) { return /es[-_]MX/i.test(x.lang); }) ||
+                vs.find(function (x) { return /es[-_]419|es[-_]US/i.test(x.lang); }) ||
+                vs.find(function (x) { return /^es/i.test(x.lang); });
+        if (v) u.voice = v;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+  var nom = document.getElementById("nombre-alimento");
+  if (!nom) return;
+  var obs = new MutationObserver(function(){
+    var sBtn = document.getElementById("btn-sonido");
+    var sonidoActivo = !sBtn || (sBtn.textContent || "").indexOf("sí") !== -1;
+    var txt = (nom.textContent || "").trim();
+    if (sonidoActivo && txt) _hablarEs(txt);
+  });
+  obs.observe(nom, { childList: true, characterData: true, subtree: true });
+})();
+</script>
 </body>
 </html>

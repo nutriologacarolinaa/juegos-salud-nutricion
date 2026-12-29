@@ -12,10 +12,21 @@
 .reaccion{position:fixed;inset:0;display:grid;place-items:center;font-size:min(34vw,220px);z-index:70;pointer-events:none;animation:explotar 1.4s ease forwards}
 @keyframes explotar{0%{transform:scale(.2);opacity:0}35%{transform:scale(1.25);opacity:1}100%{transform:scale(1.1) translateY(-60px);opacity:0}}
 @keyframes brincar{0%,100%{transform:translateY(0)}35%{transform:translateY(-20px) scale(1.03)}70%{transform:translateY(0)}}
-.brinca{animation:brincar .8s ease 2}</style></head><body><main class="wrap">
+.brinca{animation:brincar .8s ease 2}
+/* === Fase 3: Cuadrícula simétrica (14 = 2x7), mochila/topper/botella y plato/vaso pulidos === */
+.lista{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+@media(min-width:520px){.lista{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(min-width:860px){.lista{grid-template-columns:repeat(7,minmax(0,1fr))!important}}
+.alimento{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff7ec;border:3px solid #f3d9e2;border-radius:18px;padding:8px 6px;min-height:108px}
+.alimento img{width:64px;height:64px;object-fit:contain}
+.modos button{min-height:50px;padding:12px 18px;font-size:1rem}
+.snk-voz-bar{display:flex;justify-content:center;gap:8px;margin:8px 0}
+.snk-voz-btn{background:#fff;border:2px solid #d6336c;color:#a63d5c;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;font-size:.9rem;min-height:44px;cursor:pointer}
+.snk-voz-btn[aria-pressed="false"]{border-color:#ccc;color:#666}
+</style></head><body><main class="wrap">
 <a class="volver" href="taller2.html">← Volver al Taller 2</a><h1>🎒 Arma tu <span class="rosa">snack completo</span></h1>
 <p>Elige 3 alimentos. Un snack completo tiene <strong>un color</strong> (fruta o verdura), <strong>algo que te llene</strong> (proteína) y <strong>energía</strong> (cereal o grasa buena).</p>
-<section><div class="modos"><button id="modoEscuela" class="activo" onclick="modo('escuela')">🎒 Para la escuela</button><button id="modoTarde" onclick="modo('tarde')">🏠 Por la tarde en casa</button></div>
+<section><div class="snk-voz-bar"><button type="button" class="snk-voz-btn" id="snkBtnVoz" aria-pressed="true">🗣️ Voz: sí</button></div><div class="modos"><button id="modoEscuela" class="activo" onclick="modo('escuela')">🎒 Para la escuela</button><button id="modoTarde" onclick="modo('tarde')">🏠 Por la tarde en casa</button></div>
 <div class="lista" id="lista"></div>
 <div class="escena" id="escena"></div><div class="caja"><p><strong>Tu snack:</strong> <span id="miSnack">todavía vacío</span></p><p class="estrellas" id="estrellas"></p><p class="msg" id="msg">Toca 3 alimentos para armarlo.</p></div></section>
 <footer><p><strong>Dulce Carolina Abarca Martínez</strong> · Nutrióloga clínica · @nutriologacarolinaa</p></footer></main><script>
@@ -70,4 +81,42 @@ const _eval2=evaluar;evaluar=function(){_eval2();
   let d=document.createElement('div');d.className='reaccion';
   d.textContent=tipos.size==3?'🏆':'🧩';document.body.appendChild(d);setTimeout(()=>d.remove(),1450);
   let esc=document.getElementById('escena');esc.classList.remove('brinca');void esc.offsetWidth;esc.classList.add('brinca')}};
-</script></body></html>
+</script>
+<script>
+(function(){
+  
+    var _vozActiva = true;
+    function _hablarEs(txt) {
+      if (!_vozActiva || !("speechSynthesis" in window) || !txt) return;
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(String(txt));
+        u.lang = "es-MX"; u.rate = 0.96; u.pitch = 1.0;
+        var vs = window.speechSynthesis.getVoices() || [];
+        var v = vs.find(function (x) { return /es[-_]MX/i.test(x.lang); }) ||
+                vs.find(function (x) { return /es[-_]419|es[-_]US/i.test(x.lang); }) ||
+                vs.find(function (x) { return /^es/i.test(x.lang); });
+        if (v) u.voice = v;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+  var bv = document.getElementById("snkBtnVoz");
+  if (bv) bv.addEventListener("click", function(){
+    _vozActiva = !_vozActiva;
+    bv.setAttribute("aria-pressed", String(_vozActiva));
+    bv.textContent = _vozActiva ? "🗣️ Voz: sí" : "🤐 Voz: no";
+    if (!_vozActiva && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    else _hablarEs("Elige 3 alimentos para armar tu snack completo.");
+  });
+  var mEl = document.getElementById("msg");
+  if (mEl) {
+    var mo = new MutationObserver(function(){
+      var t = (mEl.textContent || "").trim();
+      if (t) _hablarEs(t.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ""));
+    });
+    mo.observe(mEl, { childList: true, characterData: true, subtree: true });
+  }
+})();
+</script>
+</body></html>

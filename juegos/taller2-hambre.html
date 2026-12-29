@@ -1,10 +1,10 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>¿Hambre o antojo?</title><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet"><style>*{box-sizing:border-box}body{margin:0;font-family:Poppins,sans-serif;background:linear-gradient(180deg,#fff7ec,#ffeef4);color:#3a2e3a}.wrap{max-width:900px;margin:auto;padding:18px 16px 60px}h1{font-family:"Baloo 2";font-size:clamp(2.2rem,7vw,3.6rem);margin:.2em 0}.rosa{color:#d6336c}.volver{color:#a63d5c;font-weight:800;text-decoration:none}section{background:#fff;border:3px solid #f3d9e2;border-radius:28px;padding:22px;margin:20px 0}button{font:inherit;font-weight:800;border:0;border-radius:16px;padding:12px 16px;cursor:pointer;background:#f3e8ee}.msg{font-weight:700;min-height:1.6em}footer{text-align:center;color:#6d5a68}.situacion{font-size:1.4rem;font-weight:700;background:#fff8ec;border:3px dashed #f0b22c;border-radius:22px;padding:24px;text-align:center}.dibujo{font-size:5rem;text-align:center}.opciones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.opciones button{font-size:1.25rem;padding:18px}.correcto{background:#d9f2dc!important;box-shadow:0 0 0 4px #4aa05e,0 0 30px #7ed491}.mal{background:#ffe1e1!important;box-shadow:0 0 0 4px #e24848}.confeti{position:fixed;top:-10px;width:12px;height:18px;z-index:60;animation:caer 1.6s ease-in forwards}@keyframes caer{to{transform:translateY(105vh) rotate(720deg);opacity:.2}}.situacion{box-shadow:0 12px 30px rgba(240,162,44,.25)}section{background:linear-gradient(180deg,#fff,#fff8ec)}.reaccion{position:fixed;inset:0;display:grid;place-items:center;font-size:min(34vw,220px);z-index:70;pointer-events:none;animation:explotar 1.4s ease forwards}
 @keyframes explotar{0%{transform:scale(.2);opacity:0}35%{transform:scale(1.25);opacity:1}100%{transform:scale(1.1) translateY(-60px);opacity:0}}
 @keyframes temblar{0%,100%{transform:translateX(0)}25%{transform:translateX(-12px)}50%{transform:translateX(12px)}75%{transform:translateX(-8px)}}
-.tiembla{animation:temblar .55s ease 2}</style></head><body><main class="wrap">
+.tiembla{animation:temblar .55s ease 2}.opciones button{min-height:60px}.voz-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0 4px}.voz-btn{background:#fff;border:2px solid #d6336c;color:#a63d5c;border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;font-size:.92rem;min-height:46px;cursor:pointer}.voz-btn[aria-pressed="false"]{border-color:#ccc;color:#666}</style></head><body><main class="wrap">
 <a class="volver" href="taller2.html">← Volver al Taller 2</a><h1>🍦 ¿Hambre o <span class="rosa">antojo?</span></h1>
 <p>Lee la situación y elige. Hambre de pancita: la pancita pide comida. Antojo de boca: la boca quiere un sabor.</p>
-<section><p><strong id="contador"></strong></p><div class="dibujo" id="dibujo"></div><div class="situacion" id="situacion"></div>
+<section><p><strong id="contador"></strong></p><div class="voz-bar"><button type="button" class="voz-btn" id="btnLeerHambre">▶️ Leer situación</button><button type="button" class="voz-btn" id="btnVozHambre" aria-pressed="true">🗣️ Voz: sí</button></div><div class="dibujo" id="dibujo"></div><div class="situacion" id="situacion"></div>
 <div class="opciones"><button id="btnHambre" onclick="responder('hambre')">Hambre de pancita</button><button id="btnAntojo" onclick="responder('antojo')">Antojo de boca</button></div>
 <p class="msg" id="msg"></p><button id="btnSig" onclick="avanzar()" style="display:none;background:#4aa05e;color:#fff">Siguiente situación →</button></section>
 <footer><p><strong>Dulce Carolina Abarca Martínez</strong> · Nutrióloga clínica · @nutriologacarolinaa</p></footer></main><script>
@@ -36,4 +36,36 @@ const _resp2=responder;responder=function(r){let antes=aciertos;_resp2(r);
  let d=document.createElement('div');d.className='reaccion';
  d.textContent=aciertos>antes?'🎉':'🤔';document.body.appendChild(d);setTimeout(()=>d.remove(),1450);
  if(aciertos==antes){let sec=document.querySelector('section');sec.classList.remove('tiembla');void sec.offsetWidth;sec.classList.add('tiembla')}};
-</script></body></html>
+</script>
+<script>
+(function(){
+  
+    var _vozActiva = true;
+    function _hablarEs(txt) {
+      if (!_vozActiva || !("speechSynthesis" in window) || !txt) return;
+      try {
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(String(txt));
+        u.lang = "es-MX"; u.rate = 0.96; u.pitch = 1.0;
+        var vs = window.speechSynthesis.getVoices() || [];
+        var v = vs.find(function (x) { return /es[-_]MX/i.test(x.lang); }) ||
+                vs.find(function (x) { return /es[-_]419|es[-_]US/i.test(x.lang); }) ||
+                vs.find(function (x) { return /^es/i.test(x.lang); });
+        if (v) u.voice = v;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+  var bl = document.getElementById("btnLeerHambre");
+  var bv = document.getElementById("btnVozHambre");
+  function leerSit(){
+    var s = document.getElementById("situacion");
+    if (s) _hablarEs(s.textContent);
+  }
+  if (bl) bl.onclick = function(){ _vozActiva = true; if (bv){ bv.setAttribute("aria-pressed","true"); bv.textContent="🗣️ Voz: sí"; } leerSit(); };
+  if (bv) bv.onclick = function(){ _vozActiva = !_vozActiva; bv.setAttribute("aria-pressed", String(_vozActiva)); bv.textContent = _vozActiva ? "🗣️ Voz: sí" : "🤐 Voz: no"; if (!_vozActiva && "speechSynthesis" in window) window.speechSynthesis.cancel(); };
+  var sig = document.getElementById("btnSig");
+  if (sig) sig.addEventListener("click", function(){ setTimeout(leerSit, 250); });
+})();
+</script>
+</body></html>

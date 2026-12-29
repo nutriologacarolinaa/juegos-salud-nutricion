@@ -110,7 +110,7 @@ h1,h2,h3{font-family:Fredoka,Poppins,sans-serif;font-weight:600;line-height:1.12
 }
 @keyframes pop{0%{transform:scale(.3);opacity:0}55%{transform:scale(1.1);opacity:1}75%{transform:scale(.95)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important}}
-.plate-empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:40px;z-index:4;pointer-events:none}
+.plate-empty{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;text-align:center;padding:10px 16px 6px;z-index:4;pointer-events:none}
 .plate-empty span{background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:9px 15px;color:var(--muted);font-size:.85rem;font-weight:600;box-shadow:var(--shadow-sm);line-height:1.5}
 .dessert{text-align:center}
 .dessert-bowl{width:196px;height:196px;border-radius:50%;background:radial-gradient(circle at 50% 40%, #fff 0 55%, #F7E4EA 60% 78%, #EDCBD6 79% 100%);border:5px solid #F0D4DD;position:relative;overflow:hidden;box-shadow:inset 0 5px 14px rgba(84,66,28,.06), 0 10px 20px rgba(84,66,28,.09);margin:0 auto}
@@ -376,6 +376,10 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;line-height:1.65;ma
 .recipe-card li{margin-bottom:6px}
 .recipe-card .rc-group{font-weight:700;margin:10px 0 4px;font-size:.9rem}
 footer b{color:var(--ink)}
+
+.plate-empty span{font-size:.82rem;padding:7px 13px}
+.center-lbl,.lbl-grasa,.plate-lbl{position:relative;z-index:7!important;text-shadow:0 1px 4px rgba(255,255,255,.95)}
+.adultos-pill{display:inline-block;background:#eef5ee;color:#2f5d33;border:1.5px solid #b9cdb4;border-radius:999px;padding:4px 12px;font-size:.82rem;font-weight:700;margin:6px 0 0}
 </style>
   <style>
 /* ===== Encabezado y pie de la plataforma (mismo que en los demás juegos) ===== */
