@@ -71,6 +71,13 @@ h1{font-family:"Baloo 2",Poppins,sans-serif;font-size:clamp(2rem,5.5vw,3.1rem);l
 .feedback-box h3{font-family:"Baloo 2",sans-serif;margin:0 0 6px;font-size:1.4rem}
 .note{font-size:.84rem;color:#6d5a68;text-align:center;margin-top:14px}
 @media(prefers-reduced-motion:reduce){.pack-card,.mode-btn,.seal-btn{transition:none}}
+
+.det-simple-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:12px auto 10px}
+.det-simple-btn{background:#fff;border:2px solid #b83684;color:#a63d5c;border-radius:999px;padding:10px 18px;font:inherit;font-weight:800;font-size:.94rem;min-height:46px;cursor:pointer;touch-action:manipulation}
+.det-simple-btn[aria-pressed="true"]{background:#fdeef5;border-color:#b83684;color:#7a1f56}
+.det-simple-note{display:none;background:#fff8ec;border:2px dashed #f0b22c;color:#5a4300;border-radius:18px;padding:12px 16px;margin:0 auto 14px;max-width:720px;font-weight:700;text-align:center;font-size:.95rem}
+body.modo-simple-68 .det-simple-note{display:block}
+body.modo-simple-68 .det-tech{display:none!important}
 </style>
 </head>
 <body>
@@ -82,7 +89,8 @@ h1{font-family:"Baloo 2",Poppins,sans-serif;font-size:clamp(2rem,5.5vw,3.1rem);l
   </div>
 
   <header class="hero">
-    <span class="kicker">🔍 Juego #1 · NOM-051 Fase 2 · Sin culpa ni miedo</span>
+    <span class="kicker det-tech">🔍 Juego #1 · NOM-051 Fase 2 · Sin culpa ni miedo</span>
+<div class="det-simple-bar"><button type="button" class="det-simple-btn" id="btnSimple68" aria-pressed="false">🧒 Modo simple (6–8 años)</button><button type="button" class="det-simple-btn" id="btnDetVoz" aria-pressed="true">🗣️ Voz: sí</button></div><div class="det-simple-note" id="detSimpleNote">💡 <strong>Pista para mini detectives:</strong> Los sellitos negros solo avisan si un producto tiene más azúcar, sal o grasa. ¡No significa comida prohibida! Solo ayuda a elegir con calma.</div>
     <h1>Detective de Etiquetas: El Caso del Sello</h1>
     <p class="lead">Un sello no significa «comida prohibida»: es una pista para combinar mejor y cuidar tus porciones. Gira el empaque, usa tu lupa y resuelve cada caso.</p>
   </header>
@@ -485,6 +493,36 @@ h1{font-family:"Baloo 2",Poppins,sans-serif;font-size:clamp(2rem,5.5vw,3.1rem);l
       const btn = document.querySelector('[data-seal="' + sealMap[e.key] + '"]');
       if (btn) btn.click();
     }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var voz = true, simple = false;
+  function hablar(txt){
+    if(!voz || !("speechSynthesis" in window) || !txt) return;
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(txt).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, ""));
+      u.lang = "es-MX"; u.rate = 0.96; u.pitch = 1.0;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  var bs = document.getElementById("btnSimple68");
+  var bv = document.getElementById("btnDetVoz");
+  if(bs) bs.addEventListener("click", function(){
+    simple = !simple;
+    document.body.classList.toggle("modo-simple-68", simple);
+    bs.setAttribute("aria-pressed", String(simple));
+    bs.textContent = simple ? "🧒 Modo simple activo (6–8 años)" : "🧒 Modo simple (6–8 años)";
+    if(simple) hablar("Modo simple activado. Los sellitos negros solo avisan qué tiene más azúcar, sal o grasa. No está prohibido.");
+  });
+  if(bv) bv.addEventListener("click", function(){
+    voz = !voz;
+    bv.setAttribute("aria-pressed", String(voz));
+    bv.textContent = voz ? "🗣️ Voz: sí" : "🤐 Voz: no";
+    if(!voz && "speechSynthesis" in window) window.speechSynthesis.cancel();
   });
 })();
 </script>

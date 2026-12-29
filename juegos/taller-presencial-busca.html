@@ -60,6 +60,13 @@ h1{font-family:"Baloo 2",Poppins,sans-serif;font-size:clamp(2.3rem,6.5vw,3.8rem)
 footer{text-align:center;color:#6d5a68;padding:10px 16px 34px}
 footer a{color:#a63d5c;font-weight:800;text-decoration:none}
 @media(prefers-reduced-motion:reduce){.alimento,.btn{transition:none}.alimento.sacudir,.alimento.brincar{animation:none}}
+
+/* === Fase 4: Voz normal, sonido suave y botones grandes para celular === */
+.t-av-bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px auto 12px;max-width:720px}
+.t-av-btn{background:#fff;border:2px solid #d96c85;color:#a63d5c;border-radius:999px;padding:9px 16px;font:inherit;font-weight:800;font-size:.9rem;min-height:46px;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 10px rgba(166,61,92,.08)}
+.t-av-btn[aria-pressed="false"]{border-color:#d8c8be;color:#6d5a68;box-shadow:none}
+button{min-height:46px;touch-action:manipulation}
+@media(max-width:600px){button,.btn{font-size:1rem}}
 </style>
 </head>
 <body>
@@ -273,6 +280,80 @@ nuevaRonda();
     if(s&&s.indexOf('plato-ninos.html')===0){f.setAttribute('src',s+(s.indexOf('?')>-1?'&':'?')+'solo=1');}
   });
 }catch(e){}})();
+</script>
+
+<script>
+(function(){
+  var _voz = true, _sfx = true, _AC = null;
+  function _playPop(){
+    if(!_sfx) return;
+    try{
+      _AC = _AC || new (window.AudioContext || window.webkitAudioContext)();
+      if(_AC.state === "suspended") _AC.resume();
+      var o = _AC.createOscillator(), g = _AC.createGain();
+      o.type = "sine"; o.frequency.value = 620;
+      g.gain.setValueAtTime(0.001, _AC.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.08, _AC.currentTime + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, _AC.currentTime + 0.14);
+      o.connect(g).connect(_AC.destination);
+      o.start(); o.stop(_AC.currentTime + 0.16);
+    }catch(e){}
+  }
+  function _hablar(txt){
+    if(!_voz || !("speechSynthesis" in window) || !txt) return;
+    try{
+      window.speechSynthesis.cancel();
+      var clean = String(txt).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, "").trim();
+      if(!clean) return;
+      var u = new SpeechSynthesisUtterance(clean.slice(0, 220));
+      u.lang = "es-MX"; u.rate = 0.96; u.pitch = 1.0;
+      var vs = window.speechSynthesis.getVoices() || [];
+      var v = vs.find(function(x){return /es[-_]MX/i.test(x.lang);}) ||
+              vs.find(function(x){return /es[-_]419|es[-_]US/i.test(x.lang);}) ||
+              vs.find(function(x){return /^es/i.test(x.lang);});
+      if(v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    }catch(e){}
+  }
+  var main = document.querySelector("main, .wrap, body");
+  if(main){
+    var bar = document.createElement("div");
+    bar.className = "t-av-bar";
+    bar.innerHTML =
+      '<button type="button" class="t-av-btn" id="tBtnSfx" aria-pressed="true">🔊 Sonido: sí</button>' +
+      '<button type="button" class="t-av-btn" id="tBtnVoz" aria-pressed="true">🗣️ Voz: sí</button>';
+    var nav = main.querySelector(".subnav, nav, h1");
+    if(nav) nav.insertAdjacentElement("afterend", bar);
+    else main.insertAdjacentElement("afterbegin", bar);
+    document.getElementById("tBtnSfx").addEventListener("click", function(e){
+      e.stopPropagation();
+      _sfx = !_sfx;
+      this.setAttribute("aria-pressed", String(_sfx));
+      this.textContent = _sfx ? "🔊 Sonido: sí" : "🔇 Sonido: no";
+      if(_sfx) _playPop();
+    });
+    document.getElementById("tBtnVoz").addEventListener("click", function(e){
+      e.stopPropagation();
+      _voz = !_voz;
+      this.setAttribute("aria-pressed", String(_voz));
+      this.textContent = _voz ? "🗣️ Voz: sí" : "🤐 Voz: no";
+      if(!_voz && "speechSynthesis" in window) window.speechSynthesis.cancel();
+      else _hablar("¡Listos para jugar en el taller!");
+    });
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("button");
+    if(!b || b.closest(".t-av-bar")) return;
+    _playPop();
+    var fb = document.querySelector(".msg, .feedback, #msg, #feedback, [role='status']");
+    if(fb){
+      setTimeout(function(){
+        var t = (fb.textContent || "").trim();
+        if(t && t.length > 3) _hablar(t);
+      }, 120);
+    }
+  });
+})();
 </script>
 </body>
 </html>

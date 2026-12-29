@@ -36,6 +36,15 @@
     .tag-next { background: #fbe3ec; color: #a63d5c; font-weight: 800; font-size: .82rem; padding: 5px 12px; border-radius: 999px; }
     .lab-reset { text-align: center; margin: 12px 0 36px; }
     .lab-reset button { background: transparent; border: 2px solid #e8b7c3; color: #a63d5c; border-radius: 999px; padding: 8px 16px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  
+    .btn-preview{background:#fff;border:2px solid #b83684;color:#a63d5c;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:.86rem;cursor:pointer;min-height:42px}
+    .btn-preview:hover{background:#fdeef5}
+    .lab-modal{position:fixed;inset:0;background:rgba(40,24,35,.48);display:none;align-items:center;justify-content:center;padding:16px;z-index:120}
+    .lab-modal.open{display:flex}
+    .lab-modal-card{background:#fff;border-radius:26px;max-width:480px;width:100%;padding:24px;box-shadow:0 20px 50px rgba(0,0,0,.22);border:3px solid #f0d8c8}
+    .lab-modal-card h3{margin:0 0 8px;font-family:"Baloo 2",Poppins,sans-serif;font-size:1.6rem;color:#a63d5c}
+    .lab-modal-card p{margin:8px 0;color:#4f424d;font-size:.95rem}
+    .lab-modal-close{margin-top:14px;background:#b83684;color:#fff;border:0;border-radius:999px;padding:10px 22px;font:inherit;font-weight:800;cursor:pointer;min-height:46px}
   </style>
 </head>
 <body>
@@ -119,7 +128,7 @@
                 <span>Gestión y presupuesto</span>
               </div>
               <div class="lab-foot">
-                <span class="tag-next">Próximamente · Ficha lista</span>
+                <span class="tag-next">Definido · En cola #1</span><button type="button" class="btn-preview" data-preview-title="Misión Tianguis" data-preview-desc="Edad 6–10 años · Presupuesto amable y colores del mercado. Los niños arman una canasta fresca eligiendo frutas, verduras y semillas de temporada, con voz guía y reacciones alegres. Prioridad: siguiente en construcción.">Ver ficha</button>
               </div>
             </div>
           </article>
@@ -137,7 +146,7 @@
                 <span>Alquimia culinaria</span>
               </div>
               <div class="lab-foot">
-                <span class="tag-next">Próximamente · Ficha lista</span>
+                <span class="tag-next">Definido · En cola #2</span><button type="button" class="btn-preview" data-preview-title="Chef Alquimista" data-preview-desc="Edad 6–10 años · Combina 2 o 3 ingredientes cotidianos para crear desayunos o colaciones divertidas y ver qué nutrientes suman en tu cuerpo (energía, defensas, pancita feliz). Sin culpa y sin contar calorías.">Ver ficha</button>
               </div>
             </div>
           </article>
@@ -155,7 +164,7 @@
                 <span>Arcade suave</span>
               </div>
               <div class="lab-foot">
-                <span class="tag-next">Próximamente · Ficha lista</span>
+                <span class="tag-next">Definido · En cola #3</span><button type="button" class="btn-preview" data-preview-title="Río de la Nutria" data-preview-desc="Edad 6–10 años · Juego de hidratación en el río con la nutria. Aprende cuándo tu cuerpo pide agua natural vs. bebidas azucaradas, con sonidos de agüita y burbujas en cada acierto.">Ver ficha</button>
               </div>
             </div>
           </article>
@@ -173,7 +182,7 @@
                 <span>Trivia con evidencia</span>
               </div>
               <div class="lab-foot">
-                <span class="tag-next">Próximamente · Ficha lista</span>
+                <span class="tag-next">Definido · En cola #4</span><button type="button" class="btn-preview" data-preview-title="Mitos al Aire" data-preview-desc="Edad 7–10 años y familia · Globos de mitos sobre la comida («el pan siempre es malo», «la fruta de noche engorda»). Al tocarlos, se transforman en mensajes reales, cálidos y basados en ciencia.">Ver ficha</button>
               </div>
             </div>
           </article>
@@ -225,5 +234,41 @@
       }
     })();
   </script>
+
+<div class="lab-modal" id="labModal" role="dialog" aria-modal="true" aria-labelledby="labModalTitle">
+  <div class="lab-modal-card">
+    <h3 id="labModalTitle"></h3>
+    <p id="labModalDesc"></p>
+    <p style="font-size:.86rem;color:#6d5a68"><strong>Estado:</strong> diseño y mecánica listos para construirse uno por página en la siguiente ronda.</p>
+    <button type="button" class="lab-modal-close" id="labModalClose">Cerrar</button>
+  </div>
+</div>
+<script>
+(function(){
+  var m = document.getElementById("labModal");
+  var t = document.getElementById("labModalTitle");
+  var d = document.getElementById("labModalDesc");
+  document.addEventListener("click", function(e){
+    var b = e.target.closest("[data-preview-title]");
+    if(!b) return;
+    t.textContent = b.getAttribute("data-preview-title");
+    d.textContent = b.getAttribute("data-preview-desc");
+    m.classList.add("open");
+    try{
+      if("speechSynthesis" in window){
+        window.speechSynthesis.cancel();
+        var u = new SpeechSynthesisUtterance(t.textContent + ". " + d.textContent);
+        u.lang = "es-MX"; u.rate = 0.96;
+        window.speechSynthesis.speak(u);
+      }
+    }catch(err){}
+  });
+  document.getElementById("labModalClose").addEventListener("click", function(){
+    m.classList.remove("open");
+    if("speechSynthesis" in window) window.speechSynthesis.cancel();
+  });
+  m.addEventListener("click", function(e){ if(e.target === m){ m.classList.remove("open"); if("speechSynthesis" in window) window.speechSynthesis.cancel(); } });
+})();
+</script>
 </body>
 </html>
