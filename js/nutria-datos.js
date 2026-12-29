@@ -67,7 +67,7 @@ const NUTRIA_DESAYUNOS = [
  {
   "n": "Huevito con frijoles",
   "d": "Huevo con frijoles y tortilla. Proteína y fibra para empezar fuerte.",
-  "foto": "https://live.staticflickr.com/3266/2426657413_b155e2d1d3_b.jpg",
+  "foto": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%2090%22%3E%3Crect%20width%3D%22120%22%20height%3D%2290%22%20rx%3D%2214%22%20fill%3D%22%23FFF7EC%22%2F%3E%3Cellipse%20cx%3D%2260%22%20cy%3D%2248%22%20rx%3D%2246%22%20ry%3D%2234%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23E8DCCF%22%20stroke-width%3D%224%22%2F%3E%3Cellipse%20cx%3D%2246%22%20cy%3D%2246%22%20rx%3D%2222%22%20ry%3D%2218%22%20fill%3D%22%23FFFDF6%22%20stroke%3D%22%23F0E4D8%22%20stroke-width%3D%222%22%2F%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2246%22%20r%3D%2210%22%20fill%3D%22%23F6C453%22%2F%3E%3Ccircle%20cx%3D%2242.5%22%20cy%3D%2242.5%22%20r%3D%222.6%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.85%22%2F%3E%3Cellipse%20cx%3D%2278%22%20cy%3D%2252%22%20rx%3D%2211%22%20ry%3D%227%22%20fill%3D%22%236D4C41%22%20transform%3D%22rotate%28-18%2078%2052%29%22%2F%3E%3Cellipse%20cx%3D%2272%22%20cy%3D%2260%22%20rx%3D%2210%22%20ry%3D%226.5%22%20fill%3D%22%235D4037%22%20transform%3D%22rotate%2814%2072%2060%29%22%2F%3E%3Cellipse%20cx%3D%2282%22%20cy%3D%2241%22%20rx%3D%229.5%22%20ry%3D%226%22%20fill%3D%22%237B5E52%22%20transform%3D%22rotate%2820%2082%2041%29%22%2F%3E%3Cellipse%20cx%3D%2268%22%20cy%3D%2245%22%20rx%3D%227%22%20ry%3D%224.5%22%20fill%3D%22%238D6E63%22%20transform%3D%22rotate%28-10%2068%2045%29%22%2F%3E%3C%2Fsvg%3E",
   "foto_titulo": "Scrambled Eggs with Chorizo, Cannelini Beans, Cherry Tomatoes - The Maling Room"
  },
  {
