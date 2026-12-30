@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>Arma tu snack Online · Taller 2</title>
+<style>
+:root{
+  --card:#fff;--ink:#23313d;--muted:#536675;--blue:#2b6fb8;--green:#218757;--green-soft:#e6f6ed;
+  --amber:#d98a12;--amber-soft:#fff6e0;--line:#d5e2eb;--shadow:0 12px 26px rgba(24,54,82,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#eef6ff 0%,#f7fcf9 60%,#fff8ec 100%);color:var(--ink);min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:12px 14px 40px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.nav{display:flex;gap:6px}
+.back{text-decoration:none;color:var(--blue);font-weight:800;font-size:13px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 12px}
+.audio-btn{border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:800;font-size:12.5px;border-radius:999px;padding:7px 12px;cursor:pointer}
+.audio-btn.off{opacity:.6}
+header{text-align:center;margin-bottom:10px}
+.badge{display:inline-block;background:#e4f2ff;border:1.5px solid #a9cef0;color:#1b518a;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:4px}
+h1{font-size:clamp(22px,6vw,29px);margin:0;color:#1b426b}
+.sub{margin:3px 0 0;font-size:13.5px;color:var(--muted)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.step{background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:7px 4px;text-align:center;font-size:11.5px;font-weight:800;color:#5a6e7d}
+.step.active{border-color:var(--blue);background:#e6f2ff;color:#184a80}
+.step.done{border-color:var(--green);background:var(--green-soft);color:#145637}
+
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:13px;box-shadow:var(--shadow);margin-bottom:12px}
+.m-title{margin:0 0 4px;font-size:17px;color:#1b426b}
+.m-desc{margin:0 0 10px;font-size:13.5px;color:var(--muted);line-height:1.38}
+
+/* Lonchera visual */
+.lunchbox{background:#f3f9ff;border:2.5px dashed #9cc0e3;border-radius:18px;padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.slot{min-height:70px;background:#fff;border:2px solid #d5e2eb;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;text-align:center;font-size:11.5px;font-weight:800;color:#667a8a}
+.slot.fixed{border-color:#d98a12;background:var(--amber-soft);color:#6e4604}
+.slot.filled{border-color:var(--green);background:var(--green-soft);color:#144d31;animation:pop .26s ease}
+.slot .em{font-size:26px;line-height:1}
+
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bar-item{background:#f7fafc;border:1.5px solid var(--line);border-radius:11px;padding:6px;text-align:center;font-size:11px;font-weight:800;color:#5a6e7d}
+.bar-item.on{border-color:#3ea872;background:#e8f9ef;color:#134e31}
+
+.msg{margin-top:9px;min-height:42px;border-radius:14px;padding:9px 11px;font-size:13.5px;font-weight:700;line-height:1.35;background:#f4f8fc;color:#223e59;text-align:center}
+.msg.good{background:var(--green-soft);color:#124a2f}
+.msg.warn{background:var(--amber-soft);color:#694205}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.item-btn{appearance:none;border:2px solid var(--line);background:#fbfdff;border-radius:15px;padding:10px 5px;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:var(--ink);font-family:inherit;font-size:12px;font-weight:800;box-shadow:0 3px 0 #d5e2eb}
+.item-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #d5e2eb}
+.item-btn:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+.item-btn .em{font-size:28px;line-height:1}
+.item-btn.used{border-color:var(--green);background:var(--green-soft)}
+
+.result{display:none;background:var(--green-soft);border:2px solid var(--green);border-radius:22px;padding:15px 14px;text-align:center;box-shadow:var(--shadow)}
+.result.show{display:block;animation:pop .3s ease}
+.result.warn{background:var(--amber-soft);border-color:var(--amber)}
+.result h2{margin:0 0 6px;font-size:19px}
+.result p{margin:0 0 12px;font-size:14px;line-height:1.4}
+.btn{border:none;background:var(--green);color:#fff;font-size:15.5px;font-weight:800;border-radius:14px;padding:13px 18px;width:100%;cursor:pointer;box-shadow:0 4px 0 #16603d}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #16603d}
+.ghost{margin-top:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:13.5px;font-weight:800;border-radius:12px;padding:10px;width:100%;cursor:pointer}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.b-box{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 4px;font-size:11.5px;font-weight:800;color:#627584}
+.b-box.earned{border-color:var(--green);background:#e8f9ef;color:#145032}
+.b-box span{display:block;font-size:22px;margin-bottom:2px}
+.parent-box{display:none;margin-top:10px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.46}
+.parent-box.show{display:block}
+.parent-box ul{margin:4px 0 0;padding-left:18px}
+@keyframes pop{0%{transform:scale(.93);opacity:.7}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.slot.filled,.result.show{animation:none !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="nav">
+      <a class="back" href="taller2-online.html">← Online</a>
+      <a class="back" href="taller2.html">Taller 2</a>
+    </div>
+    <button class="audio-btn" id="audioBtn" type="button" aria-pressed="true">🔊 Voz y sonidos</button>
+  </div>
+
+  <header>
+    <span class="badge">🏡 Versión Online · En casa</span>
+    <h1>Arma tu snack Online</h1>
+    <p class="sub">3 retos de lonchera jugando. Sin exámenes ni alimentos prohibidos.</p>
+  </header>
+
+  <div class="steps">
+    <div class="step active" id="st1">1. Escuela</div>
+    <div class="step" id="st2">2. Sorpresa</div>
+    <div class="step" id="st3">3. A jugar</div>
+  </div>
+
+  <section class="box">
+    <h2 class="m-title" id="mTitle"></h2>
+    <p class="m-desc" id="mDesc"></p>
+
+    <div class="lunchbox" id="lunchbox"></div>
+
+    <div class="bars">
+      <div class="bar-item" id="barColor">🌈 Color/fibra</div>
+      <div class="bar-item" id="barEnergy">⚡ Energía</div>
+      <div class="bar-item" id="barPower">💪 Fuerza</div>
+    </div>
+
+    <div class="msg" id="msg">Toca los alimentos para llenar tu lonchera.</div>
+  </section>
+
+  <section class="box" id="pickerBox">
+    <div class="grid" id="foodGrid"></div>
+    <button class="ghost" id="clearBtn" type="button" style="margin-top:10px">Vaciar lonchera</button>
+  </section>
+
+  <section class="result" id="resultCard" aria-live="polite">
+    <h2 id="rTitle"></h2>
+    <p id="rText"></p>
+    <div class="badges" id="badgesRow" style="display:none">
+      <div class="b-box" id="bd1"><span>🎒</span>Escuela</div>
+      <div class="b-box" id="bd2"><span>🧩</span>Equilibrio</div>
+      <div class="b-box" id="bd3"><span>🏃</span>Energía</div>
+    </div>
+    <button class="btn" id="rBtn" type="button"></button>
+    <button class="ghost" id="parentBtn" type="button" style="display:none">Ver resumen para papás / consulta</button>
+    <div class="parent-box" id="parentBox">
+      <strong>Resumen silencioso de juego</strong>
+      <ul id="parentList"></ul>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  // t: "color" (fruta/verdura), "energy" (cereal/pan), "power" (proteína/grasa buena), "extra" (antojo ocasional)
+  var ITEMS = [
+    { n:"Manzana", em:"🍎", t:"color" },
+    { n:"Zanahoria", em:"🥕", t:"color" },
+    { n:"Fresas", em:"🍓", t:"color" },
+    { n:"Avena", em:"🥣", t:"energy" },
+    { n:"Pan integral", em:"🥪", t:"energy" },
+    { n:"Palomitas", em:"🍿", t:"energy" },
+    { n:"Yogur natural", em:"🥛", t:"power" },
+    { n:"Cacahuates", em:"🥜", t:"power" },
+    { n:"Queso", em:"🧀", t:"power" },
+    { n:"Galletas dulces", em:"🍪", t:"extra" },
+    { n:"Papas", em:"🍟", t:"extra" },
+    { n:"Jugo de caja", em:"🧃", t:"extra" }
+  ];
+
+  var MISSIONS = {
+    1: { title:"Reto 1: Recreo en la escuela", desc:"Elige 3 cosas distintas para tener color/fibra, energía y fuerza.", fixed:null, need:3 },
+    2: { title:"Reto 2: Mochila sorpresa", desc:"Ya traes unas galletas dulces (¡no pasa nada!). Elige 2 acompañantes para equilibrarla.", fixed:{ n:"Galletas", em:"🍪", t:"extra" }, need:2 },
+    3: { title:"Reto 3: Antes de correr y jugar", desc:"Arma un snack completo que te dé energía duradera (color/fibra + energía + fuerza).", fixed:null, need:3 }
+  };
+
+  var mission = 1, picks = [], soundOn = true, audioCtx = null;
+  var stats = { attempts: {1:0,2:0,3:0}, balancedM2:false, earned:{1:false,2:false,3:false} };
+
+  function ctx(){
+    if (!soundOn) return null;
+    try {
+      if (!audioCtx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    } catch(e){}
+    return audioCtx;
+  }
+  function tone(f,d,t,v,ef,dl){
+    var c=ctx(); if(!c) return;
+    var n=c.currentTime+(dl||0), o=c.createOscillator(), g=c.createGain();
+    o.type=t||"sine"; o.frequency.setValueAtTime(f,n);
+    if(ef) o.frequency.exponentialRampToValueAtTime(ef,n+d);
+    g.gain.setValueAtTime(.0001,n); g.gain.linearRampToValueAtTime(v||.07,n+.02);
+    g.gain.exponentialRampToValueAtTime(.0001,n+d);
+    o.connect(g); g.connect(c.destination); o.start(n); o.stop(n+d+.03);
+  }
+  function speak(txt){
+    if (!soundOn || !("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(txt).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,""));
+      u.lang="es-MX"; u.rate=0.95; u.pitch=0.97; u.volume=0.95;
+      var vs = window.speechSynthesis.getVoices()||[];
+      var bad=/whisper|boing|trinoids|zarvox|albert|bells|bubbles|novelty/i;
+      var es = vs.filter(function(v){ return /^es[-_]MX/i.test(v.lang||"") && !bad.test(v.name||""); });
+      if(es[0]) u.voice=es[0];
+      window.speechSynthesis.speak(u);
+    } catch(e){}
+  }
+
+  function currentTypes(){
+    var map = { color:false, energy:false, power:false, extra:0 };
+    var list = MISSIONS[mission].fixed ? [MISSIONS[mission].fixed].concat(picks) : picks;
+    list.forEach(function(x){ if(x.t==="extra") map.extra++; else map[x.t]=true; });
+    return map;
+  }
+  function render(){
+    var m = MISSIONS[mission];
+    document.getElementById("mTitle").textContent = m.title;
+    document.getElementById("mDesc").textContent = m.desc;
+    for (var i=1;i<=3;i++){
+      var el = document.getElementById("st"+i);
+      el.className = "step" + (i<mission ? " done" : i===mission ? " active" : "");
+    }
+    var list = m.fixed ? [m.fixed].concat(picks) : picks;
+    var lh = "";
+    for (var s=0; s<3; s++){
+      if (s < list.length) {
+        var it = list[s];
+        var cls = (m.fixed && s===0) ? "slot fixed" : "slot filled";
+        lh += '<div class="'+cls+'"><span class="em">'+it.em+'</span><span>'+it.n+'</span></div>';
+      } else {
+        lh += '<div class="slot">'+(s+1)+'</div>';
+      }
+    }
+    document.getElementById("lunchbox").innerHTML = lh;
+    var ty = currentTypes();
+    document.getElementById("barColor").className = "bar-item" + (ty.color ? " on" : "");
+    document.getElementById("barEnergy").className = "bar-item" + (ty.energy ? " on" : "");
+    document.getElementById("barPower").className = "bar-item" + (ty.power ? " on" : "");
+
+    var full = picks.length >= m.need;
+    var gh = "";
+    ITEMS.forEach(function(it, idx){
+      var used = picks.some(function(p){ return p.n===it.n; });
+      gh += '<button class="item-btn'+(used?' used':'')+'" type="button" data-i="'+idx+'" '+(full && !used ? 'disabled' : '')+'><span class="em">'+it.em+'</span><span>'+it.n+'</span></button>';
+    });
+    document.getElementById("foodGrid").innerHTML = gh;
+    document.querySelectorAll(".item-btn").forEach(function(b){
+      b.addEventListener("click", function(){
+        toggleItem(ITEMS[parseInt(this.getAttribute("data-i"),10)]);
+      });
+    });
+  }
+
+  function toggleItem(it){
+    var idx = picks.findIndex(function(p){ return p.n===it.n; });
+    if (idx >= 0) {
+      picks.splice(idx, 1);
+      tone(300,.08,"sine",.05,230,0);
+      render(); return;
+    }
+    if (picks.length >= MISSIONS[mission].need) return;
+    picks.push(it);
+    tone(440,.09,"triangle",.06,620,0);
+    render();
+    var msgEl = document.getElementById("msg");
+    if (it.t === "extra") {
+      msgEl.className = "msg warn";
+      msgEl.textContent = "Se vale de vez en cuando. Veamos qué falta para equilibrar la lonchera.";
+    } else {
+      msgEl.className = "msg good";
+      var lbl = it.t==="color" ? "color y fibra" : it.t==="energy" ? "energía" : "fuerza";
+      msgEl.textContent = "¡Buen toque! " + it.n + " suma " + lbl + ".";
+    }
+    if (picks.length === MISSIONS[mission].need) {
+      setTimeout(evaluate, 420);
+    }
+  }
+
+  function evaluate(){
+    stats.attempts[mission]++;
+    var ty = currentTypes();
+    var ok = false, title = "", text = "";
+    if (mission === 2) {
+      // Ya viene 1 antojo fijo: pasa si suma color + fuerza o color + energía sin agregar otro antojo
+      var goodCount = (ty.color?1:0) + (ty.energy?1:0) + (ty.power?1:0);
+      ok = (goodCount >= 2 && ty.extra === 1);
+      if (ok) {
+        stats.balancedM2 = true;
+        title = "¡Mochila equilibrada! Sellito ganado";
+        text = "No quitaste las galletas: las acompañaste con alimentos que te dan fuerza y fibra.";
+      } else {
+        title = "¡Casi! Equilibremos las galletas";
+        text = "Prueba cambiar uno por una fruta/verdura y otro por proteína o energía.";
+      }
+    } else {
+      ok = (ty.color && ty.energy && ty.power);
+      if (ok) {
+        title = mission===1 ? "¡Snack completo para el recreo!" : "¡Listo para correr y jugar!";
+        text = "Juntaste color/fibra, energía y fuerza en una sola lonchera.";
+      } else {
+        var missing = [];
+        if (!ty.color) missing.push("color/fibra");
+        if (!ty.energy) missing.push("energía");
+        if (!ty.power) missing.push("fuerza");
+        title = "¡Muy cerca! Falta un toque";
+        text = "Te faltó sumar: " + missing.join(" y ") + ". ¡Puedes ajustar tu lonchera!";
+      }
+    }
+
+    var rc = document.getElementById("resultCard");
+    var rBtn = document.getElementById("rBtn");
+    rc.className = "result show" + (ok ? "" : " warn");
+    document.getElementById("rTitle").textContent = title;
+    document.getElementById("rText").textContent = text;
+    document.getElementById("pickerBox").style.display = "none";
+    if (ok) {
+      stats.earned[mission] = true;
+      tone(523,.12,"sine",.07,659,0); tone(659,.14,"sine",.07,784,.11); tone(784,.2,"triangle",.07,1046,.22);
+      speak(title + ". " + text);
+      if (mission < 3) {
+        rBtn.textContent = "Siguiente reto →";
+        rBtn.onclick = function(){ nextMission(mission+1); };
+      } else {
+        document.getElementById("badgesRow").style.display = "grid";
+        document.getElementById("bd1").classList.toggle("earned", stats.earned[1]);
+        document.getElementById("bd2").classList.toggle("earned", stats.earned[2]);
+        document.getElementById("bd3").classList.toggle("earned", stats.earned[3]);
+        document.getElementById("parentBtn").style.display = "block";
+        document.getElementById("parentList").innerHTML = [
+          "Reto 1 (escuela): logrado en " + stats.attempts[1] + " intento(s).",
+          "Reto 2 (mochila sorpresa con antojo): " + (stats.balancedM2 ? "equilibró las galletas sin eliminarlas" : "en práctica") + " en " + stats.attempts[2] + " intento(s).",
+          "Reto 3 (antes de jugar): logrado en " + stats.attempts[3] + " intento(s)."
+        ].map(function(t){ return "<li>"+t+"</li>"; }).join("");
+        rBtn.textContent = "Jugar los 3 retos otra vez";
+        rBtn.onclick = function(){ stats={attempts:{1:0,2:0,3:0},balancedM2:false,earned:{1:false,2:false,3:false}}; document.getElementById("badgesRow").style.display="none"; document.getElementById("parentBtn").style.display="none"; document.getElementById("parentBox").classList.remove("show"); nextMission(1); };
+      }
+    } else {
+      tone(310,.16,"triangle",.06,240,0);
+      speak(text);
+      rBtn.textContent = "Ajustar lonchera";
+      rBtn.onclick = function(){
+        rc.className = "result";
+        document.getElementById("pickerBox").style.display = "block";
+        picks = [];
+        document.getElementById("msg").className = "msg";
+        document.getElementById("msg").textContent = "Prueba otra combinación para llenar las 3 barras.";
+        render();
+      };
+    }
+  }
+
+  function nextMission(num){
+    mission = num; picks = [];
+    document.getElementById("resultCard").className = "result";
+    document.getElementById("pickerBox").style.display = "block";
+    document.getElementById("msg").className = "msg";
+    document.getElementById("msg").textContent = "Toca los alimentos para llenar tu lonchera.";
+    render();
+  }
+
+  document.getElementById("clearBtn").addEventListener("click", function(){ picks=[]; render(); });
+  document.getElementById("parentBtn").addEventListener("click", function(){ document.getElementById("parentBox").classList.toggle("show"); });
+  document.getElementById("audioBtn").addEventListener("click", function(){
+    soundOn = !soundOn;
+    this.classList.toggle("off", !soundOn);
+    this.setAttribute("aria-pressed", soundOn?"true":"false");
+    this.textContent = soundOn ? "🔊 Voz y sonidos" : "🔇 En silencio";
+    if (!soundOn && "speechSynthesis" in window) try { window.speechSynthesis.cancel(); } catch(e){}
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

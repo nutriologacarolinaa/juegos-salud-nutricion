@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>Taller 2 Online · Juega en casa</title>
+<style>
+:root{
+  --bg:#f3fbf6;
+  --card:#ffffff;
+  --ink:#193529;
+  --muted:#4b695b;
+  --green:#218757;
+  --green-soft:#e5f7ed;
+  --amber:#d98a12;
+  --line:#cde5d6;
+  --shadow:0 10px 28px rgba(21,76,49,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#eefaf3 0%,#f4f9ff 65%,#eef7f2 100%);color:var(--ink);min-height:100vh}
+.wrap{max-width:960px;margin:0 auto;padding:18px 16px 56px}
+.nav{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.back{display:inline-flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 14px;color:var(--green);font-weight:800;font-size:14px;text-decoration:none}
+.pill{display:inline-flex;align-items:center;gap:6px;background:var(--green-soft);border:1.5px solid #9fd9ba;border-radius:999px;padding:6px 12px;color:#145c38;font-size:12.5px;font-weight:800}
+h1{font-size:clamp(28px,6vw,40px);margin:4px 0 8px;letter-spacing:-.02em;color:#12442c}
+.lead{margin:0 0 18px;font-size:16px;color:var(--muted);line-height:1.45;max-width:680px}
+.cards{display:grid;gap:16px}
+@media(min-width:740px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:22px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.ico{font-size:52px;line-height:1;margin-bottom:4px}
+.card h2{margin:0;font-size:20px;color:#13442c}
+.tag{font-size:12px;font-weight:800;color:#1a6e47;background:#eaf8f0;border-radius:999px;padding:4px 10px}
+.card p{margin:0;font-size:14px;color:var(--muted);line-height:1.42;flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:48px;background:var(--green);color:#fff;text-decoration:none;font-weight:800;font-size:15.5px;border-radius:16px;padding:12px 18px;margin-top:8px;box-shadow:0 4px 0 #16603d}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #16603d}
+.info{margin-top:22px;background:#fff;border:2px solid var(--line);border-radius:22px;padding:16px 18px;font-size:14px;color:var(--muted);line-height:1.5}
+.info strong{color:var(--ink)}
+footer{text-align:center;color:#557264;font-size:13px;margin-top:24px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="nav">
+    <a class="back" href="taller2.html">← Volver a Taller 2</a>
+    <span class="pill">🏡 Versión Online · En casa</span>
+  </div>
+
+  <h1>Taller 2 Online</h1>
+  <p class="lead">3 juegos nuevos para reforzar lo aprendido en el taller <strong>jugando en casa</strong>. Sin exámenes, sin culpa y con retos divertidos para ganar sellitos.</p>
+
+  <section class="cards" aria-label="Juegos online de Taller 2">
+    <article class="card">
+      <div class="ico">🦠</div>
+      <span class="tag">3 misiones · Niño o niña</span>
+      <h2>Microbiota Online</h2>
+      <p>Descubre qué gusta a tus 6 bacterias, despiértalas con colores variados y rescata la pancita.</p>
+      <a class="btn" href="taller2-online-microbiota.html">Jugar Microbiota</a>
+    </article>
+
+    <article class="card">
+      <div class="ico">🎒</div>
+      <span class="tag">3 retos de lonchera</span>
+      <h2>Arma tu snack Online</h2>
+      <p>Equilibra energía, fuerza y colores en la escuela, con mochila sorpresa y antes de jugar.</p>
+      <a class="btn" href="taller2-online-snacks.html">Jugar Snacks</a>
+    </article>
+
+    <article class="card">
+      <div class="ico">🍦</div>
+      <span class="tag">6 escenas interactivas</span>
+      <h2>¿Hambre o antojo? Online</h2>
+      <p>Escucha a tu pancita y a tu boquita en situaciones reales y elige cómo cuidarte sin culpa.</p>
+      <a class="btn" href="taller2-online-hambre.html">Jugar Hambre o antojo</a>
+    </article>
+  </section>
+
+  <section class="info">
+    <strong>Para papás y consulta:</strong> cada juego verifica el aprendizaje <em>dentro de la mecánica</em> (variedad, equilibrio y cómo corrige después de explorar), sin preguntas tipo examen ni calificaciones. Al terminar las misiones verán un botón discreto de resumen.
+  </section>
+
+  <footer><p><strong>Dulce Carolina Abarca Martínez</strong> · Nutrióloga clínica · @nutriologacarolinaa</p></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<title>¿Hambre o antojo? Online · Taller 2</title>
+<style>
+:root{
+  --card:#fff;--ink:#312533;--muted:#68556b;--pink:#d6336c;--pink-soft:#ffebf2;
+  --green:#218757;--green-soft:#e6f6ed;--amber:#d98a12;--amber-soft:#fff6df;
+  --line:#ebd5df;--shadow:0 12px 26px rgba(105,36,64,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(180deg,#fff3f7 0%,#fff9ee 65%,#eefaf3 100%);color:var(--ink);min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:12px 14px 40px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.nav{display:flex;gap:6px}
+.back{text-decoration:none;color:var(--pink);font-weight:800;font-size:13px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 12px}
+.audio-btn{border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:800;font-size:12.5px;border-radius:999px;padding:7px 12px;cursor:pointer}
+.audio-btn.off{opacity:.6}
+header{text-align:center;margin-bottom:10px}
+.badge{display:inline-block;background:var(--pink-soft);border:1.5px solid #f4b6cc;color:#991d4a;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 10px;margin-bottom:4px}
+h1{font-size:clamp(22px,6vw,29px);margin:0;color:#7a1c3f}
+.sub{margin:3px 0 0;font-size:13.5px;color:var(--muted)}
+
+.progress{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:10px}
+.dot{height:10px;border-radius:999px;background:#ebd5df}
+.dot.active{background:var(--pink)}
+.dot.done{background:var(--green)}
+
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}
+.scene-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.scene-em{font-size:42px;line-height:1}
+.scene-meta small{display:block;font-weight:800;font-size:11.5px;color:var(--pink);text-transform:uppercase}
+.scene-meta h2{margin:2px 0 0;font-size:17px;line-height:1.28}
+
+.clues{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.clue-btn{appearance:none;border:2px solid var(--line);background:#fff9fb;border-radius:16px;padding:10px 8px;cursor:pointer;font-family:inherit;font-size:12.5px;font-weight:800;color:var(--ink);text-align:center;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.clue-btn .em{font-size:24px}
+.clue-btn.revealed{border-color:#2b6fb8;background:#eef6ff;color:#184a80}
+.clue-text{min-height:40px;font-size:13px;color:#2e485c;background:#f4f9fd;border-radius:12px;padding:8px 10px;text-align:center;font-weight:600;margin-bottom:10px}
+
+.actions{display:grid;gap:8px}
+.act-btn{appearance:none;border:2px solid var(--line);background:#fff;border-radius:16px;padding:13px 14px;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:800;color:var(--ink);text-align:left;display:flex;align-items:center;gap:10px;min-height:54px;box-shadow:0 3px 0 #ebd5df}
+.act-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #ebd5df}
+.act-btn .em{font-size:22px}
+.act-btn:disabled{opacity:.5;cursor:not-allowed}
+
+.feedback{display:none;margin-top:12px;border-radius:18px;padding:13px;border:2px solid var(--green);background:var(--green-soft);text-align:center}
+.feedback.show{display:block;animation:pop .28s ease}
+.feedback.warn{border-color:var(--amber);background:var(--amber-soft)}
+.feedback p{margin:0 0 10px;font-size:14px;line-height:1.4;font-weight:600}
+.btn{border:none;background:var(--green);color:#fff;font-size:15px;font-weight:800;border-radius:14px;padding:12px 18px;width:100%;cursor:pointer;box-shadow:0 4px 0 #16603d}
+.ghost{margin-top:8px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:13.5px;font-weight:800;border-radius:12px;padding:10px;width:100%;cursor:pointer}
+
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.b-box{background:#fff;border:2px solid var(--line);border-radius:14px;padding:8px 4px;font-size:11.5px;font-weight:800;color:#6d5a68;text-align:center}
+.b-box.earned{border-color:var(--green);background:#e8f9ef;color:#145032}
+.b-box span{display:block;font-size:22px;margin-bottom:2px}
+.parent-box{display:none;margin-top:10px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.46}
+.parent-box.show{display:block}
+.parent-box ul{margin:4px 0 0;padding-left:18px}
+@keyframes pop{0%{transform:scale(.93);opacity:.7}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.feedback.show{animation:none !important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="nav">
+      <a class="back" href="taller2-online.html">← Online</a>
+      <a class="back" href="taller2.html">Taller 2</a>
+    </div>
+    <button class="audio-btn" id="audioBtn" type="button" aria-pressed="true">🔊 Voz y sonidos</button>
+  </div>
+
+  <header>
+    <span class="badge">🏡 Versión Online · En casa</span>
+    <h1>¿Hambre o antojo? Online</h1>
+    <p class="sub">Escucha a tu pancita y a tu boquita en 6 escenas. Sin exámenes ni culpa.</p>
+  </header>
+
+  <div class="progress" id="progress"></div>
+
+  <section class="box" id="sceneBox">
+    <div class="scene-top">
+      <div class="scene-em" id="sEm"></div>
+      <div class="scene-meta">
+        <small id="sMoment"></small>
+        <h2 id="sTitle"></h2>
+      </div>
+    </div>
+
+    <div class="clues">
+      <button class="clue-btn" id="btnPancita" type="button"><span class="em">🫃</span>Escuchar a la pancita</button>
+      <button class="clue-btn" id="btnBoquita" type="button"><span class="em">👄</span>Escuchar a la boquita</button>
+    </div>
+    <div class="clue-text" id="clueText">Toca un botón arriba para escuchar las pistas del cuerpo antes de decidir.</div>
+
+    <div class="actions" id="actions"></div>
+
+    <div class="feedback" id="feedback" aria-live="polite">
+      <p id="fbText"></p>
+      <button class="btn" id="nextBtn" type="button">Siguiente escena →</button>
+    </div>
+  </section>
+
+  <section class="box" id="endBox" style="display:none;text-align:center">
+    <h2 style="margin:0 0 6px">🎉 ¡Completaste las 6 escenas!</h2>
+    <p style="margin:0 0 8px;font-size:14px;color:var(--muted)">Aprendiste a escuchar las señales de tu cuerpo y disfrutar sin culpa.</p>
+    <div class="badges">
+      <div class="b-box" id="bd1"><span>🫃</span>Escucha</div>
+      <div class="b-box" id="bd2"><span>💧</span>Pausa</div>
+      <div class="b-box" id="bd3"><span>💛</span>Sin culpa</div>
+    </div>
+    <button class="btn" id="replayBtn" type="button">Jugar otra vez</button>
+    <button class="ghost" id="parentBtn" type="button">Ver resumen para papás / consulta</button>
+    <div class="parent-box" id="parentBox">
+      <strong>Resumen silencioso de juego</strong>
+      <ul id="parentList"></ul>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var SCENES = [
+    {
+      moment:"Escena 1 · Mañana", em:"🥣",
+      title:"Acabas de despertar y tu panza suena suave.",
+      pancita:"Ruge bajito y pide energía para empezar el día.",
+      boquita:"Aceptaría casi cualquier desayuno rico.",
+      actions:[
+        { em:"🍽️", text:"Desayunar algo que me nutre", ok:true, fb:"¡Exacto! Cuando la pancita ruge suave al despertar, es hambre real y necesita energía." },
+        { em:"🎮", text:"Seguir jugando sin comer", ok:false, fb:"Sin desayuno la energía baja pronto. Mejor darle algo rico a la pancita." }
+      ]
+    },
+    {
+      moment:"Escena 2 · Tarde en casa", em:"🧁",
+      title:"Ya comiste hace poco, pero viste un pastel en la mesa.",
+      pancita:"Está tranquila y todavía se siente llena.",
+      boquita:"¡Se le antojó solo de verlo!",
+      actions:[
+        { em:"💧", text:"Tomar agua y pensar si me cabe un poquito", ok:true, fb:"¡Muy bien! Escuchaste que era antojo. Hacer una pausa ayuda a decidir con calma y sin culpa." },
+        { em:"🍽️", text:"Servirme un plato enorme aunque estoy lleno", ok:false, fb:"Si la pancita ya está llena, comer mucho puede incomodar. Un poquito después sabe mejor." }
+      ]
+    },
+    {
+      moment:"Escena 3 · Después del recreo", em:"⚽",
+      title:"Corriste muchísimo y tienes calor y la boca seca.",
+      pancita:"No ruge, solo siente sed y calor.",
+      boquita:"Piensa en algo frío y dulce.",
+      actions:[
+        { em:"💧", text:"Tomar agua primero y descansar", ok:true, fb:"¡Genial! Muchas veces el cuerpo pide agua antes que comida." },
+        { em:"🍭", text:"Comer muchos dulces sin agua", ok:false, fb:"Los dulces no quitan la sed. Primero toma agua y luego revisa cómo se siente tu pancita." }
+      ]
+    },
+    {
+      moment:"Escena 4 · Viendo tele", em:"📺",
+      title:"Estás aburrido y quieres buscar botana en la cocina.",
+      pancita:"Está en calma, sin ruiditos.",
+      boquita:"Quiere algo crujiente para entretenerse.",
+      actions:[
+        { em:"🎨", text:"Cambiar de juego, estirarme o tomar agua", ok:true, fb:"¡Súper pausa! A veces no es hambre ni antojo, solo aburrimiento." },
+        { em:"🍟", text:"Comer botana sin hambre", ok:false, fb:"Cuando es aburrimiento, buscar algo divertido ayuda más que llenar la pancita." }
+      ]
+    },
+    {
+      moment:"Escena 5 · Fiesta de cumpleaños", em:"🎂",
+      title:"Llegó la hora del pastel y te encanta celebrar.",
+      pancita:"Tiene un pequeño espacio cómodo.",
+      boquita:"Está feliz de compartir un pedazo.",
+      actions:[
+        { em:"🎉", text:"Disfrutar una rebanada despacio y sin culpa", ok:true, fb:"¡Claro que sí! En una fiesta se vale disfrutar un antojo con calma y alegría." },
+        { em:"😔", text:"Sentir culpa porque es pastel", ok:false, fb:"Ningún alimento da culpa. Comerlo despacio y en momentos especiales es totalmente sano." }
+      ]
+    },
+    {
+      moment:"Escena 6 · Noche", em:"🌙",
+      title:"Ya pasó un buen rato desde la comida y tu panza pide cena.",
+      pancita:"Se siente vacía y pide algo calentito.",
+      boquita:"Cualquier cena rica suena bien.",
+      actions:[
+        { em:"🥣", text:"Cenar algo ligero y nutritivo", ok:true, fb:"¡Muy bien! Atender el hambre real de la noche te ayuda a descansar mejor." },
+        { em:"🍬", text:"Comer solo dulces antes de dormir", ok:false, fb:"Los dulces solos dejan energía muy alta un ratito. Mejor una cena ligera que cuide tu pancita." }
+      ]
+    }
+  ];
+
+  var idx = 0, soundOn = true, audioCtx = null;
+  var cluesUsed = 0, mindful = 0, panSeen = false, bocSeen = false;
+
+  function ctx(){
+    if (!soundOn) return null;
+    try {
+      if (!audioCtx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) audioCtx = new AC(); }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    } catch(e){}
+    return audioCtx;
+  }
+  function tone(f,d,t,v,ef,dl){
+    var c=ctx(); if(!c) return;
+    var n=c.currentTime+(dl||0), o=c.createOscillator(), g=c.createGain();
+    o.type=t||"sine"; o.frequency.setValueAtTime(f,n);
+    if(ef) o.frequency.exponentialRampToValueAtTime(ef,n+d);
+    g.gain.setValueAtTime(.0001,n); g.gain.linearRampToValueAtTime(v||.07,n+.02);
+    g.gain.exponentialRampToValueAtTime(.0001,n+d);
+    o.connect(g); g.connect(c.destination); o.start(n); o.stop(n+d+.03);
+  }
+  function speak(txt){
+    if (!soundOn || !("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(String(txt).replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,""));
+      u.lang="es-MX"; u.rate=0.95; u.pitch=0.97; u.volume=0.95;
+      var vs = window.speechSynthesis.getVoices()||[];
+      var bad=/whisper|boing|trinoids|zarvox|albert|bells|bubbles|novelty/i;
+      var es = vs.filter(function(v){ return /^es[-_]MX/i.test(v.lang||"") && !bad.test(v.name||""); });
+      if(es[0]) u.voice=es[0];
+      window.speechSynthesis.speak(u);
+    } catch(e){}
+  }
+
+  function renderProgress(){
+    var ph = "";
+    for (var i=0;i<SCENES.length;i++){
+      ph += '<div class="dot'+(i<idx?' done':i===idx?' active':'')+'"></div>';
+    }
+    document.getElementById("progress").innerHTML = ph;
+  }
+
+  function renderScene(){
+    renderProgress();
+    panSeen = false; bocSeen = false;
+    var s = SCENES[idx];
+    document.getElementById("sEm").textContent = s.em;
+    document.getElementById("sMoment").textContent = s.moment;
+    document.getElementById("sTitle").textContent = s.title;
+    document.getElementById("btnPancita").classList.remove("revealed");
+    document.getElementById("btnBoquita").classList.remove("revealed");
+    document.getElementById("clueText").textContent = "Toca un botón arriba para escuchar las pistas del cuerpo antes de decidir.";
+    document.getElementById("feedback").className = "feedback";
+
+    var ah = "";
+    s.actions.forEach(function(a, i){
+      ah += '<button class="act-btn" type="button" data-i="'+i+'"><span class="em">'+a.em+'</span><span>'+a.text+'</span></button>';
+    });
+    document.getElementById("actions").innerHTML = ah;
+    document.querySelectorAll(".act-btn").forEach(function(b){
+      b.addEventListener("click", function(){
+        choose(s.actions[parseInt(this.getAttribute("data-i"),10)]);
+      });
+    });
+  }
+
+  function choose(a){
+    if (panSeen || bocSeen) cluesUsed++;
+    if (a.ok) mindful++;
+    document.querySelectorAll(".act-btn").forEach(function(b){ b.disabled = true; });
+    var fb = document.getElementById("feedback");
+    fb.className = "feedback show" + (a.ok ? "" : " warn");
+    document.getElementById("fbText").textContent = a.fb;
+    document.getElementById("nextBtn").textContent = idx < SCENES.length - 1 ? "Siguiente escena →" : "Ver mis sellitos →";
+    if (a.ok) tone(523,.12,"sine",.07,659,0); else tone(310,.15,"triangle",.06,240,0);
+    speak(a.fb);
+  }
+
+  document.getElementById("btnPancita").addEventListener("click", function(){
+    panSeen = true; this.classList.add("revealed");
+    var t = "Pancita dice: " + SCENES[idx].pancita;
+    document.getElementById("clueText").textContent = t;
+    tone(360,.1,"sine",.05,440,0); speak(t);
+  });
+  document.getElementById("btnBoquita").addEventListener("click", function(){
+    bocSeen = true; this.classList.add("revealed");
+    var t = "Boquita dice: " + SCENES[idx].boquita;
+    document.getElementById("clueText").textContent = t;
+    tone(480,.1,"triangle",.05,560,0); speak(t);
+  });
+  document.getElementById("nextBtn").addEventListener("click", function(){
+    idx++;
+    if (idx < SCENES.length) {
+      renderScene();
+    } else {
+      document.getElementById("sceneBox").style.display = "none";
+      document.getElementById("endBox").style.display = "block";
+      document.getElementById("bd1").classList.toggle("earned", cluesUsed >= 3);
+      document.getElementById("bd2").classList.toggle("earned", mindful >= 4);
+      document.getElementById("bd3").classList.toggle("earned", true);
+      document.getElementById("parentList").innerHTML = [
+        "Escuchó las pistas de pancita/boquita en " + cluesUsed + " de 6 escenas antes de elegir.",
+        "Tomó decisiones cuidadoras y con calma en " + mindful + " de 6 situaciones.",
+        "Sin preguntas tipo examen ni etiquetas de alimentos prohibidos."
+      ].map(function(t){ return "<li>"+t+"</li>"; }).join("");
+      renderProgress();
+    }
+  });
+  document.getElementById("replayBtn").addEventListener("click", function(){
+    idx=0; cluesUsed=0; mindful=0;
+    document.getElementById("endBox").style.display = "none";
+    document.getElementById("sceneBox").style.display = "block";
+    document.getElementById("parentBox").classList.remove("show");
+    renderScene();
+  });
+  document.getElementById("parentBtn").addEventListener("click", function(){
+    document.getElementById("parentBox").classList.toggle("show");
+  });
+  document.getElementById("audioBtn").addEventListener("click", function(){
+    soundOn = !soundOn;
+    this.classList.toggle("off", !soundOn);
+    this.setAttribute("aria-pressed", soundOn?"true":"false");
+    this.textContent = soundOn ? "🔊 Voz y sonidos" : "🔇 En silencio";
+    if (!soundOn && "speechSynthesis" in window) try { window.speechSynthesis.cancel(); } catch(e){}
+  });
+
+  renderScene();
+})();
+</script>
+</body>
+</html>
