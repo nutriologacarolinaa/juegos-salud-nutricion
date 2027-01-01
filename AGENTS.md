@@ -1,9 +1,6 @@
-# AGENTS.md — Cocina de la Pancita v20270101i
-
-## Muros obligatorios
-- **Encuadre medio cuerpo** (de la panza para arriba, sin piernas ni pies, personaje `>= 55%` alto útil).
-- **Sin fondo blanco rectangular**: `mix-blend-mode:multiply` + máscara suave fundida en la escena.
-- **Manos que se mueven** con estados reales (`saluda`, `senala`, `agarra`, `aplaude`, `panza`, `para`).
-- **Bacterias DENTRO de su panza** (ventana centrada sobre el abdomen, `left:50%; top:74%`, NO círculo suelto al lado).
-- **0 «junk»**, **0 overlays de ojos/boca desalineados**, `0/3→3/3` con 4.º bloqueado, avisos `1/2/3`, conclusiones `0/1/2/3`.
-- **0 «Leo»**, **0 trackers/cookies/fetch/inputs personales**, `?v=20270101i`.
+# AGENTS.md — Cocina de la Pancita (Presencial v20270101j)
+- Proyecto: refuerzo presencial «Misión en equipo: alimenta a las bacterias» (`juegos/taller2-microbiota.html`).
+- Estructura: `juegos/taller2-microbiota.html`, `AGENTS.md`, `CAMBIOS_MICROBIOTA_PRESENCIAL.txt`, `pruebas/harness.py`, `REPORTE_PRUEBAS.txt`.
+- Cómo probar: `python3 pruebas/harness.py` (requiere Python 3 + Node.js).
+- Puerta final: si una sola prueba o error plantado falla, NO se entrega el ZIP.
+- Muros: 1 sola misión en equipo, tarjetas flip 3D con barajado real, medio cuerpo sin piernas, sin fondo blanco rectangular, manos articuladas, 6 bacterias dentro de la panza, 0/3→3/3 bloqueado, avisos 1/2/3 progresivos, 0 «junk», 0 «Leo», 0 `#4a1236`, 0 rastreo/inputs personales.
