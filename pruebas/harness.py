@@ -41,6 +41,15 @@ def revisiones(root):
     ok("cámara baile: getUserMedia sin audio, se apaga al salir",
        "getUserMedia" in baile and "audio:false" in baile and "cierra" in baile and "getTracks" in baile)
     ok("cámara no guarda ni sube imagen", not re.search(r"toDataURL|MediaRecorder", baile))
+    bac = leer(root, "aventura/juegos/bacterias.js")
+    ok("microbiota: misión en equipo con tarjetas y selector niño/niña",
+       all(x in bac for x in ["Misión en equipo", "elegirPersonaje", "arrastre", "darDeComer"]))
+    ok("microbiota: 6 bacterias con carteles dentro de la panza y límite 0/3 a 3/3",
+       all(x in bac for x in ["Fibra", "Brillo", "Fuerza", "Risa", "Calma", "Chispa", "cartel", "MAX_ALIMENTOS = 3", "dentroPanza"]))
+    ok("microbiota: aviso por chatarra 1 ruido, 2 dolor, 3 ganas de vomitar",
+       all(x in bac for x in ["hizo ruido", "me duele un poquito la pancita", "quiero vomitar"]))
+    ok("microbiota: conclusión final para 0, 1, 2 y 3 chatarras",
+       all(x in bac for x in ["Equipo campeón", "Buen equipo", "avisó dos veces", "Tres avisos de la pancita"]))
     # Sintaxis + simulación de los 12 juegos
     r = subprocess.run(["node", os.path.join(root, "pruebas/simula.js")], capture_output=True, text=True, cwd=root)
     ok("12 juegos crean/actúan/dibujan sin error", r.returncode == 0, (r.stdout + r.stderr).strip()[-300:])
