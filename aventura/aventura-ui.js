@@ -1,4 +1,4 @@
-/* aventura-ui.js — Motor vivo, sin velo, escudo de teclado y lanzador in-page de los 12 juegos (v20270101d).
+/* aventura-ui.js — Motor vivo, sin velo, escudo de teclado y lanzador in-page de los 12 juegos (v20270101e).
    Compatible con navegador y Node.js (para pruebas automáticas del harness). */
 (function (root) {
   "use strict";
@@ -275,95 +275,90 @@
     }
 
     function makeBridge(gameId) {
-      var fondoCache = {};
+      var fondoCache = {}, sprCache = {}, botones = [], particulas = [], flotantes = [];
       var K = { izq: 0, der: 0, arr: 0, aba: 0, ok: 0 };
-      var P = window.PINTA || {
-        Pix: function () { return { p: function () {}, rect: function () {}, listo: function () { return makeSafeCanvas(24, 24); } }; },
-        rampa: function (s) { return String(s || "").split(" "); },
-        rr: function () { return ["#2d8f5d", "#4fb37c", "#8cd4aa", "#d2f5e1"]; },
-        hex: function () { return [45, 143, 93]; },
-        azar: function () { return function () { return 0.5; }; },
-        h2: function () { return 0.5; },
-        ruido: function () { return 0.5; },
-        ANT: {}
-      };
-      function safeDraw(fn) {
-        try { return fn(); } catch (e) { return makeSafeCanvas(24, 24); }
+      var P = window.PINTA;
+      var AC = null;
+      function audio() { try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === "suspended") AC.resume(); } catch (e) {} return AC; }
+      function nota(f, d, o) { o = o || {}; var A = audio(); if (!A) return; var n = A.currentTime, g = A.createGain(), q = A.createOscillator(); q.type = o.w || "triangle"; q.frequency.setValueAtTime(f, n); if (o.a) q.frequency.exponentialRampToValueAtTime(o.a, n + d); g.gain.setValueAtTime(.0001, n); g.gain.exponentialRampToValueAtTime(o.v || .18, n + .01); g.gain.exponentialRampToValueAtTime(.0001, n + d); q.connect(g); g.connect(A.destination); q.start(n); q.stop(n + d + .03); }
+      function soplo(d, o) { o = o || {}; nota(o.f || 900, d, { w: "sawtooth", v: (o.v || .08) * .4, a: o.a }); }
+      var SON = { toma: function(){nota(660,.09);}, bien: function(){[523,659,784].forEach(function(f,i){setTimeout(function(){nota(f,.22)},i*70)});}, casi: function(){nota(392,.16,{w:"sine"});}, salta: function(){nota(260,.18,{a:620,w:"square",v:.07});}, cae: function(){soplo(.08,{f:300,v:.2});}, lanza: function(){soplo(.2,{f:500,a:2000});}, agua: function(){soplo(.35,{f:1500,a:400});}, boton: function(){nota(520,.05,{v:.12});}, paso: function(){}, fin: function(){[523,659,784,1047].forEach(function(f,i){setTimeout(function(){nota(f,.3)},i*110)});}, panza: function(){nota(95,.45,{a:58,w:"sawtooth",v:.1});}, sello: function(){nota(130,.16,{a:60,v:.35});}, beso: function(){nota(700,.12,{a:1400,w:"sine"});}, pop: function(){nota(420,.09,{a:900,w:"sine"});}, ronca: function(){soplo(.4,{f:220,a:140});} };
+      function spr(n) {
+        if (sprCache[n]) return sprCache[n];
+        var k;
+        if (n === "nino" || n === "nino_feliz" || n === "nina" || n === "nina_feliz")
+          k = P.nutria({ ojos: /feliz/.test(n) ? "fel" : "ab", boca: 1, bd: 4.2, bi: 2.1 });
+        else { var g = /_g$/.test(n), b = g ? n.slice(0, -2) : n; k = P.ANT[b] ? P.antojo(b, g ? 2.4 : 1) : P.antojo("galleta", 1); }
+        return sprCache[n] = k;
+      }
+      var MAT = { papel:["#fdf5e0","#c9a86a"], madera:["#a9743f","#6e451f"], rosa:["#cf4c98","#8a2c66"], verde:["#43a566","#1d6a4b"], oscuro:["#302c4e","#1d1b31"], azul:["#3a84b6","#1f4f7c"], oro:["#efbe43","#c07a22"], gris:["#7d7896","#55506a"] };
+      function panel(x, y, w, h, m) {
+        var q = MAT[m] || MAT.papel;
+        ctx.save(); ctx.fillStyle = "rgba(18,10,28,.28)"; ctx.fillRect(x + 2, y + 3, w, h);
+        ctx.fillStyle = q[0]; ctx.strokeStyle = q[1]; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.roundRect(x, y, w, h, 7); ctx.fill(); ctx.stroke(); ctx.restore();
+      }
+      function lineas(s, an, t) {
+        ctx.font = "800 " + t + "px 'Baloo 2','Trebuchet MS',sans-serif";
+        var L = [];
+        String(s).split("\n").forEach(function (pr) { var l = ""; pr.split(" ").forEach(function (w) { var n = l ? l + " " + w : w; if (ctx.measureText(n).width > an && l) { L.push(l); l = w; } else l = n; }); L.push(l); });
+        return L;
+      }
+      function T(s, x, y, o) {
+        o = o || {}; var t = o.t || 11, L = o.an ? lineas(s, o.an, t) : [String(s)], h = t * 1.18;
+        ctx.save(); ctx.font = (o.f === "n" ? "700 " : "800 ") + t + "px 'Baloo 2','Trebuchet MS',sans-serif";
+        ctx.textAlign = o.al || "center"; ctx.textBaseline = "middle";
+        if (o.a !== undefined) ctx.globalAlpha = o.a;
+        var y0 = y - (o.arr ? -h / 2 : (L.length - 1) * h / 2);
+        L.forEach(function (l) {
+          if (o.b) { ctx.lineWidth = o.bw || 3; ctx.lineJoin = "round"; ctx.strokeStyle = o.b; ctx.strokeText(l, x, y0); }
+          ctx.fillStyle = o.c || "#fff8e6"; ctx.fillText(l, x, y0); y0 += h;
+        });
+        ctx.restore();
       }
       var bridge = {
-        W: WORLD_W, H: WORLD_H, t: 0, facil: true, calma: false,
-        c: ctx, P: P, K: K,
-        S: function (img, x, y, w, h) {
-          try {
-            if (!img) return;
-            if (typeof img === "object" && "naturalWidth" in img && img.naturalWidth === 0) return;
-            if (w != null && h != null) ctx.drawImage(img, x, y, w, h);
-            else ctx.drawImage(img, x, y);
-          } catch (e) {}
-        },
-        T: function (txt, x, y, tam, col, al) {
+        W: WORLD_W, H: WORLD_H, t: 0, facil: true, calma: false, tact: ("ontouchstart" in window) || navigator.maxTouchPoints > 0,
+        c: ctx, P: P, K: K, spr: spr, panel: panel, T: T, nota: nota, soplo: soplo,
+        alto: function (s, an, o) { return lineas(s, an, (o && o.t) || 10).length * ((o && o.t) || 10) * 1.18; },
+        S: function (n, x, y, o) {
+          var k = typeof n === "string" ? spr(n) : n; if (!k) return;
           ctx.save();
-          ctx.font = "800 " + Math.max(9, tam || 11) + "px system-ui,sans-serif";
-          ctx.fillStyle = col || "#0f3d27";
-          ctx.textAlign = al || "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(String(txt || ""), x, y);
+          if (o && o.a !== undefined) ctx.globalAlpha = o.a;
+          ctx.translate(Math.round(x), Math.round(y));
+          if (o && o.r) ctx.rotate(o.r);
+          var sx = (o && o.sx) || 1, sy = (o && (o.sy || o.sx)) || 1;
+          ctx.scale(sx, sy);
+          ctx.drawImage(k, -(k.width >> 1), o && o.pie ? -k.height : -(k.height >> 1));
           ctx.restore();
         },
-        fondo: function (k, fn) {
-          var key = gameId + ":" + k;
-          if (!fondoCache[key]) fondoCache[key] = safeDraw(fn) || makeSafeCanvas(WORLD_W, WORLD_H);
-          return fondoCache[key];
+        fondo: function (k, fn) { var key = gameId + ":" + k; if (!fondoCache[key]) { try { fondoCache[key] = fn(); } catch (e) { var c2 = document.createElement("canvas"); c2.width = WORLD_W; c2.height = WORLD_H; fondoCache[key] = c2; } } return fondoCache[key]; },
+        boton: function (id, s, x, y, w, h, o) {
+          o = o || {}; panel(x - w / 2, y - h / 2, w, h, o.m || "rosa");
+          if (o.ic) bridge.S(o.ic, x - w / 2 + h * .55, y, { sx: o.is || .6 });
+          T(s, x + (o.ic ? h * .35 : 0), y + .5, { t: o.t || 12, c: o.c || "#fff8e6", an: o.ic ? w - h * 1.1 : w - 6 });
+          botones.push({ id: id, x: x - w / 2 - 2, y: y - h / 2 - 2, w: w + 4, h: h + 5, f: o.f });
         },
-        panel: function (x, y, w, h, col) {
-          ctx.save();
-          ctx.fillStyle = col || "rgba(255,255,255,0.92)";
-          ctx.strokeStyle = "#18854f";
-          ctx.lineWidth = 2;
-          ctx.fillRect(x, y, w, h);
-          ctx.strokeRect(x, y, w, h);
-          ctx.restore();
-        },
-        boton: function (txt, x, y, w, h, col) {
-          ctx.save();
-          ctx.fillStyle = col || "#18854f";
-          ctx.fillRect(x, y, w, h);
-          ctx.fillStyle = "#ffffff";
-          ctx.font = "800 12px system-ui,sans-serif";
-          ctx.textAlign = "center";
-          ctx.textBaseline = "middle";
-          ctx.fillText(String(txt || ""), x + w / 2, y + h / 2);
-          ctx.restore();
-        },
-        luz: function () {}, agua: function () {}, noche: function () {},
-        chispa: function (x, y, col) {
-          ctx.save();
-          ctx.fillStyle = col || "#ffcf33";
-          ctx.beginPath();
-          ctx.arc(x, y, 5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        },
-        flota: function (txt, x, y, col) { bridge.T(txt, x, y, 12, col || "#0f5c35", "center"); },
+        _toca: function (x, y) { for (var i = botones.length - 1; i >= 0; i--) { var b = botones[i]; if (x >= b.x && y >= b.y && x <= b.x + b.w && y <= b.y + b.h) { if (b.f) b.f(); return true; } } return false; },
+        _nuevoCuadro: function () { botones = []; },
+        luz: function (x, y, r, col, a) { ctx.save(); ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = a === undefined ? .6 : a; var k = P.halo(r, col || "#ffb347"); ctx.drawImage(k, Math.round(x - r), Math.round(y - r)); ctx.restore(); },
+        noche: function (col, a) { ctx.save(); ctx.globalAlpha = Math.min(a || .3, .25); ctx.fillStyle = col; ctx.fillRect(0, 0, WORLD_W, WORLD_H); ctx.restore(); },
+        agua: function (y0, h, o) { ctx.save(); ctx.globalAlpha = (o && o.a) || .35; ctx.fillStyle = (o && o.c) || "#17647a"; ctx.fillRect(0, y0, WORLD_W, h); ctx.restore(); },
+        chispa: function (x, y, n, o) { o = o || {}; for (var i = 0; i < (n || 10); i++) { var a = Math.random() * 6.28, v = (o.v || 60) * (.4 + Math.random() * .8); particulas.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - (o.sube || 0), t: 0, d: .7, c: o.c || "#ffcf33" }); } },
+        flota: function (s, x, y, col) { flotantes.push({ s: s, x: x, y: y, t: 0, c: col || "#fff6bf" }); },
         tiembla: function () {},
-        barra: function (x, y, w, h, pct, col) {
-          ctx.save();
-          ctx.fillStyle = "rgba(0,0,0,0.22)";
-          ctx.fillRect(x, y, w, h);
-          ctx.fillStyle = col || "#18854f";
-          ctx.fillRect(x, y, Math.max(0, Math.min(1, pct || 0)) * w, h);
-          ctx.restore();
-        },
-        dice: function (txt) { miniFinMsg = String(txt || ""); },
-        son: function () {}, soplo: function () {}, voz: function () {},
-        fin: function (ok, txt) {
-          miniFinMsg = (ok ? "¡Muy bien! " : "¡Buen intento! ") + String(txt || "");
-          if (hudStatus) hudStatus.textContent = miniFinMsg;
-        },
-        spr: function () { return makeSafeCanvas(24, 24); },
-        est: function () {},
-        mandoToca: function () { return false; },
-        mandoDibuja: function () {}
+        barra: function (v, s, col) { var w = Math.min(220, WORLD_W - 160); panel(WORLD_W / 2 - w / 2, 7, w, 13, "oscuro"); ctx.fillStyle = col || "#58b468"; ctx.fillRect(WORLD_W / 2 - w / 2 + 3, 10, Math.max(0, (w - 6) * Math.min(1, v)) | 0, 7); if (s) T(s, WORLD_W / 2, 28, { t: 10, b: "#2a1622" }); },
+        dice: function (s, x, y, an, o) { o = o || {}; var h = bridge.alto(s, an - 14, { t: o.t || 10 }) + 14; var X = Math.max(3, Math.min(WORLD_W - an - 3, x - an / 2)); panel(X, y - h, an, h, o.m || "papel"); T(s, X + an / 2, y - h / 2, { t: o.t || 10, f: "n", c: "#3a2234", an: an - 14 }); return h; },
+        son: function (n) { if (SON[n]) SON[n](); },
+        voz: function (s) { var q = document.getElementById("lector"); if (q) q.textContent = s; },
+        musica: function () {},
+        mando: function (o) { o = o || {}; var y = WORLD_H - 30; bridge._m = [["izq", 24, y, "◀"], ["der", 66, y, "▶"]]; if (o.arr) bridge._m.push(["arr", 45, y - 30, "▲"], ["aba", 45, y + 16, "▼"]); if (o.ok) bridge._m.push(["ok", WORLD_W - 34, y - 4, o.ok]); if (!bridge.tact) return; bridge._m.forEach(function (q) { var r = q[0] === "ok" ? 23 : 17; panel(q[1] - r, q[2] - r * .86, r * 2, r * 1.72, q[0] === "ok" ? "rosa" : "oscuro"); T(q[3], q[1], q[2], { t: 12 }); }); },
+        mandoToca: function (x, y, id, on) { if (!bridge._m) return false; bridge._d = bridge._d || {}; if (!on) { if (bridge._d[id]) { K[bridge._d[id]] = 0; delete bridge._d[id]; } return true; } for (var i = 0; i < bridge._m.length; i++) { var q = bridge._m[i]; if (Math.abs(x - q[1]) < 26 && Math.abs(y - q[2]) < 26) { K[q[0]] = 1; bridge._d[id] = q[0]; if (activeInst && activeInst.tecla) activeInst.tecla(q[0]); return true; } } return false; },
+        fin: function (e, m, d) { miniFinMsg = "⭐".repeat(Math.max(1, Math.min(3, e))) + " " + m + " " + (d || ""); if (hudStatus) hudStatus.textContent = m; SON.fin(); },
+        _pintaExtra: function (dt) {
+          particulas = particulas.filter(function (p) { p.t += dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 130 * dt; ctx.globalAlpha = Math.max(0, 1 - p.t / p.d); ctx.fillStyle = p.c; ctx.fillRect(p.x | 0, p.y | 0, 3, 3); return p.t < p.d; });
+          ctx.globalAlpha = 1;
+          flotantes = flotantes.filter(function (f) { f.t += dt; T(f.s, f.x, f.y - f.t * 22, { t: 12, c: f.c, b: "#2a1622", a: Math.max(0, 1 - f.t) }); return f.t < 1.1; });
+        }
       };
       return bridge;
     }
@@ -402,6 +397,7 @@
         showError("El juego " + meta.name + " aún no terminó de cargar. Pulsa Reintentar.", gameId);
         return;
       }
+      if (activeInst && activeInst.cierra) try { activeInst.cierra(); } catch (e) {}
       try {
         activeBridge = makeBridge(gameId);
         activeInst = def.crea(activeBridge);
@@ -414,6 +410,7 @@
     }
 
     function backToAdventure() {
+      if (activeInst && activeInst.cierra) try { activeInst.cierra(); } catch (e) {}
       clearError();
       blurActive();
       activeInst = null;
@@ -651,7 +648,9 @@
             ctx.save();
             ctx.fillStyle = meta ? meta.color : "#18854f";
             ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+            if (activeBridge) activeBridge._nuevoCuadro();
             activeInst.dib();
+            if (activeBridge) activeBridge._pintaExtra(dt);
             ctx.restore();
           } else {
             drawActiveGameFallback(meta);
@@ -688,6 +687,8 @@
       blurActive();
       if (state.activeGame && activeInst && typeof activeInst.baja === "function") {
         var pt = canvasPoint(ev);
+        if (activeBridge && activeBridge._toca(pt.x, pt.y)) return;
+        if (activeBridge && activeBridge.mandoToca(pt.x, pt.y, ev.pointerId, true)) return;
         activeInst.baja(pt.x, pt.y);
       } else if (state.mode === "title") {
         startPlay();
