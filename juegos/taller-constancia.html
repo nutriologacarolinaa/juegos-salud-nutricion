@@ -144,7 +144,8 @@ button{min-height:46px;touch-action:manipulation}
 .form-constancia{display:grid;gap:12px;justify-items:center;margin:18px 0}
 .form-constancia input{width:min(480px,100%);border:3px solid #e8b7c3;border-radius:16px;padding:14px 16px;font-family:inherit;font-size:1.15rem;font-weight:700;text-align:center}
 @media print{body *{visibility:hidden}.constancia,.constancia *{visibility:visible}.constancia{position:absolute;inset:0}}
-</style></head>
+</style><link rel="stylesheet" href="../css/aventura.css">
+</head>
 <body>
 <div class="papel" aria-hidden="true"></div>
 <main class="wrap">
@@ -277,5 +278,6 @@ document.getElementById("imprimir").onclick=()=>{generar();setTimeout(()=>window
   });
 })();
 </script>
+<script src="../js/aventura-boton.js"></script>
 </body>
 </html>
