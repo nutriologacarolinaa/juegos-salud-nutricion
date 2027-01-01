@@ -1,21 +1,203 @@
-/* Pancita Viva — resortera: lanza a cada bacteria buena el alimento que la despierta */
-JUEGO({id:"bacterias",nombre:"Pancita Viva",lema:"Despierta a tus bacterias buenas con fibra.",icono:"frijoles",mus:"panza",cielo:"#4a1236 #8a2c66 #d85c9c #f9a5a0",
- como:["Jala el alimento hacia atrás, apunta y suelta.","Con teclado: flechas para apuntar y Espacio para lanzar.","A cada bacteria la despierta un alimento distinto. Si duerme, busca otra: el alimento regresa solo."],
- demo(N,x,y,an){const t=N.t%2.4,u=Math.min(1,t/1.3);N.S(BAC(N,0,t>1.3),x+an*.28,y-4+Math.sin(N.t*3)*2);if(t<1.3)N.S("manzana",x-an*.3+an*.58*u,y+20-Math.sin(u*3.14)*42,{r:u*6});N.S("platano",x-an*.38,y+20,{sx:.7})},
- crea(N){const{W,H,S,T,P,K}=N,c=N.c,ho=W>H,B=D.bacterias,z=Math.random,ox=ho?W*.15:W/2,oy=ho?H*.7:H-92,TOT=N.facil?6:8;let cola=Object.keys(D.bacCome).sort(()=>z()-.5);if(N.facil){const vi=new Set();cola=cola.filter(k=>{const b=D.bacCome[k];if(vi.has(b))return false;vi.add(b);return true})}
-  const bs=B.map((b,i)=>({i,x:ho?W*(.42+.24*(i%3)):W*(.19+.31*(i%3)),y:ho?H*(i<3?.3:.62):H*(i<3?.22:.42),v:0,s:0,f:z()*6}));let k=cola[0],n=0,mal=0,vi=0,ag=null,vu=null,ang=-1.57,fz=.75,msg="",mt=0,fin=0;if(ho)ang=-.6;
-  const pista=()=>{const b=B[D.bacCome[k]];msg=N.facil?D.nombre[k]+": despierta a "+b[0]+".":D.nombre[k]+": ¿a quién despierta?";mt=4;N.voz(msg)};pista();
-  const F=N.fondo("bac",()=>{const p=new P.Pix(W,H),r=P.rampa("#3f1030 #6a1c48 #953261 #bd4d78 #dc7690 #f0a3a4");for(let y=0;y<H;y++)for(let x=0;x<W;x++){const a=(x-W/2)/(W*.5),b=(y-H/2)/(H*.5),d=Math.sqrt(a*a+b*b),q=Math.sin(Math.atan2(b,a)*14+Math.sin(d*9)*1.5)*.13*d;p.tono(x,y,r,1-d*.74+q+(P.ruido(x/20,y/20,3)-.5)*.3)}for(let i=0;i<34;i++){const a=i/34*6.28,x=W/2+Math.cos(a)*W*.5,y=H/2+Math.sin(a)*H*.5;p.bolas([{x,y,a:10+P.h2(i,1,1)*9,b:12+P.h2(i,2,1)*10,r:P.rampa("#6a1c48 #a83a6a #d8688a #f59aa8")}])}return p.listo()});
-  const G=310,VM=Math.max(400,Math.sqrt(2*G*(oy-H*.2))*1.15);const lanza=(vx,vy)=>{vu={x:ox,y:oy,vx,vy,r:0,t:0};N.son("lanza")};const vel=(dx,dy)=>{const m=Math.hypot(dx,dy),q=Math.min(1,m/62),v=VM*(.45+.55*q);return[dx/m*v,dy/m*v]};
-  return{act(dt){vi+=dt;mt-=dt;if(fin>0){fin-=dt;if(fin<=0)N.fin(mal<=1?3:mal<=4?2:1,"¡Fiesta en la pancita!","A tus bacterias buenas les encanta la fibra de frutas, verduras, avena y frijoles. ¿Qué les darás hoy?");return}
-    for(const b of bs){b.s=Math.max(0,b.s-dt);if(!N.facil)b.ox=Math.sin(vi*.9+b.f)*W*.05;b.oy=Math.sin(vi*1.6+b.f)*4}
-    if(!vu&&!ag){ang+=((K.der?1:0)-(K.izq?1:0))*1.5*dt;fz=Math.max(.45,Math.min(1,fz+((K.arr?1:0)-(K.aba?1:0))*.6*dt))}
-    if(vu){vu.t+=dt;vu.x+=vu.vx*dt;vu.y+=vu.vy*dt;vu.vy+=G*dt;vu.r+=dt*7;if(vu.x<12||vu.x>W-12){vu.vx*=-.8;vu.x=Math.max(12,Math.min(W-12,vu.x));N.son("pop")}if(vu.y<14){vu.vy=Math.abs(vu.vy)*.6;vu.y=14}for(const b of bs)if(vu&&vu.t>.12&&(D.bacCome[k]===b.i||!N.facil&&vu.vy>0)&&Math.hypot(b.x+(b.ox||0)-vu.x,b.y+(b.oy||0)-vu.y)<(D.bacCome[k]===b.i?34:21)){if(D.bacCome[k]===b.i){b.v++;b.s=1.2;n++;N.son("bien");N.chispa(b.x,b.y,24,{v:100,c:[B[b.i][1],"#fff"]});N.flota("¡Ñam!",b.x,b.y-30);msg="¡"+B[b.i][0]+" despertó con "+D.nombre[k].toLowerCase()+"!";mt=2;vu=null;if(n>=TOT)fin=2;else{k=cola[n];mt=1.8;msg+=" Sigue: "+D.nombre[k].toLowerCase()+(N.facil?" para "+B[D.bacCome[k]][0]:"")+"."}}else{mal++;N.son("casi");vu.vx=(vu.x<b.x?-1:1)*90;vu.vy=-90;b.s=.4;msg=B[b.i][0]+" sigue dormida: busca otra para "+D.nombre[k].toLowerCase()+".";mt=2.6;vu.t=-.4}}if(vu&&vu.y>H+20){vu=null;N.son("pop")}}},
-   dib(){c.drawImage(F,0,0);for(let i=0;i<20;i++){const u=(P.h2(i,1,7)+vi*.03*(1+i%3))%1;c.globalAlpha=.4;c.drawImage(N.fondo("bur",()=>{const p=new P.Pix(12,12);p.bolas([{x:6,y:6,a:5,b:5,r:P.rampa("#bd4d78 #f0a3a4 #ffe0dc")}]);return p.listo()}),P.h2(i,2,7)*W+Math.sin(vi+i)*8|0,H-u*(H+20)|0);c.globalAlpha=1}
-    for(const b of bs){const x=b.x+(b.ox||0),y=b.y+(b.oy||0),me=N.facil&&D.bacCome[k]===b.i&&!fin;if(b.v||me)N.luz(x,y,44,B[b.i][1],me?.45+.2*Math.sin(vi*5):.4);const q=1+Math.sin(b.s*16)*.12*b.s;S(BAC(N,b.i,b.v>0),x,y+(b.v?-Math.abs(Math.sin(vi*4+b.f))*5:0),{sx:q,sy:2-q,r:b.v?Math.sin(vi*4+b.f)*.08:0});T(B[b.i][0],x,y+31,{t:10.5,b:"#3f1030"});if(!b.v)T("z",x+20+Math.sin(vi*2+b.f)*3,y-22-(vi*8+b.f*4)%10,{t:9,b:"#3f1030"})}
-    /* resortera */const j=ag?[Math.max(-60,Math.min(60,ag.x-ox)),Math.max(-60,Math.min(60,ag.y-oy))]:[0,0];c.strokeStyle="#2a1622";c.lineWidth=5;const py=oy+4;c.beginPath();c.moveTo(ox-15,py-6);c.lineTo(ox+j[0],oy+j[1]+6);c.lineTo(ox+15,py-6);c.stroke();c.strokeStyle="#fbe07a";c.lineWidth=3;c.stroke();N.panel(ox-19,py-9,6,26,"madera");N.panel(ox+13,py-9,6,26,"madera");N.panel(ox-19,py+13,38,7,"madera");N.panel(ox-4,py+18,8,30,"madera");
-    const v=ag&&Math.hypot(...j)>9?vel(-j[0],-j[1]):!ag&&!vu?[Math.cos(ang)*VM*fz,Math.sin(ang)*VM*fz]:null;if(v&&!fin)for(let i=1;i<(N.facil?17:9);i++){const t=i*.075,x=ox+v[0]*t,y=oy+v[1]*t+G*t*t/2;c.fillStyle=i%2?"#fff6bf":"#efbe43";c.globalAlpha=ag?1:.6;c.fillRect(x-1,y-1,3,3)}c.globalAlpha=1;
-    if(!vu&&!fin)S(k,ox+j[0],oy+j[1]-2,{sx:1.1});if(vu)S(k,vu.x,vu.y,{r:vu.r});S(P.nutria({fase:Math.round(vi*2%6.28),ojos:fin?"fel":"ab",boca:fin?1:0,bd:fin?5.1:.3,bi:fin?4.2:2}),ho?ox-W*.09:ox-68,H-4,{pie:1});for(let i=n+1;i<Math.min(TOT,n+4);i++)S(cola[i],W-18-(i-n-1)*24,H-20,{sx:.55});N.barra(n/TOT,n+" de "+TOT+" despiertas",B[Math.max(0,n-1)%6][1]);if(mt>0)N.dice(msg,ho?W*.6:W/2,ho?H-10:H*.62,ho?W*.55:W-20,{sin:1})},
-   baja(a,b){if(!vu&&!fin&&Math.hypot(a-ox,b-oy)<46)ag={x:a,y:b}},mueve(a,b){if(ag){ag.x=a;ag.y=b}},sube(){if(!ag)return;const a=Math.max(-60,Math.min(60,ag.x-ox)),b=Math.max(-60,Math.min(60,ag.y-oy));ag=null;if(Math.hypot(a,b)>9&&!vu)lanza(...vel(-a,-b))},tecla(t){if(t==="ok"&&!vu&&!fin)lanza(Math.cos(ang)*VM*fz,Math.sin(ang)*VM*fz)},
-   bot(){if(vu||fin)return;const b=bs[D.bacCome[k]];for(let t=.4;t<2.5;t+=.05){const vx=(b.x+(b.ox||0)-ox)/t,vy=(b.y-oy-G*t*t/2)/t;let ok=Math.hypot(vx,vy)<VM;if(ok)for(let q=.12;q<t-.05;q+=.03)for(const o of bs)if(o!==b&&vy+G*q>0&&!N.facil&&Math.hypot(ox+vx*q-o.x-(o.ox||0),oy+vy*q+G*q*q/2-o.y)<24)ok=false;if(ok){lanza(vx,vy);return}}lanza((b.x-ox)*1.4,-380)}}}});
-function BAC(N,i,on){return N.fondo("BA"+i+(on?1:0),()=>{const P=PINTA,h=P.hex(D.bacterias[i][1]),m=(q,o)=>"#"+h.slice(0,3).map((v,j)=>Math.max(0,Math.min(255,Math.round(v*q+o[j]*(1-q)))).toString(16).padStart(2,"0")).join(""),r=P.rampa([m(.45,[50,16,60]),m(.75,[60,20,70]),m(1,h),m(.65,[255,255,240]),m(.35,[255,255,250])].join(" ")),p=new P.Pix(56,52),f=[[1,0,0],[1.25,.85,0],[.95,1.1,3],[1.1,.95,5],[1,1.05,7],[.9,1.15,9]][i];const L=[];for(let k=0;k<8+i;k++){const a=k/(8+i)*6.28+i;L.push({x:28+Math.cos(a)*18*f[0],y:27+Math.sin(a)*15*(f[1]||1),a:4,b:4,r})}L.push({x:28,y:27,a:17*Math.min(1.15,f[0]),b:15*Math.min(1.1,f[1]||1),z:9,r});p.bolas(L,{tex:.25});p.contorno(P.hex("#3f1030"));const o=P.hex("#2a1622"),w=P.hex("#ffffff");if(on){for(const x of[21,32]){p.rect(x,23,4,6,o);p.rect(x,23,2,2,w)}p.rect(26,31,5,1,o);p.rect(27,32,3,2,P.hex("#dd5148"))}else{for(const x of[20,32]){p.rect(x,26,5,1,o);p.p(x,25,o);p.p(x+4,25,o)}p.rect(27,31,3,1,o)}for(const x of[17,36])p.rect(x,30,3,2,P.hex("#ff9ab0"));return p.listo()})}
+/* Pancita Viva (bacterias.js) — Resortera con gravedad/rebote + reglas estrictas de microbiota:
+   - Selector niño o niña al inicio (sin nombre prohibido).
+   - Las 6 bacterias (Fibra, Brillo, Fuerza, Risa, Calma, Chispa) SIEMPRE dentro de la panza con carteles.
+   - Límite estricto de 3 alimentos por partida (0/3 -> 3/3) con bloqueo al llegar a 3. */
+var MAX_ALIMENTOS = 3;
+JUEGO({
+  id: "bacterias",
+  nombre: "Pancita Viva",
+  lema: "Elige niño o niña y despierta las 6 bacterias dentro de la panza con 3 alimentos.",
+  icono: "frijoles",
+  mus: "panza",
+  cielo: "#dff7ea #b8ebd1 #8ad8b7 #5db998",
+  como: [
+    "Elige primero niño o niña para comenzar.",
+    "Lanza o toca hasta 3 alimentos (0/3 → 3/3) hacia la panza.",
+    "Las 6 bacterias viven siempre dentro de la panza y muestran su cartel."
+  ],
+  demo: function (N, x, y, an) {
+    var t = N.t % 2.4, u = Math.min(1, t / 1.3);
+    N.S("manzana", x - an * 0.25 + an * 0.45 * u, y + 14 - Math.sin(u * 3.14) * 28, { r: u * 4 });
+  },
+  crea: function (N) {
+    var W = N.W, H = N.H, c = N.c, S = N.S, T = N.T;
+    var BACS = [
+      { id: 0, n: "Fibra", col: "#6ad686", cartel: "¡Fibra!" },
+      { id: 1, n: "Brillo", col: "#ff8fab", cartel: "¡Brillo!" },
+      { id: 2, n: "Fuerza", col: "#ffd166", cartel: "¡Fuerza!" },
+      { id: 3, n: "Risa", col: "#74c0fc", cartel: "¡Risa!" },
+      { id: 4, n: "Calma", col: "#b197fc", cartel: "¡Calma!" },
+      { id: 5, n: "Chispa", col: "#ffa94d", cartel: "¡Chispa!" }
+    ];
+    var FOODS = ["manzana", "brocoli", "platano", "zanahoria", "frijoles", "avena"];
+    var ox = W * 0.5, oy = H - 56;
+    var panza = { x: W * 0.5, y: H * 0.44, r: Math.min(W, H) * 0.23, dentroPanza: true };
+    var G = 310;
+    var personaje = null; // "nino" | "nina"
+    var elegidos = 0;
+    var bloqueado = false;
+    var vu = null;
+    var ang = -1.57;
+    var vi = 0;
+    var msg = "Elige niño o niña para empezar.";
+    var fin = 0;
+    var foodIdx = 0;
+
+    // 6 bacterias SIEMPRE colocadas dentro del círculo de la panza
+    var bs = BACS.map(function (b, i) {
+      var a = (i / 6) * Math.PI * 2;
+      return {
+        n: b.n, col: b.col, cartel: b.cartel,
+        x: panza.x + Math.cos(a) * (panza.r * 0.48),
+        y: panza.y + Math.sin(a) * (panza.r * 0.42),
+        on: false, pulse: 0
+      };
+    });
+
+    function elegirPersonaje(tipo) {
+      personaje = tipo === "nina" ? "nina" : "nino";
+      msg = "Lanza 3 alimentos a la panza (" + elegidos + "/" + MAX_ALIMENTOS + ").";
+      if (N.son) N.son("pop");
+    }
+
+    function lanzar(vx, vy) {
+      if (!personaje || bloqueado || elegidos >= MAX_ALIMENTOS || vu) return;
+      vu = { x: ox, y: oy, vx: vx, vy: vy, r: 0, food: FOODS[foodIdx % FOODS.length] };
+      foodIdx++;
+      if (N.son) N.son("lanza");
+    }
+
+    function registrarBocado() {
+      if (elegidos >= MAX_ALIMENTOS) { bloqueado = true; return; }
+      elegidos++;
+      var despiertas = Math.min(bs.length, elegidos * 2);
+      for (var i = 0; i < despiertas; i++) {
+        bs[i].on = true;
+        bs[i].pulse = 1;
+        bs[i].cartel = "¡Qué rico!";
+      }
+      msg = "Elegidos: " + elegidos + "/" + MAX_ALIMENTOS;
+      if (N.son) N.son("bien");
+      if (N.chispa) N.chispa(panza.x, panza.y, 18, { c: ["#6ad686", "#ffd166", "#ff8fab"] });
+      if (elegidos >= MAX_ALIMENTOS) {
+        bloqueado = true;
+        fin = 1.6;
+        msg = "¡3/3 listo! Todas las bacterias celebran en la panza.";
+      }
+    }
+
+    return {
+      estado: function () {
+        return {
+          personaje: personaje,
+          elegidos: elegidos,
+          maxAlimentos: MAX_ALIMENTOS,
+          bloqueado: bloqueado,
+          dentroPanza: panza.dentroPanza,
+          bacterias: bs.map(function (b) { return { n: b.n, x: b.x, y: b.y, cartel: b.cartel, on: b.on }; }),
+          gravedad: G,
+          enVuelo: !!vu
+        };
+      },
+      elegirPersonaje: elegirPersonaje,
+      lanzar: lanzar,
+      act: function (dt) {
+        vi += dt;
+        if (fin > 0) {
+          fin -= dt;
+          if (fin <= 0 && N.fin) {
+            N.fin(3, "¡Fiesta en la pancita!", "Completaste 3/3 alimentos. Tus 6 bacterias están felices y listas para jugar.");
+          }
+          return;
+        }
+        for (var i = 0; i < bs.length; i++) {
+          bs[i].pulse = Math.max(0, bs[i].pulse - dt);
+        }
+        if (!vu && N.K) {
+          ang += ((N.K.der ? 1 : 0) - (N.K.izq ? 1 : 0)) * 1.4 * dt;
+        }
+        if (vu) {
+          vu.x += vu.vx * dt;
+          vu.y += vu.vy * dt;
+          vu.vy += G * dt;
+          vu.r += dt * 6;
+          if (vu.x < 12 || vu.x > W - 12) { vu.vx *= -0.78; vu.x = Math.max(12, Math.min(W - 12, vu.x)); }
+          if (Math.hypot(vu.x - panza.x, vu.y - panza.y) <= panza.r + 14) {
+            vu = null;
+            registrarBocado();
+          } else if (vu.y > H + 20) {
+            vu = null;
+          }
+        }
+      },
+      dib: function () {
+        var g = c.createLinearGradient(0, 0, 0, H);
+        g.addColorStop(0, "#eefaf3");
+        g.addColorStop(1, "#c8eed9");
+        c.fillStyle = g;
+        c.fillRect(0, 0, W, H);
+
+        // Selector visual Niño / Niña si no ha elegido
+        if (!personaje) {
+          T("¿Con quién quieres jugar?", W / 2, H * 0.28, { t: 13, c: "#16442f" });
+          if (N.boton) {
+            N.boton("pickBoy", "Niño", W * 0.34, H * 0.54, 72, 32, { m: "verde", f: function () { elegirPersonaje("nino"); } });
+            N.boton("pickGirl", "Niña", W * 0.66, H * 0.54, 72, 32, { m: "rosa", f: function () { elegirPersonaje("nina"); } });
+          }
+          return;
+        }
+
+        // Personaje + círculo de panza SIEMPRE visible
+        c.fillStyle = "#4fa876";
+        c.beginPath();
+        c.arc(panza.x, panza.y, panza.r + 10, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = "#eefaf3";
+        c.strokeStyle = "#ffffff";
+        c.lineWidth = 3;
+        c.beginPath();
+        c.arc(panza.x, panza.y, panza.r, 0, Math.PI * 2);
+        c.fill();
+        c.stroke();
+
+        // 6 bacterias SIEMPRE dentro de la panza + carteles
+        for (var i = 0; i < bs.length; i++) {
+          var b = bs[i];
+          var bob = Math.sin(vi * 3 + i) * 2.5;
+          c.fillStyle = b.col;
+          c.beginPath();
+          c.arc(b.x, b.y + bob, 9 + b.pulse * 3, 0, Math.PI * 2);
+          c.fill();
+          T(b.n, b.x, b.y + bob + 11, { t: 6.5, c: "#133324" });
+        }
+        T(bs[0].cartel + " · " + bs[1].cartel, panza.x - panza.r - 28, panza.y, { t: 7.5, c: "#133324" });
+        T(bs[2].cartel + " · " + bs[3].cartel, panza.x + panza.r + 28, panza.y, { t: 7.5, c: "#133324" });
+
+        // Alimento en vuelo o listo en la resortera
+        if (vu) S(vu.food, vu.x, vu.y, { r: vu.r });
+        else if (!bloqueado) S(FOODS[foodIdx % FOODS.length], ox, oy, { sx: 0.95 });
+
+        T(personaje === "nina" ? "Niña" : "Niño", 28, 16, { t: 9, c: "#14442e" });
+        T(elegidos + "/" + MAX_ALIMENTOS, W - 26, 16, { t: 10, c: "#14442e" });
+        T(msg, W / 2, H - 18, { t: 8.5, c: "#14442e", an: W - 24 });
+      },
+      baja: function (x, y) {
+        if (!personaje) {
+          if (x < W / 2) elegirPersonaje("nino"); else elegirPersonaje("nina");
+          return;
+        }
+        if (!bloqueado && !vu) {
+          var dx = panza.x - ox, dy = panza.y - oy;
+          lanzar(dx * 1.4, dy * 2.2 - 120);
+        }
+      },
+      tecla: function (k) {
+        if (!personaje && (k === "izq" || k === "ok")) elegirPersonaje("nino");
+        else if (!personaje && k === "der") elegirPersonaje("nina");
+        else if (k === "ok" && !bloqueado && !vu) {
+          lanzar(Math.cos(ang) * 260, Math.sin(ang) * 320);
+        }
+      }
+    };
+  }
+});

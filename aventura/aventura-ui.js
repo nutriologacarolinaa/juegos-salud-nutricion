@@ -33,6 +33,8 @@
       vy: 0,
       onGround: true,
       facing: 1, // 1 derecha, -1 izquierda
+      vx: 0,
+      friction: 0.84,
       speed: MOVE_SPEED,
       time: 0,
       walkPhase: 0,
@@ -66,11 +68,14 @@
     if (st.input.down) dy += 1;
 
     if (dx !== 0) {
-      st.x += dx * st.speed * safeDt;
+      st.vx = dx * st.speed;
       st.walkPhase += safeDt * 12;
-    } else if (dy !== 0) {
-      st.walkPhase += safeDt * 9;
+    } else {
+      st.vx *= Math.pow(st.friction, safeDt * 60);
+      if (Math.abs(st.vx) < 1) st.vx = 0;
+      if (dy !== 0) st.walkPhase += safeDt * 9;
     }
+    st.x += st.vx * safeDt;
 
     if (st.input.jump && st.onGround) {
       st.vy = JUMP_VEL;

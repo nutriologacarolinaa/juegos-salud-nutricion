@@ -1,3 +1,4 @@
+/* [Mejorado v20270101c] Vías interactivas del semáforo con retroalimentación amable (seguido/a veces/de vez en cuando), sin miedo ni culpa, e indicador de racha claro. */
 /* Tren del Semaforo — cambia las vias antes de que llegue el carrito */
 JUEGO({id:"semaforo",nombre:"Tren del Semáforo",lema:"Mueve las vías: ¿seguido, a veces o de vez en cuando?",icono:"brocoli",mus:"son",cielo:"#1d2b5c #3a74b8 #6fcdc6 #fbe07a",
  como:["Cada alimento baja en su carrito.","Toca una estación, o usa las flechas, para mover la vía antes del cruce.","Verde: seguido. Amarillo: a veces. Rojo: de vez en cuando. Nada está prohibido."],

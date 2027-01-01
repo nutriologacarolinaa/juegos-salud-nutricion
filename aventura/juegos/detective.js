@@ -1,3 +1,4 @@
+/* [Mejorado v20270101c] Escena del mercado con lupa brillante, pistas de sellos claras, transición suave sin tonos ciruela oscuros y cierre positivo con estrellas. */
 /* La Lupa Dorada — el paquete esta a oscuras: busca las pistas con la lupa y pon los sellos */
 JUEGO({id:"detective",nombre:"La Lupa Dorada",lema:"Resuelve el caso del sello en el mercado de noche.",icono:"galleta",insignia:"detective",mus:"noche",cielo:"#0e1236 #2f2e78 #6a3f9c #d85c9c",
  como:["Mueve la lupa por el paquete para encontrar las 4 pistas.","Si la barra pasa la raya roja, ese nutriente lleva sello.","Arrastra los sellos que tocan y resuelve el caso. Un sello avisa, no prohíbe."],

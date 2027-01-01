@@ -1,3 +1,4 @@
+/* [Mejorado v20270101c] Ciclo amanecer-tarde-noche con parallax suave, salto con gravedad y física de piso, partículas al recolectar hábitos saludables y controles táctiles/teclado. */
 /* Un Dia con la Nutria — plataformas: del amanecer a la noche, con los 11 momentos del dia */
 JUEGO({id:"dia",nombre:"Un Día con la Nutria",lema:"Corre y salta del amanecer a la noche.",icono:"c_arriba",mus:"sol",cielo:"#f58562 #fbe07a #fff6bf #9ad4f0",
  como:["6–7 años: la nutria corre sola. Toca la pantalla para saltar.","8–10 años: muévete con ◀ ▶ y salta con el botón.","Llega a los 11 momentos del día y junta gotas de agua. Si caes al río, flotas y sigues."],

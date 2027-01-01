@@ -1,3 +1,4 @@
+/* [Mejorado v20270101c] Súper dúos alimentarios con sombra y volumen suave, retroalimentación positiva sin culpa, partículas de brillo al descubrir combinaciones y ayuda visual de 1 línea. */
 /* Chef Alquimista — junta dos ingredientes que se ayudan, muevelos en el caldero y sirve el platillo */
 JUEGO({id:"chef",nombre:"Chef Alquimista",lema:"Descubre los súper dúos que se ayudan.",icono:"aguacate",mus:"noche",cielo:"#1b1f55 #462a72 #8a3a8c #f58562",
  como:["Lee la receta secreta y elige dos ingredientes.","Arrástralos o tócalos para echarlos al caldero.","Mueve el caldo haciendo círculos con el dedo, o con ◀ ▶. ¡Y sirve!"],

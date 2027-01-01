@@ -1,3 +1,4 @@
+/* [Mejorado v20270101c] Balsa con inercia lateral y ondas continuas del río, frutas arcoíris flotando con balanceo, colisiones precisas y celebración luminosa. */
 /* Rio Arcoiris — en balsa: tres carriles, cinco colores y gotas de agua. Sin perder nunca */
 JUEGO({id:"rio",nombre:"Río Arcoíris",lema:"Baja en balsa y junta los colores de la naturaleza.",icono:"mango",mus:"son",cielo:"#2f8fc8 #6fcdc6 #c4f0dc #fff6d8",
  como:["Muévete entre los tres carriles: toca un lado o usa las flechas.","Junta alimentos de cinco colores para pintar el arcoíris.","Las gotas de agua te dan un empujón. Si chocas, solo hay splash."],

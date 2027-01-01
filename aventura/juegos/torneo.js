@@ -1,3 +1,4 @@
+/* [Mejorado v20270101c] Árbol preguntón con salto parabólico a cada rama, gravedad suave, hojas/partículas al acertar y progreso visible hasta las estrellas. */
 /* El Arbol de las Preguntas — trepa saltando a la rama con la respuesta correcta */
 JUEGO({id:"torneo",nombre:"El Árbol Preguntón",lema:"Trepa hasta las estrellas saltando a la rama correcta.",icono:"nueces",mus:"sol",cielo:"#1d2b5c #3a74b8 #9ad4f0 #fff6d8",
  como:["Lee la pregunta y salta a la rama con la respuesta.","Toca la rama, o usa las flechas ◀ ▲ ▶.","Si la rama se dobla, caes en blandito y vuelves a intentar. Con más niños, trepen por turnos."],

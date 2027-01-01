@@ -1,3 +1,4 @@
+/* [Mejorado v20270101c] Huerta luminosa con rebote suave al tocar escondites, pistas claras del grupo que toca, celebración sin culpa y respaldo si falta sprite. */
 /* Escondidas en la Huerta — se asoman alimentos: atrapa los del grupo que toca */
 JUEGO({id:"escondidas",nombre:"Escondidas en la Huerta",lema:"Encuentra a los del grupo que toca.",icono:"zanahoria",mus:"sol",cielo:"#3a74b8 #9ad4f0 #dcf4fa #fff6d8",
  como:["Mira arriba qué grupo buscamos.","Toca a los que se asomen y sean de ese grupo.","Con teclado: flechas para mover la mano y Espacio para atrapar."],

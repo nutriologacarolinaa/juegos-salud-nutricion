@@ -1,3 +1,4 @@
+/* [Mejorado v20270101c] Lluvia de comida con gravedad y rebote suave en la canasta, estela visual, paleta cálida de cocina y conteo de progreso claro sin castigo. */
 /* Cocina Voladora — atrapa lo que cae y arma el plato: mitad colores, un cuarto cereal, un cuarto proteina */
 JUEGO({id:"cocina",nombre:"Cocina Voladora",lema:"¡Llueve comida! Atrápala y arma tu plato.",icono:"jitomate",mus:"son",cielo:"#8a2c66 #d85c9c #f58562 #fbe07a #fff6bf",
  como:["Mueve a la nutria con el dedo o con las flechas.","Llena el plato: mitad verduras y frutas, un cuarto cereal y un cuarto proteína.","Si una parte ya está llena, el alimento rebota. ¡Busca lo que falta!"],
