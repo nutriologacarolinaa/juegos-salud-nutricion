@@ -1,8 +1,120 @@
 <!doctype html>
-<html lang="es-MX"><head><meta charset="utf-8"><title>El Río de la Nutria · 12 juegos de nutrición</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Doce juegos para que niñas y niños aprendan a comer rico, moverse y cuidarse, sin culpa y sin miedo."><meta name="theme-color" content="#1a1030">
-<link rel="icon" href="../logo-corazon-trigo.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Poppins:wght@700&display=swap">
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#1a1030;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}#marco{position:fixed;inset:0;display:grid;place-items:center}canvas{grid-area:1/1;display:block}#juego{image-rendering:pixelated;image-rendering:crisp-edges;image-rendering:pixelated}#letras{pointer-events:none}#lector{position:absolute;left:-9999px}#dom{position:fixed;right:8px;bottom:4px;font:600 11px system-ui;opacity:0;pointer-events:none}</style></head>
-<body><div id="marco"><canvas id="juego" role="img" aria-label="Juego El Río de la Nutria"></canvas><canvas id="letras" aria-hidden="true"></canvas></div><div id="lector" aria-live="polite"></div><div id="dom"><a href="../index.html">Volver a la página de la nutrióloga Carolina</a></div>
-<script src="arte/atlas.js"></script><script src="pinta.js"></script><script src="nucleo.js"></script><script src="datos.js"></script><script src="voz/lista.js"></script>
-<script src="juegos/cocina.js"></script><script src="juegos/semaforo.js"></script><script src="juegos/dia.js"></script><script src="juegos/detective.js"></script><script src="juegos/pancita.js"></script><script src="juegos/bacterias.js"></script><script src="juegos/tianguis.js"></script><script src="juegos/baile.js"></script><script src="juegos/escondidas.js"></script><script src="juegos/torneo.js"></script><script src="juegos/rio.js"></script><script src="juegos/chef.js"></script></body></html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>El Río de la Nutria · 12 juegos de nutrición</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Doce juegos para que niñas y niños aprendan a comer rico, moverse y cuidarse, sin culpa y sin miedo.">
+<meta name="theme-color" content="#218757">
+<link rel="icon" href="../logo-corazon-trigo.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100vh;background:linear-gradient(180deg,#e9f8ff 0%,#eefaf3 55%,#fff8eb 100%);color:#1b3328;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.av-shell{max-width:860px;margin:0 auto;padding:10px 12px 24px;display:flex;flex-direction:column;gap:10px}
+.av-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.av-brand{display:flex;align-items:center;gap:8px;min-width:0}
+.av-brand h1{margin:0;font-size:clamp(1.2rem,4vw,1.65rem);color:#14442e;line-height:1.1}
+.av-top-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.av-btn{
+  appearance:none;border:2px solid #b9dac7;background:#fff;color:#14442e;
+  font:800 14px system-ui,sans-serif;border-radius:14px;min-height:48px;min-width:48px;
+  padding:8px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  box-shadow:0 3px 0 #c6e1d1;
+}
+.av-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #c6e1d1}
+.av-btn.primary{background:#218757;border-color:#196c45;color:#fff;box-shadow:0 4px 0 #145436}
+.av-hud{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;color:#214e39;background:#fff;border:1.5px solid #cde5d6;border-radius:14px;padding:7px 12px}
+.av-stage-wrap{position:relative;width:100%;max-width:760px;margin:0 auto;border-radius:20px;overflow:hidden;border:3px solid #9fd0b4;background:#dff4ff;box-shadow:0 10px 26px rgba(21,76,49,.12)}
+#lienzo{display:block;width:100%;height:auto;aspect-ratio:480/270;background:#dff4ff}
+.av-overlay{
+  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  background:rgba(255,252,245,.86);padding:14px;text-align:center;
+}
+.av-overlay.hidden{display:none}
+.av-overlay h2{margin:0;font-size:clamp(1.25rem,4vw,1.7rem);color:#14442e}
+.av-overlay p{margin:0;font-size:13.5px;color:#355244;max-width:420px;line-height:1.35}
+.av-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.av-dpad{display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,50px);gap:6px;align-items:center;justify-items:center}
+.av-dpad .up{grid-column:2;grid-row:1}
+.av-dpad .left{grid-column:1;grid-row:2}
+.av-dpad .down{grid-column:2;grid-row:2}
+.av-dpad .right{grid-column:3;grid-row:2}
+.av-dpad button,.av-jump{
+  width:52px;height:50px;min-width:48px;min-height:48px;border-radius:14px;border:2px solid #9fd0b4;background:#fff;color:#14442e;
+  font:800 18px system-ui,sans-serif;cursor:pointer;box-shadow:0 3px 0 #b9dac7;touch-action:manipulation;
+}
+.av-jump{width:auto;min-width:118px;padding:0 18px;background:#b83684;border-color:#8a2460;color:#fff;font-size:15px;box-shadow:0 3px 0 #7a2058}
+.av-keys{font-size:12.5px;color:#3f5c4e;font-weight:700;text-align:center;flex:1 1 180px}
+.av-error{background:#fff3cd;border:2px solid #e0b03b;color:#5f4003;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:700}
+.av-shelf-box{background:#fff;border:1.5px solid #cde5d6;border-radius:18px;padding:10px 12px}
+.av-shelf-box h3{margin:0 0 8px;font-size:14px;color:#14442e}
+.av-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.av-game-chip{border:1.5px solid #cde5d6;background:#f7fcf9;border-radius:12px;padding:8px 6px;min-height:48px;font:800 12px system-ui,sans-serif;color:#1b3328;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.av-game-chip span{font-size:18px}
+/* Contenedor legacy del motor original (oculto por defecto hasta elegir uno de los 12 juegos) */
+#marco{display:none}
+#lector{position:absolute;left:-9999px}
+@media(max-width:520px){
+  .av-shell{padding:8px 8px 20px}
+  .av-controls{justify-content:center}
+  .av-keys{order:3;width:100%}
+}
+</style>
+</head>
+<body>
+<main class="av-shell">
+  <header class="av-top">
+    <div class="av-brand">
+      <h1>El Río de la Nutria</h1>
+    </div>
+    <div class="av-top-actions">
+      <button class="av-btn" id="btnPausa" type="button" aria-label="Pausar o seguir el juego">⏸ Pausa</button>
+      <button class="av-btn" id="btnReiniciar" type="button" aria-label="Reiniciar juego">↻ Reiniciar</button>
+      <a class="av-btn" id="btnVolver" href="../index.html" aria-label="Volver a la portada principal">← Volver</a>
+    </div>
+  </header>
+
+  <div class="av-hud">
+    <span id="hudEstado">Lista para jugar</span>
+    <span id="hudFrutas">Frutas: 0</span>
+  </div>
+
+  <div class="av-error" id="avErrorBox" hidden></div>
+
+  <section class="av-stage-wrap" aria-label="Escenario del Río de la Nutria">
+    <canvas id="lienzo" width="480" height="270" role="img" aria-label="La nutria caminando y nadando en el río"></canvas>
+    <div class="av-overlay" id="avStartOverlay">
+      <h2>¡Acompaña a la nutria por el río!</h2>
+      <p>Recoge frutas saludables nadando y saltando. En laptop usa flechas o WASD y Espacio; en celular usa los botones grandes de abajo.</p>
+      <button class="av-btn primary" id="btnJugar" type="button" aria-label="Comenzar a jugar El Río de la Nutria">▶ Jugar</button>
+    </div>
+  </section>
+
+  <section class="av-controls" aria-label="Controles del juego">
+    <div class="av-dpad">
+      <button class="up" id="btnArr" type="button" aria-label="Mover arriba">▲</button>
+      <button class="left" id="btnIzq" type="button" aria-label="Mover a la izquierda">◀</button>
+      <button class="down" id="btnAba" type="button" aria-label="Mover abajo">▼</button>
+      <button class="right" id="btnDer" type="button" aria-label="Mover a la derecha">▶</button>
+    </div>
+    <p class="av-keys">Laptop: Flechas / WASD para moverte · Espacio para saltar</p>
+    <button class="av-jump" id="btnSaltar" type="button" aria-label="Saltar o acción">⤒ Saltar</button>
+  </section>
+
+  <section class="av-shelf-box" aria-label="Los 12 videojuegos de nutrición">
+    <h3>Los 12 videojuegos de la aventura</h3>
+    <div class="av-shelf" id="avGamesShelf"></div>
+  </section>
+</main>
+
+<div id="marco"><canvas id="juego"></canvas><canvas id="letras" aria-hidden="true"></canvas></div>
+<div id="lector" aria-live="polite"></div>
+
+<script src="arte/atlas.js?v=20270101b" defer></script>
+<script src="pinta.js?v=20270101b" defer></script>
+<script src="nucleo.js?v=20270101b" defer></script>
+<script src="datos.js?v=20270101b" defer></script>
+<script src="voz/lista.js?v=20270101b" defer></script>
+<script src="aventura-ui.js?v=20270101b" defer></script>
+</body>
+</html>

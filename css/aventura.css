@@ -1,20 +1,20 @@
-/* Entrada a «El Río de la Nutria» y arreglos de ancho en celular */
+/* Entrada a «El Río de la Nutria» y ajustes móviles */
 .av-portada{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:18px;
+  gap:16px;
   flex-wrap:wrap;
   position:relative;
-  border-radius:22px;
+  border-radius:20px;
   overflow:hidden;
   text-decoration:none;
-  padding:20px 24px;
-  margin:0 0 28px;
-  max-height:260px;
+  padding:16px 20px;
+  margin:0 0 24px;
+  max-height:220px;
   background:linear-gradient(135deg,#fff5fa 0%,#eefaf3 55%,#fff8e7 100%);
   border:2px solid #f0cde0;
-  box-shadow:0 10px 24px rgba(184,54,132,.12);
+  box-shadow:0 8px 20px rgba(184,54,132,.10);
   color:#2b2330;
 }
 .av-portada-media{
@@ -22,28 +22,27 @@
   display:flex;
   align-items:center;
   justify-content:center;
-  width:84px;
-  height:84px;
-  border-radius:20px;
+  width:72px;
+  height:72px;
+  border-radius:18px;
   background:#ffffff;
   border:2px solid #f3d5e5;
-  box-shadow:0 4px 12px rgba(184,54,132,.10);
 }
 .av-portada img{
   display:block;
-  max-width:68px;
-  max-height:68px;
+  max-width:56px;
+  max-height:56px;
   width:auto;
   height:auto;
   object-fit:contain;
 }
 .av-portada-copy{
-  flex:1 1 240px;
+  flex:1 1 220px;
   min-width:0;
 }
 .av-portada-tag{
   display:inline-block;
-  font-size:.78rem;
+  font-size:.76rem;
   font-weight:700;
   letter-spacing:.02em;
   text-transform:uppercase;
@@ -51,19 +50,19 @@
   background:#fce4f0;
   border-radius:999px;
   padding:3px 10px;
-  margin-bottom:6px;
+  margin-bottom:5px;
 }
 .av-portada h3{
-  margin:0 0 4px;
+  margin:0 0 3px;
   font-family:'Baloo 2',system-ui,sans-serif;
-  font-size:clamp(1.35rem,3vw,1.8rem);
+  font-size:clamp(1.3rem,3vw,1.75rem);
   line-height:1.15;
   color:#7a1f56;
 }
 .av-portada p{
   margin:0;
-  font-size:.96rem;
-  line-height:1.4;
+  font-size:.94rem;
+  line-height:1.38;
   color:#3c4a40;
 }
 .av-portada .av-portada-cta{
@@ -82,16 +81,16 @@
     align-items:center;
     text-align:center;
     max-height:none;
-    padding:18px 16px;
-    gap:12px;
+    padding:16px 14px;
+    gap:10px;
   }
   .av-portada-media{
-    width:72px;
-    height:72px;
+    width:64px;
+    height:64px;
   }
   .av-portada img{
-    max-width:56px;
-    max-height:56px;
+    max-width:48px;
+    max-height:48px;
   }
   .av-portada .av-portada-cta{
     width:100%;
@@ -113,11 +112,11 @@
   color:#fff;
   font:800 15px 'Baloo 2',system-ui,sans-serif;
   text-decoration:none;
-  box-shadow:0 4px 0 #7a2058,0 8px 20px rgba(0,0,0,.25);
+  box-shadow:0 4px 0 #7a2058,0 8px 20px rgba(0,0,0,.22);
 }
 .av-boton img{
-  width:34px;
-  height:34px;
+  width:32px;
+  height:32px;
   border-radius:8px;
   object-fit:contain;
   background:#fff;

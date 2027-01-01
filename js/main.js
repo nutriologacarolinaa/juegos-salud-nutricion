@@ -176,7 +176,7 @@
     var imgs = document.querySelectorAll(".av-portada img, .av-boton img");
     for (var i = 0; i < imgs.length; i++) {
       (function (img) {
-        function hideBroken() { img.style.display = "none"; img.hidden = true; }
+        function hideBroken() { img.hidden = true; img.style.display = "none"; }
         img.addEventListener("error", hideBroken);
         if (img.complete && img.naturalWidth === 0) hideBroken();
       })(imgs[i]);
