@@ -1,10 +1,134 @@
-/* Entrada a «El Rio de la Nutria» y arreglos de ancho en celular */
-.av-portada{display:block;position:relative;border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:0 10px 30px rgba(74,18,54,.28);margin:0 0 28px;background:#4a1236}
-.av-portada img{display:block;width:100%;height:auto;image-rendering:pixelated}
-.av-portada .btn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);white-space:nowrap}
-.av-portada:focus-visible{outline:4px solid #C9A227;outline-offset:3px}
-.av-boton{position:fixed;left:12px;bottom:12px;z-index:60;display:flex;gap:10px;align-items:center;min-height:48px;padding:8px 16px 8px 10px;border-radius:14px;background:#B83684;color:#fff;font:800 15px 'Baloo 2',system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 0 #7a2058,0 8px 20px rgba(0,0,0,.25)}
-.av-boton img{width:34px;height:34px;image-rendering:pixelated}
+/* Entrada a «El Río de la Nutria» y arreglos de ancho en celular */
+.av-portada{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  flex-wrap:wrap;
+  position:relative;
+  border-radius:22px;
+  overflow:hidden;
+  text-decoration:none;
+  padding:20px 24px;
+  margin:0 0 28px;
+  max-height:260px;
+  background:linear-gradient(135deg,#fff5fa 0%,#eefaf3 55%,#fff8e7 100%);
+  border:2px solid #f0cde0;
+  box-shadow:0 10px 24px rgba(184,54,132,.12);
+  color:#2b2330;
+}
+.av-portada-media{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:84px;
+  height:84px;
+  border-radius:20px;
+  background:#ffffff;
+  border:2px solid #f3d5e5;
+  box-shadow:0 4px 12px rgba(184,54,132,.10);
+}
+.av-portada img{
+  display:block;
+  max-width:68px;
+  max-height:68px;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+}
+.av-portada-copy{
+  flex:1 1 240px;
+  min-width:0;
+}
+.av-portada-tag{
+  display:inline-block;
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  color:#8f2263;
+  background:#fce4f0;
+  border-radius:999px;
+  padding:3px 10px;
+  margin-bottom:6px;
+}
+.av-portada h3{
+  margin:0 0 4px;
+  font-family:'Baloo 2',system-ui,sans-serif;
+  font-size:clamp(1.35rem,3vw,1.8rem);
+  line-height:1.15;
+  color:#7a1f56;
+}
+.av-portada p{
+  margin:0;
+  font-size:.96rem;
+  line-height:1.4;
+  color:#3c4a40;
+}
+.av-portada .av-portada-cta{
+  flex:0 0 auto;
+  position:static;
+  transform:none;
+  white-space:nowrap;
+}
+.av-portada:focus-visible{
+  outline:4px solid #C9A227;
+  outline-offset:3px;
+}
+@media(max-width:640px){
+  .av-portada{
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    max-height:none;
+    padding:18px 16px;
+    gap:12px;
+  }
+  .av-portada-media{
+    width:72px;
+    height:72px;
+  }
+  .av-portada img{
+    max-width:56px;
+    max-height:56px;
+  }
+  .av-portada .av-portada-cta{
+    width:100%;
+    text-align:center;
+  }
+}
+.av-boton{
+  position:fixed;
+  left:12px;
+  bottom:12px;
+  z-index:60;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  min-height:48px;
+  padding:8px 16px 8px 10px;
+  border-radius:14px;
+  background:#B83684;
+  color:#fff;
+  font:800 15px 'Baloo 2',system-ui,sans-serif;
+  text-decoration:none;
+  box-shadow:0 4px 0 #7a2058,0 8px 20px rgba(0,0,0,.25);
+}
+.av-boton img{
+  width:34px;
+  height:34px;
+  border-radius:8px;
+  object-fit:contain;
+  background:#fff;
+  padding:2px;
+}
+.av-boton img[hidden]{display:none}
 .av-boton:active{transform:translateY(3px);box-shadow:0 1px 0 #7a2058}
-@media(max-width:480px){.otter-guide{left:calc(100% - 92px)!important}.otter-bubble{right:6px!important}.plato{width:calc(100vw - 56px)!important;box-sizing:border-box}body:has(.av-boton){padding-bottom:72px}}
+@media(max-width:480px){
+  .otter-guide{left:calc(100% - 92px)!important}
+  .otter-bubble{right:6px!important}
+  .plato{width:calc(100vw - 56px)!important;box-sizing:border-box}
+  body:has(.av-boton){padding-bottom:72px}
+}
 @media print{.av-boton{display:none}}

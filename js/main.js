@@ -55,8 +55,8 @@
   var bubble = document.getElementById("otterBubble");
   if (!guide || !section || !bubble) return;
 
-  var reducedQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var coarse = window.matchMedia("(pointer: coarse)").matches;
+  var reducedQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  var coarse = window.matchMedia ? window.matchMedia("(pointer: coarse)").matches : false;
   var timer = null;
   var resizeRaf = null;
   var atHome = true;
@@ -167,4 +167,19 @@
     }
     walkTo(card, href, card.getAttribute("data-invite") || "¡Vamos a jugar!");
   });
+})();
+
+/* ---------- Guarda de imágenes de portada ---------- */
+(function () {
+  "use strict";
+  try {
+    var imgs = document.querySelectorAll(".av-portada img, .av-boton img");
+    for (var i = 0; i < imgs.length; i++) {
+      (function (img) {
+        function hideBroken() { img.style.display = "none"; img.hidden = true; }
+        img.addEventListener("error", hideBroken);
+        if (img.complete && img.naturalWidth === 0) hideBroken();
+      })(imgs[i]);
+    }
+  } catch (e) {}
 })();

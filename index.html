@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="logo-corazon-trigo.png">
-  <link rel="stylesheet" href="css/style.css">
-<link rel="stylesheet" href="css/aventura.css">
+  <link rel="stylesheet" href="css/style.css?v=20270101">
+<link rel="stylesheet" href="css/aventura.css?v=20270101">
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
@@ -107,8 +107,15 @@
         <h2 class="section-title">Elige tu juego</h2>
         <p class="section-sub">Cada juego vive en su propio espacio. Entra, juega a tu ritmo y vuelve cuando quieras.</p>
         <a class="av-portada" href="aventura/index.html" aria-label="Jugar El Río de la Nutria: 12 videojuegos de nutrición">
-          <picture><source media="(max-width:560px)" srcset="aventura/arte/portada-cel.png"><img src="aventura/arte/portada.png" alt="Una nutria con gorro verde junto al río al atardecer, con brócoli, plátano, zanahoria y manzana" width="1280" height="660"></picture>
-          <span class="btn btn-primary">Jugar los 12 videojuegos</span>
+          <div class="av-portada-media" aria-hidden="true">
+            <img src="logo-corazon-trigo.png" alt="" width="76" height="76" decoding="async" onerror="this.style.display='none'">
+          </div>
+          <div class="av-portada-copy">
+            <span class="av-portada-tag">Nuevo · 12 videojuegos</span>
+            <h3>El Río de la Nutria</h3>
+            <p>Aprende a cuidar tu alimentación con juegos cortos, coloridos y sin culpa.</p>
+          </div>
+          <span class="btn btn-primary av-portada-cta">Jugar los 12 videojuegos</span>
         </a>
         <p class="otter-hint">Toca un juego y la nutria te acompaña hasta ahí.</p>
         <div class="cards cards--home">
@@ -453,6 +460,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=20270101" defer></script>
 </body>
 </html>
