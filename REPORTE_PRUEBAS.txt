@@ -1,0 +1,35 @@
+PASS  overlay sin velo (>0.25 prohibido)  0.20
+PASS  cero nombre prohibido en UI/juegos  
+PASS  cero tono prohibido  
+PASS  privacidad aventura: sin fetch/XHR/beacon/WebSocket  
+PASS  12 chips de juego  12
+PASS  juego cocina existe  
+PASS  juego semaforo existe  
+PASS  juego dia existe  
+PASS  juego detective existe  
+PASS  juego pancita existe  
+PASS  juego bacterias existe  
+PASS  juego tianguis existe  
+PASS  juego baile existe  
+PASS  juego escondidas existe  
+PASS  juego torneo existe  
+PASS  juego rio existe  
+PASS  juego chef existe  
+PASS  anti-caché una versión  {'20270101e'}
+PASS  puente fiel: S centra/pie, T con opciones, boton con id  
+PASS  puente trae nota/soplo/mando/alto (baile y día los usan)  
+PASS  cámara baile: getUserMedia sin audio, se apaga al salir  
+PASS  cámara no guarda ni sube imagen  
+PASS  12 juegos crean/actúan/dibujan sin error  OK bacterias
+OK baile
+OK chef
+OK cocina
+OK detective
+OK dia
+OK escondidas
+OK pancita
+OK rio
+OK semaforo
+OK tianguis
+OK torneo
+PUERTA FINAL: 100% PASS
