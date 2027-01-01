@@ -38,7 +38,7 @@ html,body{margin:0;padding:0;min-height:100%;background:linear-gradient(180deg,#
 .av-stage-head-btns{display:flex;gap:6px;flex-wrap:wrap}
 .av-stage-head .av-btn{min-height:48px;padding:5px 10px;font-size:12.5px}
 .av-stage-wrap{position:relative;width:100%;border-radius:18px;overflow:hidden;border:3px solid #2b8a5a;background:#72ccf0;box-shadow:0 8px 20px rgba(15,61,39,.18)}
-#lienzo{display:block;width:100%;height:auto;aspect-ratio:480/270;background:#72ccf0;touch-action:none;image-rendering:pixelated}
+#lienzo{display:block;width:100%;height:auto;max-height:410px;aspect-ratio:480/270;background:#72ccf0;touch-action:none}
 /* Overlay compacto abajo: NUNCA cubre ni lava a la nutria ni el río (sin velo sobre el escenario) */
 .av-overlay{
   position:absolute;left:8px;right:8px;bottom:8px;top:auto;
@@ -78,12 +78,14 @@ html,body{margin:0;padding:0;min-height:100%;background:linear-gradient(180deg,#
 @media(max-width:900px){
   .av-layout{grid-template-columns:1fr}
   .av-shelf{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #lienzo{max-height:240px}
 }
 @media(max-width:520px){
   .av-shell{padding:6px 8px 12px;gap:6px}
   .av-brand h1{font-size:1.15rem}
   .av-btn{padding:5px 9px;font-size:12px}
   .av-hud{padding:4px 8px;font-size:12px}
+  #lienzo{max-height:205px}
   .av-overlay{padding:4px 6px;gap:6px}
   .av-overlay-copy{font-size:11.5px;padding:4px 7px}
   .av-controls{justify-content:center;gap:6px}
@@ -105,6 +107,7 @@ html,body{margin:0;padding:0;min-height:100%;background:linear-gradient(180deg,#
       <h1>El Río de la Nutria</h1>
     </div>
     <div class="av-top-actions">
+      <button class="av-btn" id="btnSonido" type="button" aria-label="Activar o silenciar sonido">🔊 Sonido</button>
       <button class="av-btn" id="btnPausa" type="button" aria-label="Pausar o seguir el juego">⏸ Pausa</button>
       <button class="av-btn" id="btnReiniciar" type="button" aria-label="Reiniciar juego">↻ Reiniciar</button>
       <a class="av-btn" id="btnVolver" href="../index.html?v=20270101e" aria-label="Volver a la portada principal">← Volver</a>
@@ -126,6 +129,7 @@ html,body{margin:0;padding:0;min-height:100%;background:linear-gradient(180deg,#
       <div class="av-stage-head" id="avGameHeader" hidden>
         <div class="av-stage-head-info">
           <strong id="avGameTitle">Juego</strong>
+          <small id="avGameAprendes">Hoy aprendes: …</small>
           <small id="avGameMission">Misión del juego</small>
         </div>
         <div class="av-stage-head-btns">
@@ -151,6 +155,7 @@ html,body{margin:0;padding:0;min-height:100%;background:linear-gradient(180deg,#
         </div>
       </section>
 
+      <div class="av-hud" id="avFeedbackBar" style="background:#fffdf2;border-color:#e0c068;color:#3d3006;font-size:12.5px">💡 Hoy aprendes: elige un juego o acompaña a la nutria por el río.</div>
       <section class="av-controls" aria-label="Controles del juego">
         <div class="av-dpad">
           <button id="btnIzq" type="button" aria-label="Mover a la izquierda">◀</button>
@@ -166,18 +171,18 @@ html,body{margin:0;padding:0;min-height:100%;background:linear-gradient(180deg,#
     <aside class="av-shelf-box" aria-label="Los 12 videojuegos de nutrición">
       <h2>Los 12 videojuegos de la aventura</h2>
       <div class="av-shelf" id="avGamesShelf">
-        <button class="av-game-chip" type="button" data-juego="cocina" aria-label="Abrir juego Cocina"><span>🍳</span>Cocina</button>
-        <button class="av-game-chip" type="button" data-juego="semaforo" aria-label="Abrir juego Semáforo"><span>🚦</span>Semáforo</button>
-        <button class="av-game-chip" type="button" data-juego="dia" aria-label="Abrir juego Mi día"><span>☀️</span>Mi día</button>
-        <button class="av-game-chip" type="button" data-juego="detective" aria-label="Abrir juego Detective"><span>🔎</span>Detective</button>
-        <button class="av-game-chip" type="button" data-juego="pancita" aria-label="Abrir juego Pancita"><span>🫃</span>Pancita</button>
-        <button class="av-game-chip" type="button" data-juego="bacterias" aria-label="Abrir juego Bacterias"><span>🦠</span>Bacterias</button>
-        <button class="av-game-chip" type="button" data-juego="tianguis" aria-label="Abrir juego Tianguis"><span>🧺</span>Tianguis</button>
-        <button class="av-game-chip" type="button" data-juego="baile" aria-label="Abrir juego Baile"><span>💃</span>Baile</button>
-        <button class="av-game-chip" type="button" data-juego="escondidas" aria-label="Abrir juego Escondidas"><span>🙈</span>Escondidas</button>
-        <button class="av-game-chip" type="button" data-juego="torneo" aria-label="Abrir juego Torneo"><span>🏆</span>Torneo</button>
-        <button class="av-game-chip" type="button" data-juego="rio" aria-label="Abrir juego Río"><span>🌊</span>Río</button>
-        <button class="av-game-chip" type="button" data-juego="chef" aria-label="Abrir juego Chef"><span>👩‍🍳</span>Chef</button>
+        <button class="av-game-chip" type="button" data-juego="cocina" aria-label="Abrir juego Cocina"><span>🍳</span>Cocina<small style="font-size:9.5px;color:#36634b;font-weight:700">Plato</small></button>
+        <button class="av-game-chip" type="button" data-juego="semaforo" aria-label="Abrir juego Semáforo"><span>🚦</span>Semáforo<small style="font-size:9.5px;color:#36634b;font-weight:700">Frecuencia</small></button>
+        <button class="av-game-chip" type="button" data-juego="dia" aria-label="Abrir juego Mi día"><span>☀️</span>Mi día<small style="font-size:9.5px;color:#36634b;font-weight:700">Hábitos</small></button>
+        <button class="av-game-chip" type="button" data-juego="detective" aria-label="Abrir juego Detective"><span>🔎</span>Detective<small style="font-size:9.5px;color:#36634b;font-weight:700">Sellos</small></button>
+        <button class="av-game-chip" type="button" data-juego="pancita" aria-label="Abrir juego Pancita"><span>🫃</span>Pancita<small style="font-size:9.5px;color:#36634b;font-weight:700">Hambre</small></button>
+        <button class="av-game-chip" type="button" data-juego="bacterias" aria-label="Abrir juego Bacterias"><span>🦠</span>Bacterias<small style="font-size:9.5px;color:#36634b;font-weight:700">Fibra</small></button>
+        <button class="av-game-chip" type="button" data-juego="tianguis" aria-label="Abrir juego Tianguis"><span>🧺</span>Tianguis<small style="font-size:9.5px;color:#36634b;font-weight:700">Lonchera</small></button>
+        <button class="av-game-chip" type="button" data-juego="baile" aria-label="Abrir juego Baile"><span>💃</span>Baile<small style="font-size:9.5px;color:#36634b;font-weight:700">Ritmo</small></button>
+        <button class="av-game-chip" type="button" data-juego="escondidas" aria-label="Abrir juego Escondidas"><span>🙈</span>Escondidas<small style="font-size:9.5px;color:#36634b;font-weight:700">Colores</small></button>
+        <button class="av-game-chip" type="button" data-juego="torneo" aria-label="Abrir juego Torneo"><span>🏆</span>Torneo<small style="font-size:9.5px;color:#36634b;font-weight:700">Porciones</small></button>
+        <button class="av-game-chip" type="button" data-juego="rio" aria-label="Abrir juego Río"><span>🌊</span>Río<small style="font-size:9.5px;color:#36634b;font-weight:700">Agua</small></button>
+        <button class="av-game-chip" type="button" data-juego="chef" aria-label="Abrir juego Chef"><span>👩‍🍳</span>Chef<small style="font-size:9.5px;color:#36634b;font-weight:700">Dúos</small></button>
       </div>
     </aside>
   </div>
