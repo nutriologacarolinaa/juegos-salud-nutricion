@@ -31,7 +31,7 @@
     var j = M[f];
     var a = document.createElement("a");
     a.className = "av-boton";
-    a.href = "../aventura/index.html" + (j ? "?juego=" + j : "");
+    a.href = "../aventura/index.html?v=20270101d" + (j ? "&juego=" + j : "");
     var img = document.createElement("img");
     img.src = "../logo-corazon-trigo.png";
     img.alt = "";
