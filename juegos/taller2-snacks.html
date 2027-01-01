@@ -38,7 +38,8 @@
 .snack-card-imgs img{width:84px;height:84px;object-fit:contain;background:#fff;border-radius:18px;padding:6px;border:2px solid #f3d9e2}
 .snack-card-mision{font-weight:700;color:#2f5d33;background:#eef5ee;border-radius:999px;padding:6px 14px;display:inline-block;font-size:.88rem;margin-bottom:6px}
 .snack-card-close{margin-top:12px;background:#d6336c;color:#fff;border:0;border-radius:999px;padding:10px 22px;font:inherit;font-weight:800;min-height:46px;cursor:pointer}
-</style></head><body><main class="wrap">
+</style><link rel="stylesheet" href="../css/aventura.css">
+</head><body><main class="wrap">
 <a class="volver" href="taller2.html">← Volver al Taller 2</a><h1>🎒 Arma tu <span class="rosa">snack completo</span></h1>
 <p>Elige 3 alimentos. Un snack completo tiene <strong>un color</strong> (fruta o verdura), <strong>algo que te llene</strong> (proteína) y <strong>energía</strong> (cereal o grasa buena).</p>
 <section><div class="snk-voz-bar"><button type="button" class="snk-voz-btn" id="snkBtnVoz" aria-pressed="true">🗣️ Voz: sí</button></div><div class="misiones-bar" role="group" aria-label="Misiones de snack"><button type="button" class="mision-btn activo" data-mision="recreo">🏫 Recreo en la escuela</button><button type="button" class="mision-btn" data-mision="parque">🌳 Tarde de parque</button><button type="button" class="mision-btn" data-mision="peli">🎬 Tarde de película</button><button type="button" class="btn-sorpresa" id="btnMochilaSorpresa">🎁 Mochila sorpresa</button></div><div class="modos"><button id="modoEscuela" class="activo" onclick="modo('escuela')">🎒 Para la escuela</button><button id="modoTarde" onclick="modo('tarde')">🏠 Por la tarde en casa</button></div>
@@ -214,4 +215,5 @@ const _eval2=evaluar;evaluar=function(){_eval2();
   modal?.addEventListener("click", function(e){ if(e.target === modal) modal.classList.remove("open"); });
 })();
 </script>
+<script src="../js/aventura-boton.js"></script>
 </body></html>
