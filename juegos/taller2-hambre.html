@@ -17,7 +17,8 @@
 .pj-hop{animation:pjHop .45s ease}
 .insignia-final{display:inline-block;background:#fff8ec;border:3px solid #f0b22c;color:#5a4300;border-radius:999px;padding:8px 18px;font-weight:800;margin:10px 0}
 @keyframes pjHop{0%,100%{transform:translateY(0) scale(1)}40%{transform:translateY(-10px) scale(1.06)}}
-</style></head><body><main class="wrap">
+</style><link rel="stylesheet" href="../css/aventura.css">
+</head><body><main class="wrap">
 <a class="volver" href="taller2.html">← Volver al Taller 2</a><h1>🍦 ¿Hambre o <span class="rosa">antojo?</span></h1>
 <p>Lee la situación y elige. Hambre de pancita: la pancita pide comida. Antojo de boca: la boca quiere un sabor.</p>
 <section><p><strong id="contador"></strong></p><div class="voz-bar"><button type="button" class="voz-btn" id="btnLeerHambre">▶️ Leer situación</button><button type="button" class="voz-btn" id="btnVozHambre" aria-pressed="true">🗣️ Voz: sí</button></div><div class="dibujo" id="dibujo"></div><div class="situacion" id="situacion"></div>
@@ -177,4 +178,5 @@ const _resp2=responder;responder=function(r){let antes=aciertos;_resp2(r);
   actualizarTexto();
 })();
 </script>
+<script src="../js/aventura-boton.js"></script>
 </body></html>

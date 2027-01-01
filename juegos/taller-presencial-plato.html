@@ -27,7 +27,8 @@ button:active{transform:scale(.96)}
 .plato{position:relative;width:min(560px,94vw);aspect-ratio:1;border-radius:50%;margin:18px auto;background:conic-gradient(from 0deg,#bfe3c0 0 50%,#f6c9d4 50% 75%,#ffe3a3 75% 100%);border:16px solid #fff;box-shadow:0 0 0 5px #f3c6d8,0 16px 34px rgba(150,60,100,.2);overflow:hidden;text-align:center;font-size:1.25rem;font-weight:800}.zona{position:absolute;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4px;padding:6px}.z-verduras{left:2%;top:8%;width:46%;height:84%}.z-proteina{left:52%;top:4%;width:44%;height:44%}.z-cereales{left:52%;top:52%;width:44%;height:44%}.zona small{width:100%;font-family:'Baloo 2';font-size:1rem;color:#5d4757;text-shadow:0 1px 0 #fff}.postre{position:absolute;right:1%;bottom:1%;width:34%;display:flex;flex-wrap:wrap;justify-content:center;gap:3px;background:rgba(255,255,255,.75);border-radius:999px;padding:4px}.nombres{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}@media(max-width:640px){.nombres{grid-template-columns:1fr}}.nombres label{font-family:'Baloo 2';font-size:1.3rem;color:#7a1f4d;text-align:left}.nombres input{width:100%;font:inherit;font-size:1.4rem;font-weight:800;padding:16px;border:4px solid #f3c6d8;border-radius:20px;margin-top:6px}
 .plato img{width:104px;height:104px;object-fit:cover;border-radius:50%;border:4px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.25)}.postre img{width:72px;height:72px}
 .turno{font-size:1.9rem;font-weight:800;text-align:center;color:#a63d5c;font-family:"Baloo 2"}
-</style></head><body><div class="papel"></div><div class="wrap"><a class="back" href="taller.html">← Taller</a><nav class="subnav"><a href="taller-presencial-plato.html">Plato</a><a href="taller-presencial-habitos.html">🌈 Hábitos</a><a href="taller-presencial-movimiento.html">🤸 Movimiento</a><a href="taller-presencial-quiz.html">⭐ Quiz</a><a href="taller-presencial-constancia.html">🏅 Constancia</a></nav>
+</style><link rel="stylesheet" href="../css/aventura.css">
+</head><body><div class="papel"></div><div class="wrap"><a class="back" href="taller.html">← Taller</a><nav class="subnav"><a href="taller-presencial-plato.html">Plato</a><a href="taller-presencial-habitos.html">🌈 Hábitos</a><a href="taller-presencial-movimiento.html">🤸 Movimiento</a><a href="taller-presencial-quiz.html">⭐ Quiz</a><a href="taller-presencial-constancia.html">🏅 Constancia</a></nav>
 <div class="hero"><span class="kicker">🏫 Presencial · Equipos de 2 · 3 laps</span><h1>Arma tu plato saludable</h1>
 <p class="lead">En cada lap, primero arma su plato un niño y luego su compañero. Toca los dibujos para poner los alimentos en tu plato: mitad de colores, un cuarto de proteína y un cuarto de cereales. ¡Y un postre de fruta si quieres!</p></div>
 <div class="card"><div class="turno" id="turno">Equipo 1 · Niño 1</div>
@@ -76,4 +77,5 @@ const nombres=[...sel.values()].map(v=>v.nombre);x.fillStyle='#3a2e3a';x.font='b
 nombres.forEach((n,i)=>x.fillText('• '+n,450,300+i*52));
 x.font='bold 34px sans-serif';x.fillStyle='#a63d5c';x.fillText('@nutriologacarolinaa',450,850);
 const a=document.createElement('a');a.download='plato-equipo'+equipo+'-nino'+nino+'.png';a.href=c.toDataURL('image/png');a.click()};
-</script></body></html>
+</script><script src="../js/aventura-boton.js"></script>
+</body></html>
