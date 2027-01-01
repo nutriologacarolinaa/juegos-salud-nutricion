@@ -1,9 +1,9 @@
-# AGENTS.md — Cocina de la Pancita (v20270101h)
+# AGENTS.md — Cocina de la Pancita v20270101i
 
 ## Muros obligatorios
-- Escena inmersiva de cocina/huerta mexicana (ventana, sol, plantas, repisa, mesa de madera) — cero tablero de cajas blancas.
-- Sin parches/puntos desalineados en la cara (`eye-overlay` / `mouth-overlay` prohibidos); usa las poses originales animadas.
-- Panza como **lupa mágica al lado del personaje** (sin tapar el torso), 6 bacterias dentro con nombres completos.
-- **0 textos «junk»** visibles (usar «de vez en cuando»); **0 misión duplicada** en globo vs banner.
-- Síntomas progresivos estrictos: `1=ruido`, `2=dolor`, `3=náusea` (sin vómito gráfico); conclusiones `0, 1, 2, 3`; `0/3→3/3` con bloqueo del 4.º.
-- 0 «Leo», 0 `#4a1236`, 0 trackers/cookies/fetch/inputs personales, `?v=20270101h`.
+- **Encuadre medio cuerpo** (de la panza para arriba, sin piernas ni pies, personaje `>= 55%` alto útil).
+- **Sin fondo blanco rectangular**: `mix-blend-mode:multiply` + máscara suave fundida en la escena.
+- **Manos que se mueven** con estados reales (`saluda`, `senala`, `agarra`, `aplaude`, `panza`, `para`).
+- **Bacterias DENTRO de su panza** (ventana centrada sobre el abdomen, `left:50%; top:74%`, NO círculo suelto al lado).
+- **0 «junk»**, **0 overlays de ojos/boca desalineados**, `0/3→3/3` con 4.º bloqueado, avisos `1/2/3`, conclusiones `0/1/2/3`.
+- **0 «Leo»**, **0 trackers/cookies/fetch/inputs personales**, `?v=20270101i`.
