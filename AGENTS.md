@@ -1,9 +1,9 @@
-# AGENTS.md — Microbiota Online v20270101g
+# AGENTS.md — Cocina de la Pancita (v20270101h)
 
 ## Muros obligatorios
-- Selector niño/niña al inicio y cambio en vivo; voz es-MX infantil diferenciada; 0 «Leo».
-- Ojos animados (parpadeo y mirada al alimento), boca animada (habla/mastica/sonríe/ruido/dolor/náusea) y mano que agarra el alimento.
-- Síntomas progresivos ESTRICTOS por conteo de chatarra: 1=ruido, 2=dolor, 3=querer vomitar/náusea (sin vómito gráfico). Buenos calman sin borrar avisos dados.
-- Conclusión diferenciada para 0, 1, 2 y 3 chatarras + «Para tu vida» + «Jugar otra vez».
-- 6 bacterias siempre dentro de la panza con nombres completos y carteles. Límite estricto 0/3→3/3.
-- 0 `#4a1236`, 0 trackers/cookies/fetch/inputs personales, `?v=20270101g`.
+- Escena inmersiva de cocina/huerta mexicana (ventana, sol, plantas, repisa, mesa de madera) — cero tablero de cajas blancas.
+- Sin parches/puntos desalineados en la cara (`eye-overlay` / `mouth-overlay` prohibidos); usa las poses originales animadas.
+- Panza como **lupa mágica al lado del personaje** (sin tapar el torso), 6 bacterias dentro con nombres completos.
+- **0 textos «junk»** visibles (usar «de vez en cuando»); **0 misión duplicada** en globo vs banner.
+- Síntomas progresivos estrictos: `1=ruido`, `2=dolor`, `3=náusea` (sin vómito gráfico); conclusiones `0, 1, 2, 3`; `0/3→3/3` con bloqueo del 4.º.
+- 0 «Leo», 0 `#4a1236`, 0 trackers/cookies/fetch/inputs personales, `?v=20270101h`.
